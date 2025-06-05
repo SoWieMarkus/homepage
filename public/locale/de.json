@@ -1,0 +1,136 @@
+{
+  "common": {
+    "since": "seit",
+    "location": {
+      "dresden": "Dresden, Deutschland",
+      "berlin": "Berlin, Deutschland"
+    }
+  },
+  "profile": {
+    "greeting": "Hey! 👋",
+    "introduction": "Ich bin Markus Wieland.",
+    "current-role": "Developer @ SAP Cloud Infrastructure",
+    "summary": "TODO"
+  },
+  "work": {
+    "header": "Berufserfahrung",
+    "sap": {
+      "company": "SAP Cloud Infrastructure",
+      "role": "Cloud Native Developer",
+      "description": "TODO"
+    },
+    "else42": {
+      "company": "else42 GmbH",
+      "student": {
+        "role": "Studentischer Mitarbeiter",
+        "description": "TODO"
+      },
+      "full": {
+        "role": "Software Entwickler (Fullstack)",
+        "description": "TODO"
+      }
+    },
+    "tud": {
+      "company": "Technische Universität Dresden",
+      "role": "Studentischer Mitarbeiter",
+      "description": "Mitentwicklung der Smartphone-App im Rahmen des PrioBike Projekts. Berechnung und Einbindung von Unfallschwerpunkten mit Radfahrenden."
+    },
+    "ipms": {
+      "company": "Fraunhofer-Institut für Photonische Mikrosysteme",
+      "role": "Studentischer Mitarbeiter",
+      "description": "Mitentwicklung des Manufacturing Execution Systems des Fraunhofer-Instituts zur Steuerung der Produktion von MEMS Mikrochips."
+    }
+  },
+  "education": {
+    "header": "Bildung",
+    "tud": {
+      "degree": "Diplom Informatiker",
+      "institution": "Technische Universität Dresden",
+      "specialization": {
+        "minor": {
+          "title": "Nebenfach",
+          "description": "Geoinformatik"
+        },
+        "major": {
+          "title": "Schwerpunkte",
+          "description": "Software Engineering & Computer Grafik"
+        },
+        "thesis": {
+          "title": "Diplomarbeit",
+          "description": "Konzeption und Evaluation einer Smartphone basierten Eye-Tracking-Lösung für den Einsatz bei Radfahrten mit hoher Robustheit gegenüber wechselnden Umweltbedingungen (Note 1,0)"
+        },
+        "final-grade": {
+          "title": "Abschlussnote",
+          "description": "1,3"
+        }
+      }
+    },
+    "jah": {
+      "degree": "Allgemeine Hochschulreife",
+      "institution": "Julius-Ambrosius-Hülße Gymnasium",
+      "specialization": {
+        "subjects": {
+          "title": "Leistungskurse",
+          "description": "Mathematik, Physik"
+        },
+        "thesis": {
+          "title": "Facharbeit",
+          "description": "Annäherungsversuche an die Kreiszahl Pi und aktuelle Diskussionen zum Thema"
+        }
+      }
+    }
+  },
+  "projects": {
+    "header": "Projekte",
+    "cortex": {
+      "title": "Cortex",
+      "description": "Mehr Infos auf der <a href='https://apeirora.eu/' target='_blank'>Apeirora Website</a>.",
+      "type": "SAP GCID | Open Source"
+    },
+    "batteryvision3d": {
+      "title": "BatteryVision3D",
+      "description": "TODO",
+      "type": "else42 GmbH | ACCURE Battery Intelligence GmbH"
+    },
+    "testweasel": {
+      "title": "TestWeasel",
+      "description": "TODO",
+      "type": "else42 GmbH"
+    },
+    "windsight3d": {
+      "title": "WindSight3D",
+      "description": "TODO",
+      "type": "else42 GmbH | Iqony Solutions"
+    },
+    "thesis": {
+      "title": "Diplomarbeit",
+      "description": "Meine Diplomarbeit habe ich im Rahmen des PrioBike-Projekts geschrieben – ein Projekt der Stadt Hamburg, das den Radverkehr in der Stadt attraktiver machen soll. An der Technischen Universität Dresden wurde dafür eine App für Radfahrende entwickelt, die neben Navigation auch eine Geschwindigkeitsempfehlung gibt, wie schnell man fahren muss, um die nächste Ampel bei Grün zu erreichen.<br><br>Ein zentrales Anliegen war die Sicherheit der Radfahrenden im Straßenverkehr. Da ein am Lenker montiertes Smartphone potenziell ablenken kann, sollte ein Werkzeug entwickelt werden, mit dem im Rahmen einer Studie gemessen werden kann, wie oft und zu welchen Zeitpunkten die Nutzenden auf ihr Handy schauen, um daraus mögliche Designänderungen abzuleiten. Parallel wurden auch andere multimodale Methoden wie akustische oder haptische Signale getestet, um zu prüfen, ob diese die Ablenkung reduzieren. Auch hierfür könnte man das entwickelte Tool für die Evalution einsetzen.<br><br>Meine Aufgabe war es, ein Konzept zu entwickeln und zu evaluieren, wie man mithilfe der Frontkamera eines am Lenker befestigten Smartphones während der Fahrt und unter verschiedensten Umwelteinflüssen möglichst zuverlässig erkennen kann, ob der Nutzer auf das Handy schaut. Dafür habe ich verschiedene Methoden ausprobiert. Am Ende war folgendes Konzept am vielversprechendsten: Zunächst wird die 3D-Position und -Ausrichtung des Nutzers mittels Face Landmark Detection und Mapping dieser Landmarks auf ein beispielhaftes 3D-Template eines Kopfes bestimmt (Perspective-n-PointsProblem). Anschließend wird mit einem Convolutional Neural Network (CNN) der Blickrichtungsvektor berechnet. Mithilfe von Position und Blickrichtung konnte dann virtuell bestimmt werden, ob der Blick auf das Smartphone fällt. Es wurden verschiedene Modelle zur Gesichts- und Blickrichtungsbestimmung evaluiert, ebenso Ansätze, die nur die Kopfrotation nutzen – etwa wenn die Augen durch eine Sonnenbrille verdeckt sind.<br><br>Die Methoden wurden anhand von Testaufnahmen unterschiedlicher Personen in verschiedensten Situationen und mit unterschiedlichen Accessoires getestet. Einzelne Frames wurden händisch gelabelt (Blick aufs Handy oder nicht). Für die ideale Position und Größe des virtuellen Smartphones wurde ein Hyperparameter-Tuning durchgeführt, sodass für alle Testaufnahmen mit den gelabelten Daten ein möglichst hoher F1-Score erreicht werden konnte.<br><br>Die genauen Ergebnisse und Details können in der Arbeit nachgelesen werden.",
+      "type": "Technische Universität Dresden"
+    },
+    "priobike": {
+      "title": "PrioBike",
+      "description": "PrioBike ist ein Projekt der Stadt Hamburg, das den Radverkehr in der Stadt attraktiver machen soll. Ziel ist es, den Radverkehr zu beschleunigen, Wartezeiten zu reduzieren und die Sicherheit für Radfahrende zu erhöhen. Ein zentraler Bestandteil ist eine App, die an der Technischen Universität Dresden entwickelt wurde. Die App bietet Navigation speziell für Radfahrende und nutzt Ampeldaten, um eine Geschwindigkeitsempfehlung zu geben, mit der die nächste Ampel bei Grün erreicht werden kann.<br><br>Ich habe als studentischer Mitarbeiter an der Entwicklung der App mitgewirkt. Besonders konnte ich meine Erfahrungen aus dem Nebenfach Geoinformatik einbringen, um auf Basis von Geodaten Unfallschwerpunkte für Radfahrende zu berechnen und diese Informationen in der App bereitzustellen.<br><br>Auch meine Diplomarbeit habe ich im Rahmen dieses Projekts geschrieben. Dabei habe ich ein Konzept entwickelt und evaluiert, wie sich mithilfe der Frontkamera eines am Lenker montierten Smartphones erkennen lässt, ob Radfahrende gerade auf das Handy schauen oder nicht. Dieses Werkzeug kann genutzt werden, um beispielsweise die Ablenkung durch die App während der Fahrt im Rahmen einer Studie quantitativ zu messen.",
+      "type": "Technische Universität Dresden"
+    },
+    "wheelgpt": {
+      "title": "WheelGPT",
+      "description": "WheelGPT ist ein von mir entwickelter Twitch-Bot für Trackmania-Streamer, entwickelt in TypeScript mit <a href=\"https://tmijs.com/\">tmi.js</a>. Streamer können das dafür entwickelte <a href=\"https://openplanet.dev/plugin/wheelgpt-plugin\">OpenPlanet-Plugin</a> im Spiel installieren. Über eine mit Angular entwickelte Webanwendung kann man sich auf <a href=\"https://wheelgpt.dev/\">wheelgpt.dev</a> per Twitch SSO anmelden und den Bot mit dem eigenen Kanal verbinden. Nach der Verbindung erhält man einen Token, der im Spiel dem Plugin hinzugefügt wird.<br><br>Während des Spielens sendet das Plugin Daten zur aktuellen Map und zu neuen Bestzeiten an den Bot. Zuschauer können dann per Chatbefehl herausfinden, welche Karte der Streamer gerade spielt und erhalten, falls verfügbar, einen Download-Link zur Map.<br><br>Zusätzlich gibt es ein Spiel für die Zuschauer: Sie können die nächste Bestzeit des Streamers auf der aktuellen Karte schätzen. Sobald der Streamer eine neue Bestzeit fährt, wird diese im Chat veröffentlicht – inklusive des Zuschauers, der am genauesten geraten hat. Einen Preis gibt es dafür nicht, aber es sorgt für mehr Interaktivität im Stream. Der Bot wird unter anderem von dem Twitch Streamer <a href=\"https://www.twitch.tv/granadyy\">GranaDy</a> verwendet.",
+      "type": "Open Source"
+    },
+    "pushy-island": {
+      "title": "Pushy Island Android",
+      "description": "TODO",
+      "type": "Open Source"
+    },
+    "dvb": {
+      "title": "DVB Fahrplan App",
+      "description": "Früher gab es Faplino, eine beliebte Fahrplan-App für Dresden, die aber irgendwann nicht mehr weiterentwickelt wurde (siehe z. B. <a href=\"https://www.reddit.com/r/dresden/comments/15hrcfz/wei%C3%9F_jemand_was_mit_der_faplinoapp_f%C3%BCr_android/\">Diskussion auf Reddit</a>, in der es unter anderem auch um dieses Projekt geht). Während meines Studiums bin ich auf die Dokumentation der VVO-Schnittstelle (Verkehrsverbund Oberelbe) gestoßen und hatte die Idee, selbst eine App zu entwickeln. Mit Java und Android Studio habe ich eine Android-App gebaut, die eine Haltestellen-Auskunft bietet, bei der man die nächsten Abfahrten von Bussen und Bahnen sehen kann. Außerdem gibt es eine Verbindungsauskunft zwischen zwei Haltestellen (nicht von Adressen). Die Fahrtdetails können auf einer Karte visualisiert werden.",
+      "type": "Open Source"
+    },
+    "cotd-leaderboard": {
+      "title": "Cup of the Day Leaderboard",
+      "description": "Ich spiele gerne Trackmania, ein Rennspiel, bei dem es darum geht, Strecken so schnell wie möglich zu absolvieren. Jeden Tag wird um 19 Uhr (CET/CEST) eine neue Strecke des Tages veröffentlicht und gleichzeitig startet der Cup of the Day (COTD) auf dieser Strecke. Nach einer Qualifikation werden alle Teilnehmer in Divisionen zu je 64 Spielern eingeteilt – die schnellsten fahren in Division 1. Anschließend wird die Strecke immer wieder gefahren und die langsamsten Spieler werden nach und nach eliminiert.<br><br>Da es kein offizielles Leaderboard gab, das die Ergebnisse über mehrere Cups hinweg auswertet, habe ich ein eigenes Leaderboard entwickelt. Die Spieler erhalten je nach Platzierung Punkte, aus denen monatliche und Gesamtranglisten berechnet werden. Ein selbst geschriebener Bot sammelt die Ergebnisse, wertet sie aus und erstellt die Rankings. Diese werden über eine Spring Boot REST API bereitgestellt. Zusätzlich habe ich eine Android-App (Java) entwickelt, welche die Rankings darstellt.<br><br>Da sich der Cup und die Schnittstellen immer wieder ändern und es inzwischen auf <a href=\"https://trackmania.io/#/cotd\">trackmania.io</a> ebenfalls eine Rangliste für den Cup des Tages gibt, fehlt mir mittlerweile die Zeit, das Projekt weiter zu pflegen. Deshalb habe ich es eingestellt.",
+      "type": "Open Source"
+    }
+  }
+}

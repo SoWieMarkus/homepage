@@ -1,0 +1,25 @@
+<div class="welcome">
+  <img src="profile-picture.jpeg" alt="Markus Wieland" class="profile-image">
+  <div>
+    <h1>{{"profile.greeting" | translate }}</h1>
+    <h2>{{"profile.introduction" | translate }}</h2>
+    <span class="current-role">{{"profile.current-role" | translate }}</span>
+    <div class="socials">
+      <a href="https://github.com/SoWieMarkus">
+        <mat-icon svgIcon="github"></mat-icon>
+      </a>
+      <a href="https://www.linkedin.com/in/markus-wieland-b8b957219/">
+        <mat-icon svgIcon="linkedin"></mat-icon>
+      </a>
+      <a href="mailto:markus.u.wieland@gmail.com">
+        <mat-icon>mail</mat-icon>
+      </a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <p>{{"profile.summary" |translate }}</p>
+</section>
+
+<app-technologies [technologies]="technologies()"></app-technologies>

@@ -1,0 +1,27 @@
+<section>
+  <h2>{{"education.header" | translate }}</h2>
+  <mat-divider />
+  <table class="table-with-spacing">
+    @for(education of educationService.education(); track education.startDate) {
+    <tr>
+      <td class="table-time-frame">
+        @if (education.endDate) {
+        {{ education.startDate | date:"yyyy" }} - {{ education.endDate | date:"yyyy" }}
+        } @else {
+        <span>{{"common.since" | translate }}</span> {{ education.startDate | date:"MM/yyyy" }}
+        }
+
+      <td class="table-description">
+        <div>
+          <div class="title">{{education.degree | translate }}</div>
+          <div class="subtitle"> {{education.institution | translate }}</div>
+          @for (specialization of education.specialization; track specialization.title) {
+          <div class="description">{{specialization.title | translate }}: {{specialization.description | translate }}
+          </div>
+          }
+        </div>
+      </td>
+    </tr>
+    }
+  </table>
+</section>

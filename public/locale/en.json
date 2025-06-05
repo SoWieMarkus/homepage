@@ -1,0 +1,131 @@
+{
+  "common": {
+    "since": "since",
+    "location": {
+      "dresden": "Dresden, Germany",
+      "berlin": "Berlin, Germany"
+    }
+  },
+  "profile": {
+    "greeting": "Hey! 👋",
+    "introduction": "I am Markus Wieland.",
+    "current-role": "Developer @ SAP Cloud Infrastructure",
+    "summary": "TODO"
+  },
+  "work": {
+    "header": "Work Experience",
+    "sap": {
+      "company": "SAP Cloud Infrastructure",
+      "role": "Cloud Native Developer",
+      "description": "TODO"
+    },
+    "else42": {
+      "company": "else42 GmbH",
+      "student": {
+        "role": "Student Assistant",
+        "description": "TODO"
+      },
+      "full": {
+        "role": "Software Developer (Fullstack)",
+        "description": "TODO"
+      }
+    },
+    "tud": {
+      "company": "Technical University of Dresden",
+      "role": "Student Assistant",
+      "description": "TODO"
+    },
+    "ipms": {
+      "company": "Fraunhofer Institute for Photonic Microsystems",
+      "role": "Student Assistant",
+      "description": "TODO"
+    }
+  },
+  "education": {
+    "header": "Education",
+    "tud": {
+      "degree": "TODO",
+      "institution": "Technical University of Dresden",
+      "specialization": {
+        "minor": {
+          "title": "Minor",
+          "description": "Geoinformatics"
+        },
+        "major": {
+          "title": "Major",
+          "description": "Software Engineering & Computer Graphics"
+        },
+        "thesis": {
+          "title": "Diploma Thesis",
+          "description": "Design and evaluation of a smartphone-based eye-tracking solution for cycling with high robustness against changing environmental conditions (Grade 1.0)"
+        },
+        "final-grade": {
+          "title": "Final Grade",
+          "description": "1,3"
+        }
+      }
+    },
+    "jah": {
+      "degree": "Abitur",
+      "institution": "Julius-Ambrosius-Hülße Gymnasium",
+      "specialization": {
+        "subjects": {
+          "title": "Advanced Courses",
+          "description": "Mathematics, Physics"
+        },
+        "thesis": {
+          "title": "Thesis",
+          "description": "Approximations to the number Pi and current discussions on the topic"
+        }
+      }
+    }
+  },
+  "projects": {
+    "header": "Projects",
+    "cortex": {
+      "title": "Cortex",
+      "description": "TODO",
+      "type": "SAP GCID | Open Source"
+    },
+    "batteryvision3d": {
+      "title": "BatteryVision3D",
+      "description": "TODO",
+      "type": "else42 GmbH | ACCURE Battery Intelligence GmbH"
+    },
+    "testweasel": {
+      "title": "TestWeasel",
+      "description": "TODO",
+      "type": "else42 GmbH"
+    },
+    "windsight3d": {
+      "title": "WindSight3D",
+      "description": "TODO",
+      "type": "else42 GmbH | Iqony Solutions"
+    },
+    "thesis": {
+      "title": "Diploma Thesis",
+      "description": "I wrote my diploma thesis as part of the PrioBike project – an initiative by the City of Hamburg aimed at making cycling in the city more attractive. At the Technical University of Dresden, an app was developed for cyclists that, in addition to navigation, also provides users with speed recommendations to help them reach the next traffic light while it is green.<br><br>A key concern was the safety of cyclists in road traffic. Since a smartphone mounted on the handlebars can be a potential distraction, a tool was to be developed to measure, as part of a study, how often and at what times users look at their phones, in order to derive possible design changes. At the same time, other multimodal methods such as acoustic or haptic signals were tested to see if they could reduce distraction. The tool can also be used for such evaluations.<br><br>My task was to develop and evaluate a concept for reliably detecting, using the front camera of a smartphone mounted on the handlebars, whether the user is looking at the phone while riding and under various environmental conditions. I tried different methods: First, the 3D position and orientation of the user were determined using face landmark detection and mapped onto a sample 3D head template. Then, a convolutional neural network (CNN) was used to calculate the gaze direction vector. Using position and gaze direction, it was then virtually determined whether the gaze fell on the smartphone. Various models for face and gaze detection were evaluated, as well as approaches that only used head rotation – for example, when the eyes were covered by sunglasses.<br><br>The methods were tested using recordings of different people in various situations and with different accessories. Individual frames were manually labeled (looking at the phone or not). For the ideal position and size of the virtual smartphone, hyperparameter tuning was performed so that the highest possible F1 score could be achieved for all test recordings with the labeled data.<br><br>The exact results and details can be found in the thesis.",
+      "type": "Technical University of Dresden"
+    },
+    "priobike": {
+      "title": "PrioBike",
+      "description": "PrioBike is a project by the City of Hamburg aimed at making cycling in the city more attractive. The goal is to speed up bicycle traffic, reduce waiting times, and increase safety for cyclists. A central part of the project is an app developed at the Technical University of Dresden. The app provides navigation specifically for cyclists and uses traffic light data to give users speed recommendations so they can reach the next green light.<br><br>As a student assistant, I contributed to the development of the app. I was able to use my experience from my minor in geoinformatics to calculate accident hotspots for cyclists based on geodata and make this information available in the app.<br><br>I also wrote my diploma thesis as part of this project. I developed and evaluated a concept for using the front camera of a smartphone mounted on the handlebars to determine whether a cyclist is looking at their phone or not. This tool can be used, for example, to quantitatively measure distraction caused by the app while riding during a study.",
+      "type": "Technical University of Dresden"
+    },
+    "wheelgpt": {
+      "title": "WheelGPT",
+      "description": "WheelGPT is a Twitch bot for Trackmania streamers that I developed in TypeScript using <a href=\"https://tmijs.com/\">tmi.js</a>. Streamers can install an <a href=\"https://openplanet.dev/plugin/wheelgpt-plugin\">OpenPlanet plugin</a> in the game. Through a web application built with Angular available at <a href=\"https://wheelgpt.dev/\">wheelgpt.dev</a>, users can log in via Twitch SSO and connect the bot to their channel. After connecting, a token is generated, which then needs to be added to the plugin in the game.<br><br>While playing, the plugin sends data about the current map and new personal best times. Viewers can use a chat command to find out which map the streamer is currently playing and, if available, receive a download link for the map.<br><br>Additionally, WheelGPT offers a game for viewers: they can guess the streamer's next personal best time on the current map. When the streamer sets a new best time, the result is posted in the chat, including which viewer made the closest guess. There is no prize for winning, but it adds an interactive element for the community. The bot is used, among others, by the Twitch streamer <a href=\"https://www.twitch.tv/granadyy\">GranaDy</a>.",
+      "type": "Open Source"
+    },
+    "dvb": {
+      "title": "DVB Timetable App",
+      "description": "There used to be Faplino, a popular timetable app for Dresden, but at some point it was no longer maintained (see for example <a href=\"https://www.reddit.com/r/dresden/comments/15hrcfz/wei%C3%9F_jemand_was_mit_der_faplinoapp_f%C3%BCr_android/\">discussion on Reddit</a>, which also mentions this project). During my studies, I came across the documentation for the VVO API (Verkehrsverbund Oberelbe) and had the idea to develop my own app. Using Java and Android Studio, I built an Android app that provides stop information, allowing users to see the next departures of buses and trams. There is also a connection search between two stops (not from addresses). The trip details can be visualized on a map.",
+      "type": "Open Source"
+    },
+    "cotd-leaderboard": {
+      "title": "Cup of the Day Leaderboard",
+      "description": "I enjoy playing Trackmania, a racing game where the goal is to complete tracks as quickly as possible. Every day at 7 PM (CET/CEST), a new Track of the Day is released, and at the same time, the Cup of the Day (COTD) starts on this track. After a qualification round, all participants are divided into divisions of 64 players each – the fastest compete in Division 1. Then, the track is played repeatedly, and the slowest players are eliminated after each round.<br><br>Since there was no official leaderboard evaluating results across multiple cups, I built my own leaderboard. Players earn points based on their placement, which are used to calculate monthly and overall rankings. A custom bot collects the results, processes the data, and generates the rankings. These are provided via a Spring Boot REST API, which is accessed by an Android app (Java) I also developed.<br><br>However, the cup format and the result interfaces change from time to time, and there is now also a leaderboard on <a href=\"https://trackmania.io/#/cotd\">trackmania.io</a>. Since I no longer have the time to maintain the project, I decided to discontinue it.",
+      "type": "Open Source"
+    }
+  }
+}

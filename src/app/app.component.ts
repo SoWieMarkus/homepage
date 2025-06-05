@@ -1,12 +1,48 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { WorkExperienceComponent } from "./components/work-experience/work-experience.component";
+import { EducationComponent } from "./components/education/education.component";
+import { DomSanitizer } from '@angular/platform-browser';
+import { MatIconRegistry } from '@angular/material/icon';
+import { ProfileComponent } from "./components/profile/profile.component";
+import { ProjectsComponent } from "./components/projects/projects.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [WorkExperienceComponent, EducationComponent, ProfileComponent, ProjectsComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'homepage';
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly registry = inject(MatIconRegistry);
+  private readonly translateService = inject(TranslateService);
+
+  constructor() {
+    this.initializeLanguageService();
+    this.initializeIcons();
+  }
+
+  private initializeIcons() {
+    const icons = ["github", "linkedin"];
+    for (const icon of icons) {
+      this.registry.addSvgIcon(icon, this.sanitizer.bypassSecurityTrustResourceUrl(`icons/${icon}.svg`));
+    }
+  }
+
+  private initializeLanguageService() {
+    this.translateService.setDefaultLang("en");
+    const cachedLanguage = localStorage.getItem('language');
+    if (cachedLanguage) {
+      this.translateService.use(cachedLanguage);
+      return;
+    }
+    const browserLanguage = this.translateService.getBrowserLang();
+    // Use browser language if available, otherwise default to English
+    this.translateService.use(browserLanguage?.match(/de|en/) ? browserLanguage : 'en');
+  }
+
+  public switchLanguage(lang: "de" | "en") {
+    this.translateService.use(lang);
+  }
 }

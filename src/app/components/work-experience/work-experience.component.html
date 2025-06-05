@@ -1,0 +1,25 @@
+<section>
+  <h2>{{"work.header" | translate }}</h2>
+  <mat-divider />
+  <table class="table-with-spacing">
+    @for (workExperience of workExperienceService.workExperiences(); track workExperience.startDate) {
+    <tr>
+      <td class="table-time-frame">
+        @if (workExperience.endDate) {
+        {{ workExperience.startDate | date:"MM/yyyy" }} - {{ workExperience.endDate | date:"MM/yyyy" }}
+        } @else {
+        <span>{{"common.since" | translate}}</span> {{ workExperience.startDate | date:"MM/yyyy" }}
+        }
+
+      <td class="table-description">
+        <div>
+          <div class="title">{{workExperience.role | translate}}</div>
+          <div class="subtitle">{{workExperience.company | translate}}</div>
+          <div class="description">{{workExperience.description | translate}}</div>
+        </div>
+        <app-technologies [technologies]="workExperience.technologies" />
+      </td>
+    </tr>
+    }
+  </table>
+</section>

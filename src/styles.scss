@@ -1,1 +1,73 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@include mat.chips-overrides((with-avatar-avatar-shape-radius:0,
+    elevated-container-color: #eee,
+    container-shape-radius: 16px,
+    outline-width: 0,
+  ));
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.table-time-frame {
+  text-align: right;
+  vertical-align: top;
+  width: 20%;
+}
+
+.table-description {
+  width: 80%;
+  vertical-align: top;
+}
+
+.title {
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+.table-with-spacing {
+  border-collapse: separate;
+  border-spacing: 0.5rem 1.5rem;
+}
+
+
+.subtitle {
+  font-size: 1.1rem;
+  margin: 0;
+  font-style: italic;
+}
+
+table .description {
+  font-size: 1rem;
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .table-time-frame {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .table-description {
+    display: block;
+    width: 100%;
+  }
+
+  h1 {
+    text-align: center;
+  }
+
+  h2 {
+    text-align: center;
+  }
+
+}
