@@ -38,7 +38,7 @@
     "ipms": {
       "company": "Fraunhofer-Institut für Photonische Mikrosysteme",
       "role": "Studentischer Mitarbeiter",
-      "description": "Mitentwicklung des Manufacturing Execution Systems des Fraunhofer-Instituts zur Steuerung der Produktion von MEMS Mikrochips."
+      "description": "Mitentwicklung und Dokumentation des Manufacturing Execution Systems des Fraunhofer-Instituts zur Steuerung der Produktion von MEMS Mikrochips."
     }
   },
   "education": {
@@ -99,7 +99,7 @@
     },
     "windsight3d": {
       "title": "WindSight3D",
-      "description": "TODO",
+      "description": "WindSight3D ist ein digitaler Zwilling von Windparks, entwickelt mit Three.js und Angular. Die Anwendung visualisiert die Ausrichtung, Windgeschwindigkeit, Rotorgeschwindigkeit und Leistung jeder einzelnen Anlage sowie die aktuellen Wetterbedingungen. Der erste Prototyp entstand im Rahmen eines Wettbewerbs von Iqony Solutions, der Teil des Innovationsprogramms Deutschland 4.0 war. Meine ehemalige Firma else42 GmbH hat daran teilgenommen und <a href=\"https://www.linkedin.com/posts/else42-gmbh_energiewende-activity-7136282607616434176-aqKL?utm_source=share&utm_medium=member_desktop&rcm=ACoAADcixtsBCYqbA5A_WCfQIVUUKYjGZm9Ir-s\">den ersten Platz belegt</a>. Im Anschluss wurde in Zusammenarbeit mit Iqony Solutions ein produktives System entwickelt. Dafür habe ich einen Service entwickelt, welcher Rohdaten der Anlagen aufarbeitet, in eine Datenbank schreibt und dann per REST API zugänglich macht. Auch bei der Visualisierung der Daten mit Three.js habe ich die Rolle des Chefentwicklers übernommen.",
       "type": "else42 GmbH | Iqony Solutions"
     },
     "thesis": {
@@ -118,7 +118,7 @@
       "type": "Open Source"
     },
     "pushy-island": {
-      "title": "Pushy Island Android",
+      "title": "Pushy Island App",
       "description": "TODO",
       "type": "Open Source"
     },

@@ -99,7 +99,7 @@
     },
     "windsight3d": {
       "title": "WindSight3D",
-      "description": "TODO",
+      "description": "WindSight3D is a digital twin of wind farms, developed with Three.js and Angular. The application visualizes the orientation, wind speed, rotor speed, and power output of each individual turbine, as well as the current weather conditions. The first prototype was created as part of a competition organized by Iqony Solutions, which was part of the Germany 4.0 innovation program. My former company else42 GmbH participated and <a href=\"https://www.linkedin.com/posts/else42-gmbh_energiewende-activity-7136282607616434176-aqKL?utm_source=share&utm_medium=member_desktop&rcm=ACoAADcixtsBCYqbA5A_WCfQIVUUKYjGZm9Ir-s\">won first place</a>. Afterwards, a productive system was developed in collaboration with Iqony Solutions. For this, I developed a service that processes raw data from the wind farms, aggregates it, writes it to a database, and makes it accessible via a REST API. I also took on the role of lead developer for the data visualization with Three.js.",
       "type": "else42 GmbH | Iqony Solutions"
     },
     "thesis": {
@@ -111,6 +111,11 @@
       "title": "PrioBike",
       "description": "PrioBike is a project by the City of Hamburg aimed at making cycling in the city more attractive. The goal is to speed up bicycle traffic, reduce waiting times, and increase safety for cyclists. A central part of the project is an app developed at the Technical University of Dresden. The app provides navigation specifically for cyclists and uses traffic light data to give users speed recommendations so they can reach the next green light.<br><br>As a student assistant, I contributed to the development of the app. I was able to use my experience from my minor in geoinformatics to calculate accident hotspots for cyclists based on geodata and make this information available in the app.<br><br>I also wrote my diploma thesis as part of this project. I developed and evaluated a concept for using the front camera of a smartphone mounted on the handlebars to determine whether a cyclist is looking at their phone or not. This tool can be used, for example, to quantitatively measure distraction caused by the app while riding during a study.",
       "type": "Technical University of Dresden"
+    },
+    "pushy-island": {
+      "title": "Pushy Island App",
+      "description": "TODO",
+      "type": "Open Source"
     },
     "wheelgpt": {
       "title": "WheelGPT",
