@@ -1,18 +1,32 @@
 .container {
-    width: 60%;
-    margin: 0 20%;
-    padding: 1rem;
-    box-sizing: border-box;
-    min-height: calc(90vh - 64px);
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+  width: 60%;
+  margin: 0 20%;
+  padding: 1rem;
+  box-sizing: border-box;
+  min-height: calc(90vh - 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (max-width: 1200px) {
+  .container {
+    width: 90%;
+    margin: 0 5%;
+  }
 }
 
 @media (max-width: 1000px) {
-    .container {
-        width: 100%;
-        padding: 1rem;
-        margin: 0;
-    }
+  .container {
+    width: 100%;
+    padding: 1rem;
+    margin: 0;
+  }
+}
+
+@media (min-width: 2000px) {
+  .container {
+    width: 50%;
+    margin: 0 25%;
+  }
 }
