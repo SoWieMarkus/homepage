@@ -6,18 +6,12 @@ on:
       - main
 
 jobs:
-  test:
+  build-and-push:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Run Biome CI check
-        run: npx @biomejs/biome ci
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
@@ -33,7 +27,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/homepage:latest
+          tags: ${{ secrets.DOCKER_USERNAME }}/narflympics:latest
 
       - name: Logout from Docker Hub
         run: docker logout

@@ -1,13 +1,15 @@
-name: Biome CI
+name: Test & Lint
 
 on:
+  push:
+    branches:
+      - "main"
   pull_request:
     branches:
-      - main
       - "*"
 
 jobs:
-  biome:
+  test-and-lint:
     runs-on: ubuntu-latest
 
     steps:
@@ -17,7 +19,10 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Angular project
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Build the project
         run: npm run build
 
       - name: Run Biome CI check
