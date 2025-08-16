@@ -1,4 +1,4 @@
-FROM node:24.5.0-alpine AS build
+FROM node:24.6.0-alpine AS build
 WORKDIR /homepage
 RUN npm cache clean --force
 COPY . .
@@ -6,7 +6,7 @@ RUN npm install
 RUN npm run build
 
 
-FROM node:24.5.0-alpine AS nginx
+FROM node:24.6.0-alpine AS nginx
 COPY --from=build /homepage/dist/homepage/browser /usr/share/nginx/html
 COPY /nginx.conf  /etc/nginx/conf.d/default.conf
 EXPOSE 80
