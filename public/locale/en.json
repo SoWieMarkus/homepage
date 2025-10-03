@@ -9,8 +9,7 @@
   "profile": {
     "greeting": "Hey! 👋",
     "introduction": "I am Markus Wieland.",
-    "current-role": "Developer @ SAP Cloud Infrastructure",
-    "summary": "TODO"
+    "current-role": "Developer @ SAP Cloud Infrastructure"
   },
   "work": {
     "header": "Work Experience",
