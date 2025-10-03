@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { WorkExperienceComponent } from "./components/work-experience/work-experience.component";
 import { EducationComponent } from "./components/education/education.component";
 import { DomSanitizer } from '@angular/platform-browser';
@@ -10,7 +10,7 @@ import { MatDivider } from '@angular/material/divider';
 
 @Component({
   selector: 'app-root',
-  imports: [WorkExperienceComponent, EducationComponent, ProfileComponent, ProjectsComponent, MatIcon, MatDivider],
+  imports: [WorkExperienceComponent, EducationComponent, ProfileComponent, ProjectsComponent, MatIcon, MatDivider, TranslatePipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -50,5 +50,6 @@ export class AppComponent {
     localStorage.setItem("language", lang);
     this.translateService.use(lang);
   }
+
 
 }

@@ -1,7 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { Technology } from '../../models/technology';
 import { Technologies } from '../../models';
@@ -38,6 +38,5 @@ export class ProfileComponent {
     Technologies.React,
     Technologies.Flutter,
     Technologies.Electron,
-  ])
-
+  ]);
 }

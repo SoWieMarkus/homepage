@@ -56,3 +56,10 @@ footer .footer-container>* {
   align-items: center;
   white-space: nowrap;
 }
+
+.centered-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}

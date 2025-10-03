@@ -4,7 +4,8 @@
     "location": {
       "dresden": "Dresden, Deutschland",
       "berlin": "Berlin, Deutschland"
-    }
+    },
+    "choose-language": "Sprache auswählen"
   },
   "profile": {
     "greeting": "Hey! 👋",
