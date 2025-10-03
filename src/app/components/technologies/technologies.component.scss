@@ -1,0 +1,9 @@
+// Override angular material chip set styling to allow centering the chips inside
+// Can be activated by adding the class 'centered' to the mat-chip-set element
+// In this component you can conditionally add this class via the input 'shouldCenter'
+// Used for the profile section
+:host ::ng-deep {
+    .centered .mdc-evolution-chip-set__chips {
+        justify-content: center !important;
+    }
+}

@@ -1,10 +1,9 @@
 <section>
-  <mat-chip-set>
+  <mat-chip-set [class.centered]="shouldCenter()">
     @for (technology of technologies(); track technology.name) {
     <mat-chip class="technology">
       <img matChipAvatar [src]="technology.icon" [alt]="technology.name" />
       {{ technology.name }}</mat-chip>
     }
   </mat-chip-set>
-
 </section>
