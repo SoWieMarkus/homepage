@@ -29,3 +29,30 @@
     margin: 0 25%;
   }
 }
+
+footer {
+  flex-shrink: 0;
+  padding: 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+footer .footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer .footer-container>* {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}

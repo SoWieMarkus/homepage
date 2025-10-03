@@ -3,13 +3,13 @@ import { TranslateService } from '@ngx-translate/core';
 import { WorkExperienceComponent } from "./components/work-experience/work-experience.component";
 import { EducationComponent } from "./components/education/education.component";
 import { DomSanitizer } from '@angular/platform-browser';
-import { MatIconRegistry } from '@angular/material/icon';
+import { MatIcon, MatIconRegistry } from '@angular/material/icon';
 import { ProfileComponent } from "./components/profile/profile.component";
 import { ProjectsComponent } from "./components/projects/projects.component";
 
 @Component({
   selector: 'app-root',
-  imports: [WorkExperienceComponent, EducationComponent, ProfileComponent, ProjectsComponent],
+  imports: [WorkExperienceComponent, EducationComponent, ProfileComponent, ProjectsComponent, MatIcon],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -17,6 +17,8 @@ export class AppComponent {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly registry = inject(MatIconRegistry);
   private readonly translateService = inject(TranslateService);
+
+  protected readonly year = new Date().getFullYear();
 
   constructor() {
     this.initializeLanguageService();
@@ -31,18 +33,21 @@ export class AppComponent {
   }
 
   private initializeLanguageService() {
-    this.translateService.setDefaultLang("en");
-    const cachedLanguage = localStorage.getItem('language');
+    this.translateService.setFallbackLang("en");
+    const cachedLanguage = localStorage.getItem("language");
     if (cachedLanguage) {
       this.translateService.use(cachedLanguage);
       return;
     }
     const browserLanguage = this.translateService.getBrowserLang();
+
     // Use browser language if available, otherwise default to English
-    this.translateService.use(browserLanguage?.match(/de|en/) ? browserLanguage : 'en');
+    this.translateService.use(browserLanguage?.match(/de|en/) ? browserLanguage : "en");
   }
 
   public switchLanguage(lang: "de" | "en") {
+    localStorage.setItem("language", lang);
     this.translateService.use(lang);
   }
+
 }
