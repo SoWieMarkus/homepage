@@ -86,7 +86,7 @@ export class ProjectsService {
       title: "projects.wheelgpt.title",
       description: "projects.wheelgpt.description",
       thumbnail: "images/wheelgpt.jpeg",
-      repository: "https://github.com/WheelGPT",
+      repository: "https://github.com/SoWieMarkus/wheelgpt",
       url: "https://wheelgpt.dev",
       type: "projects.wheelgpt.type",
       technologies: [
@@ -139,7 +139,7 @@ export class ProjectsService {
       title: "projects.pushy-island.title",
       description: "projects.pushy-island.description",
       thumbnail: "images/pushy-island.png",
-      repository: "https://github.com/SoWieMarkus/pushy-island",
+      repository: "https://github.com/SoWieMarkus/pushy-island-android",
       type: "projects.pushy-island.type",
       technologies: [
         Technologies.AndroidStudio,
