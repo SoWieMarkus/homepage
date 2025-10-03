@@ -15,7 +15,6 @@ import { TechnologiesComponent } from "../technologies/technologies.component";
 })
 export class ProfileComponent {
 
-  protected readonly birthday = signal(new Date(2000, 4, 9));
   protected readonly technologies = signal<Technology[]>([
     Technologies.Go,
     Technologies.TypeScript,
