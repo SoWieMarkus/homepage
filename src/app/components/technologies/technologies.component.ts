@@ -12,4 +12,6 @@ export class TechnologiesComponent {
 
   public readonly technologies = input.required<Technology[]>();
 
+  public readonly shouldCenter = input<boolean>(false); //
+
 }
