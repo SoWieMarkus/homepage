@@ -43,7 +43,7 @@
   "education": {
     "header": "Education",
     "tud": {
-      "degree": "TODO",
+      "degree": "Diplom-Informatiker (equivalent to Master's degree in Computer Science)",
       "institution": "Technical University of Dresden",
       "specialization": {
         "minor": {
@@ -83,8 +83,8 @@
     "header": "Projects",
     "cortex": {
       "title": "Cortex",
-      "description": "TODO",
-      "type": "SAP GCID | Open Source"
+      "description": "Cortex is a modular and extensible service for initial placement and scheduling in cloud-native environments covering workloads such as compute, storage, network, and other scheduling domains. It improves resource utilization and operational performance by making smart placement decisions based on the current state of the environment and defined constraints and objectives. I contributed to the development of this open-source project as part of my work at SAP Cloud Infrastructure.",
+      "type": "SAP Cloud Infrastructure | Open Source"
     },
     "batteryvision3d": {
       "title": "BatteryVision3D",
@@ -98,37 +98,37 @@
     },
     "windsight3d": {
       "title": "WindSight3D",
-      "description": "WindSight3D is a digital twin of wind farms, developed with Three.js and Angular. The application visualizes the orientation, wind speed, rotor speed, and power output of each individual turbine, as well as the current weather conditions. The first prototype was created as part of a competition organized by Iqony Solutions, which was part of the Germany 4.0 innovation program. My former company else42 GmbH participated and <a href=\"https://www.linkedin.com/posts/else42-gmbh_energiewende-activity-7136282607616434176-aqKL?utm_source=share&utm_medium=member_desktop&rcm=ACoAADcixtsBCYqbA5A_WCfQIVUUKYjGZm9Ir-s\">won first place</a>. Afterwards, a productive system was developed in collaboration with Iqony Solutions. For this, I developed a service that processes raw data from the wind farms, aggregates it, writes it to a database, and makes it accessible via a REST API. I also took on the role of lead developer for the data visualization with Three.js.",
+      "description": "WindSight3D is a digital twin of wind farms built with Three.js and Angular, visualizing turbine data like orientation, wind speed, and power output in real-time. The prototype <a href=\"https://www.linkedin.com/posts/else42-gmbh_energiewende-activity-7136282607616434176-aqKL?utm_source=share&utm_medium=member_desktop&rcm=ACoAADcixtsBCYqbA5A_WCfQIVUUKYjGZm9Ir-s\">won first place</a> in an Iqony Solutions competition as part of Germany 4.0. I developed the data processing backend that aggregates wind farm data and serves it via REST API, and led the Three.js visualization development for the production system.",
       "type": "else42 GmbH | Iqony Solutions"
     },
     "thesis": {
       "title": "Diploma Thesis",
-      "description": "I wrote my diploma thesis as part of the PrioBike project – an initiative by the City of Hamburg aimed at making cycling in the city more attractive. At the Technical University of Dresden, an app was developed for cyclists that, in addition to navigation, also provides users with speed recommendations to help them reach the next traffic light while it is green.<br><br>A key concern was the safety of cyclists in road traffic. Since a smartphone mounted on the handlebars can be a potential distraction, a tool was to be developed to measure, as part of a study, how often and at what times users look at their phones, in order to derive possible design changes. At the same time, other multimodal methods such as acoustic or haptic signals were tested to see if they could reduce distraction. The tool can also be used for such evaluations.<br><br>My task was to develop and evaluate a concept for reliably detecting, using the front camera of a smartphone mounted on the handlebars, whether the user is looking at the phone while riding and under various environmental conditions. I tried different methods: First, the 3D position and orientation of the user were determined using face landmark detection and mapped onto a sample 3D head template. Then, a convolutional neural network (CNN) was used to calculate the gaze direction vector. Using position and gaze direction, it was then virtually determined whether the gaze fell on the smartphone. Various models for face and gaze detection were evaluated, as well as approaches that only used head rotation – for example, when the eyes were covered by sunglasses.<br><br>The methods were tested using recordings of different people in various situations and with different accessories. Individual frames were manually labeled (looking at the phone or not). For the ideal position and size of the virtual smartphone, hyperparameter tuning was performed so that the highest possible F1 score could be achieved for all test recordings with the labeled data.<br><br>The exact results and details can be found in the thesis.",
+      "description": "Part of the PrioBike project by the City of Hamburg, which aims to make cycling more attractive. I developed and evaluated a smartphone-based eye-tracking solution for cyclists that uses the front camera and gaze detection to measure when users look at their handlebar-mounted phones. The system combines face landmark detection, 3D head pose estimation, and convolutional neural networks to determine gaze direction under various environmental conditions. This tool enables safety studies for cycling apps and helps optimize user interface design to reduce distraction while riding.",
       "type": "Technical University of Dresden"
     },
     "priobike": {
       "title": "PrioBike",
-      "description": "PrioBike is a project by the City of Hamburg aimed at making cycling in the city more attractive. The goal is to speed up bicycle traffic, reduce waiting times, and increase safety for cyclists. A central part of the project is an app developed at the Technical University of Dresden. The app provides navigation specifically for cyclists and uses traffic light data to give users speed recommendations so they can reach the next green light.<br><br>As a student assistant, I contributed to the development of the app. I was able to use my experience from my minor in geoinformatics to calculate accident hotspots for cyclists based on geodata and make this information available in the app.<br><br>I also wrote my diploma thesis as part of this project. I developed and evaluated a concept for using the front camera of a smartphone mounted on the handlebars to determine whether a cyclist is looking at their phone or not. This tool can be used, for example, to quantitatively measure distraction caused by the app while riding during a study.",
+      "description": "The PrioBike app allows cyclists in Hamburg to receive traffic light information while riding. You can use this information to adjust your riding behavior. For example, you can slow down if you know the light will remain red, or speed up to catch the next green phase. I contributed to the development of the app as part of the PrioBike research project at TU Dresden to explore this innovative way of cycling in harmony with traffic lights.",
       "type": "Technical University of Dresden"
     },
     "pushy-island": {
       "title": "Pushy Island App",
-      "description": "TODO",
+      "description": "A self-developed Android remake of the classic Pushy Island 🏝️ game from Lernwerkstatt 7. Includes all original levels and new challenges with computer science logic components.",
       "type": "Open Source"
     },
     "wheelgpt": {
       "title": "WheelGPT",
-      "description": "WheelGPT is a Twitch bot for Trackmania streamers that I developed in TypeScript using <a href=\"https://tmijs.com/\">tmi.js</a>. Streamers can install an <a href=\"https://openplanet.dev/plugin/wheelgpt-plugin\">OpenPlanet plugin</a> in the game. Through a web application built with Angular available at <a href=\"https://wheelgpt.dev/\">wheelgpt.dev</a>, users can log in via Twitch SSO and connect the bot to their channel. After connecting, a token is generated, which then needs to be added to the plugin in the game.<br><br>While playing, the plugin sends data about the current map and new personal best times. Viewers can use a chat command to find out which map the streamer is currently playing and, if available, receive a download link for the map.<br><br>Additionally, WheelGPT offers a game for viewers: they can guess the streamer's next personal best time on the current map. When the streamer sets a new best time, the result is posted in the chat, including which viewer made the closest guess. There is no prize for winning, but it adds an interactive element for the community. The bot is used, among others, by the Twitch streamer <a href=\"https://www.twitch.tv/granadyy\">GranaDy</a>.",
+      "description": "WheelGPT is a Twitch bot for Trackmania that lets viewers check the current map and guess the streamer's next personal best time. The bot connects with a self-developed Openplanet Trackmania plugin that collects in-game data.",
       "type": "Open Source"
     },
     "dvb": {
-      "title": "DVB Timetable App",
-      "description": "There used to be Faplino, a popular timetable app for Dresden, but at some point it was no longer maintained (see for example <a href=\"https://www.reddit.com/r/dresden/comments/15hrcfz/wei%C3%9F_jemand_was_mit_der_faplinoapp_f%C3%BCr_android/\">discussion on Reddit</a>, which also mentions this project). During my studies, I came across the documentation for the VVO API (Verkehrsverbund Oberelbe) and had the idea to develop my own app. Using Java and Android Studio, I built an Android app that provides stop information, allowing users to see the next departures of buses and trams. There is also a connection search between two stops (not from addresses). The trip details can be visualized on a map.",
+      "title": "DVB Fahrplan 🚌",
+      "description": "DVB Fahrplan 🚌 is an app for Dresden, Germany, that lets you check real-time departure times and connections for public transport.",
       "type": "Open Source"
     },
     "cotd-leaderboard": {
       "title": "Cup of the Day Leaderboard",
-      "description": "I enjoy playing Trackmania, a racing game where the goal is to complete tracks as quickly as possible. Every day at 7 PM (CET/CEST), a new Track of the Day is released, and at the same time, the Cup of the Day (COTD) starts on this track. After a qualification round, all participants are divided into divisions of 64 players each – the fastest compete in Division 1. Then, the track is played repeatedly, and the slowest players are eliminated after each round.<br><br>Since there was no official leaderboard evaluating results across multiple cups, I built my own leaderboard. Players earn points based on their placement, which are used to calculate monthly and overall rankings. A custom bot collects the results, processes the data, and generates the rankings. These are provided via a Spring Boot REST API, which is accessed by an Android app (Java) I also developed.<br><br>However, the cup format and the result interfaces change from time to time, and there is now also a leaderboard on <a href=\"https://trackmania.io/#/cotd\">trackmania.io</a>. Since I no longer have the time to maintain the project, I decided to discontinue it.",
+      "description": "Calculate a leaderboard for the Trackmania Cup of the Day 🏆, player statistics, and historical results and display it via an android app.",
       "type": "Open Source"
     }
   }
