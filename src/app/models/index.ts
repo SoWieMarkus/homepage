@@ -1,2 +1,5 @@
-export * as Skill from './skills';
-export type { TSkill } from './skill';
+export * from './project';
+export * from './skill';
+export * from './education';
+export * from './work-experience';
+export * from './cv';

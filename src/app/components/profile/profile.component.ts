@@ -1,10 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { Component, computed, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { TranslatePipe } from '@ngx-translate/core';
 import { MatChipsModule } from '@angular/material/chips';
-import type { TSkill } from '../../models';
-import { Skill } from '../../models';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
+import { CVService } from '../../services/cv.service';
 import { SkillsComponent } from "../skills/skills.component";
 
 @Component({
@@ -15,28 +14,9 @@ import { SkillsComponent } from "../skills/skills.component";
 })
 export class ProfileComponent {
 
-  protected readonly skills = signal<TSkill[]>([
-    Skill.Go,
-    Skill.TypeScript,
-    Skill.JavaScript,
-    Skill.NodeJS,
-    Skill.Python,
-    Skill.Java,
-    Skill.Cpp,
-    Skill.PHP,
-
-    Skill.Docker,
-    Skill.Kubernetes,
-    Skill.OpenStack,
-
-    Skill.HTML,
-    Skill.CSS,
-    Skill.SASS,
-    Skill.ThreeJS,
-
-    Skill.Angular,
-    Skill.React,
-    Skill.Flutter,
-    Skill.Electron,
-  ]);
+  protected readonly cvService = inject(CVService);
+  protected readonly skills = computed(() => this.cvService.cv()?.profile.importantSkills ?? []);
+  protected readonly name = computed(() => this.cvService.cv()?.profile.name ?? '');
+  protected readonly profilePicture = computed(() => this.cvService.cv()?.profile.picture ?? '');
+  protected readonly socials = computed(() => this.cvService.cv()?.profile.socials ?? {});
 }

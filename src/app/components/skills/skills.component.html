@@ -1,6 +1,6 @@
 <section>
   <mat-chip-set [class.centered]="shouldCenter()">
-    @for (skill of skills(); track $index) {
+    @for (skill of skillsToDisplay(); track $index) {
     <mat-chip>
       <img matChipAvatar [src]="skill.icon" [alt]="skill.name" />
       {{ skill.name }}</mat-chip>

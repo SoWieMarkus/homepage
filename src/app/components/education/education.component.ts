@@ -1,8 +1,8 @@
-import { Component, inject } from '@angular/core';
-import { EducationService } from '../../services/education.service';
 import { DatePipe } from '@angular/common';
-import { TranslatePipe } from '@ngx-translate/core';
+import { Component, computed, inject } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
+import { TranslatePipe } from '@ngx-translate/core';
+import { CVService } from '../../services/cv.service';
 
 @Component({
   selector: 'app-education',
@@ -12,6 +12,7 @@ import { MatDividerModule } from '@angular/material/divider';
 })
 export class EducationComponent {
 
-  protected readonly educationService = inject(EducationService);
+  protected readonly cvService = inject(CVService);
+  protected readonly education = computed(() => this.cvService.cv()?.education ?? []);
 
 }

@@ -1,8 +1,8 @@
-import { Component, inject } from '@angular/core';
-import { MatDividerModule } from "@angular/material/divider"
-import { TranslatePipe } from '@ngx-translate/core';
-import { WorkExperienceService } from '../../services/work-experience.service';
 import { DatePipe } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
+import { MatDividerModule } from "@angular/material/divider";
+import { TranslatePipe } from '@ngx-translate/core';
+import { CVService } from '../../services/cv.service';
 import { SkillsComponent } from "../skills/skills.component";
 
 @Component({
@@ -13,6 +13,7 @@ import { SkillsComponent } from "../skills/skills.component";
 })
 export class WorkExperienceComponent {
 
-  protected readonly workExperienceService = inject(WorkExperienceService);
+  protected readonly cvService = inject(CVService);
+  protected readonly experiences = computed(() => this.cvService.cv()?.workExperience ?? []);
 
 }
