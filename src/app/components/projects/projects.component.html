@@ -3,7 +3,7 @@
   <mat-divider />
 
   <div class="container">
-    @for (project of projectsService.projects(); track project.title) {
+    @for (project of projects(); track project.title) {
     <div class="project">
       <div class="header">
         <img class="thumbnail" [src]="project.thumbnail" alt="Thumnbail of the project" />

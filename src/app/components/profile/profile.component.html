@@ -1,19 +1,25 @@
 <div class="welcome">
-  <img src="profile-picture.jpeg" alt="Markus Wieland" class="profile-image">
+  <img [src]="profilePicture()" [alt]="name()" class="profile-image">
   <div>
     <h1>{{"profile.greeting" | translate }}</h1>
     <h2>{{"profile.introduction" | translate }}</h2>
     <span class="current-role">{{"profile.current-role" | translate }}</span>
     <div class="socials">
-      <a href="https://github.com/SoWieMarkus">
+      @if (socials().github !== undefined) {
+      <a [href]="socials().github">
         <mat-icon svgIcon="github"></mat-icon>
       </a>
-      <a href="https://www.linkedin.com/in/sowiemarkus/">
+      }
+      @if (socials().linkedin !== undefined) {
+      <a [href]="socials().linkedin">
         <mat-icon svgIcon="linkedin"></mat-icon>
       </a>
-      <a href="mailto:markus.u.wieland@gmail.com">
+      }
+      @if (socials().email !== undefined) {
+      <a [href]="'mailto:' + socials().email">
         <mat-icon>mail</mat-icon>
       </a>
+      }
     </div>
   </div>
 </div>

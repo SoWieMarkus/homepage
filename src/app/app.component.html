@@ -1,11 +1,14 @@
+@if (cvService.cv() !== null) {
 <div class="container">
   <app-profile></app-profile>
+  @if (cvService.cv() !== null) {
   <div class="centered-container">
-    <img class="flag" src="flags/de.jpg" alt="German Flag" (click)="switchLanguage('de')"
+    @for (language of cvService.cv()!.languages; track language.code) {
+    <img class="flag" [src]="language.flag" [alt]="language.name + ' Flag'" (click)="switchLanguage(language.code)"
       [matTooltip]="'common.choose-language' | translate">
-    <img class="flag" src="flags/en.jpg" alt="UK Flag" (click)="switchLanguage('en')"
-      [matTooltip]="'common.choose-language' | translate">
+    }
   </div>
+  }
   <app-projects></app-projects>
   <app-work-experience></app-work-experience>
   <app-education></app-education>
@@ -20,3 +23,4 @@
     <span>© {{year}}, Markus Wieland</span>
   </div>
 </footer>
+}
