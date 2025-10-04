@@ -1,7 +1,31 @@
 @use '@angular/material' as mat;
 
+:root {
+  --accent-background: #f1f1f1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-background: #1f1f1f;
+    @include mat.icon-overrides((color: #f1f1f1,
+      ));
+
+    // Make GitHub icon white in dark mode
+    mat-icon[svgIcon="github"] {
+      filter: invert(1);
+    }
+  }
+}
+
+html {
+  color-scheme: light dark;
+  @include mat.theme((color: mat.$violet-palette,
+      typography: Roboto,
+      density: 0));
+}
+
 @include mat.chips-overrides((with-avatar-avatar-shape-radius:0,
-    elevated-container-color: #eee,
+    elevated-container-color: var(--accent-background),
     container-shape-radius: 16px,
     outline-width: 0,
   ));
