@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon, MatIconRegistry } from '@angular/material/icon';
 import { MatTooltip } from "@angular/material/tooltip";
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, Title } from '@angular/platform-browser';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { EducationComponent } from "./components/education/education.component";
 import { ProfileComponent } from "./components/profile/profile.component";
@@ -20,6 +20,7 @@ export class AppComponent {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly registry = inject(MatIconRegistry);
   private readonly translateService = inject(TranslateService);
+  private readonly title = inject(Title);
 
   protected readonly cvService = inject(CVService);
   protected readonly year = new Date().getFullYear();
@@ -39,7 +40,10 @@ export class AppComponent {
     this.initializeIcons();
     // First load the CV
     // Then initialize the language service since this is dependend on the languages provided in the CV
-    this.cvService.initialize().then(() => this.initializeLanguageService());
+    this.cvService.initialize().then(() => {
+      this.initializeLanguageService();
+      this.title.setTitle(this.cvService.cv()!.profile.name);
+    });
   }
 
 
