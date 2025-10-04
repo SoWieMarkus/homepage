@@ -9,4 +9,4 @@ RUN npm run build
 FROM node:24.9.0-alpine AS nginx
 COPY --from=build /homepage/dist/homepage/browser /usr/share/nginx/html
 COPY /nginx.conf  /etc/nginx/conf.d/default.conf
-EXPOSE 8080
+EXPOSE 2025
