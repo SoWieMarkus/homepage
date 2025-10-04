@@ -50,6 +50,4 @@ export class AppComponent {
     localStorage.setItem("language", lang);
     this.translateService.use(lang);
   }
-
-
 }
