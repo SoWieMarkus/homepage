@@ -89,12 +89,12 @@
     },
     "batteryvision3d": {
       "title": "BatteryVision3D",
-      "description": "TODO",
+      "description": "BatteryVision3D ist ein digitaler Zwilling von Großbatterieparks, entwickelt in Zusammenarbeit mit ACCURE Battery Intelligence. Die Anwendung visualisiert wichtige Batterieeigenschaften wie Ladestand und Gesundheitszustand der einzelnen Batterien in Echtzeit. Das System ermöglicht es Betreibern, den Zustand ihrer Batterieparks zu überwachen und fundierte Entscheidungen für Wartung und Optimierung zu treffen. Ich trug als Developer zur Entwicklung dieser Visualisierung bei.",
       "type": "else42 GmbH | ACCURE Battery Intelligence GmbH"
     },
     "testweasel": {
       "title": "TestWeasel",
-      "description": "TODO",
+      "description": "TestWeasel ist eine Electron-App mit Angular, die die OpenAI API nutzt, um Frontend-Tests prompt-basiert zu automatisieren. Die Anwendung ermöglicht es Entwicklern, Testfälle durch natürliche Sprache zu beschreiben, welche dann automatisch in ausführbare Tests umgewandelt werden. Dies vereinfacht den Testprozess erheblich und macht automatisiertes Testen für Entwickler aller Erfahrungslevel zugänglicher. Ich war Lead Developer für dieses Projekt, bis ich das Unternehmen im April 2025 verließ.",
       "type": "else42 GmbH"
     },
     "windsight3d": {
@@ -109,7 +109,7 @@
     },
     "priobike": {
       "title": "PrioBike",
-      "description": "Die PrioBike-App ermöglicht es Radfahrern in Hamburg, während der Fahrt Ampel-Informationen zu erhalten. Du kannst diese Informationen nutzen, um dein Fahrverhalten anzupassen. Zum Beispiel kannst du langsamer fahren, wenn du weißt, dass die Ampel rot bleibt, oder beschleunigen, um die nächste Grünphase zu erwischen. Ich trug zur Entwicklung der App als Teil des PrioBike-Forschungsprojekts an der TU Dresden bei, um diese innovative Art des Radfahrens im Einklang mit Ampeln zu erforschen.",
+      "description": "Die PrioBike-App ermöglicht es Radfahrern in Hamburg, während der Fahrt Ampel-Informationen zu erhalten. Man kann diese Informationen nutzen, um sein Fahrverhalten anzupassen. Zum Beispiel kann man langsamer fahren, wenn man weiß, dass die Ampel rot bleibt, oder beschleunigen, um die nächste Grünphase zu erwischen. Ich trug zur Entwicklung der App als Teil des PrioBike-Forschungsprojekts an der TU Dresden bei, um diese innovative Art des Radfahrens im Einklang mit Ampeln zu erforschen.",
       "type": "Technische Universität Dresden"
     },
     "wheelgpt": {
@@ -124,7 +124,7 @@
     },
     "dvb": {
       "title": "DVB Fahrplan 🚌",
-      "description": "DVB Fahrplan 🚌 ist eine App für Dresden, Deutschland, mit der du Echtzeit-Abfahrtszeiten und Verbindungen für den öffentlichen Nahverkehr abfragen kannst.",
+      "description": "DVB Fahrplan 🚌 ist eine App für Dresden, Deutschland, mit der man Echtzeit-Abfahrtszeiten und Verbindungen für den öffentlichen Nahverkehr abfragen kann.",
       "type": "Open Source"
     },
     "cotd-leaderboard": {

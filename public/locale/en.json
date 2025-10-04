@@ -89,12 +89,12 @@
     },
     "batteryvision3d": {
       "title": "BatteryVision3D",
-      "description": "TODO",
+      "description": "BatteryVision3D is a digital twin of large-scale battery parks, developed in collaboration with ACCURE Battery Intelligence. The application visualizes important battery properties such as charge level and health status of individual batteries in real-time. The system enables operators to monitor the condition of their battery parks and make informed decisions for maintenance and optimization. I contributed as a developer to the development of this innovative visualization solution.",
       "type": "else42 GmbH | ACCURE Battery Intelligence GmbH"
     },
     "testweasel": {
       "title": "TestWeasel",
-      "description": "TODO",
+      "description": "TestWeasel is an Electron app with Angular that uses the OpenAI API to automate frontend testing in a prompt-based manner. The application allows developers to describe test cases using natural language, which are then automatically converted into executable tests. This significantly simplifies the testing process and makes automated testing more accessible for developers of all experience levels. I was the lead developer for this project until I left the company in April 2025.",
       "type": "else42 GmbH"
     },
     "windsight3d": {
