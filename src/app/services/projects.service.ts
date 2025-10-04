@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
-import type { Technology } from "../models/technology";
-import { Technologies } from "../models";
+import type { TSkill } from "../models";
+import { Skill } from "../models";
 
 export type Project = {
   startDate: Date;
@@ -11,7 +11,7 @@ export type Project = {
   repository?: string;
   url?: string;
   type: string;
-  technologies: Technology[];
+  skills: TSkill[];
 }
 
 @Injectable({
@@ -28,12 +28,12 @@ export class ProjectsService {
       repository: "https://github.com/cobaltcore-dev/cortex",
       url: "https://apeirora.eu/",
       type: "projects.cortex.type",
-      technologies: [
-        Technologies.Go,
-        Technologies.Docker,
-        Technologies.Kubernetes,
-        Technologies.PostgreSQL,
-        Technologies.OpenStack
+      skills: [
+        Skill.Go,
+        Skill.Docker,
+        Skill.Kubernetes,
+        Skill.PostgreSQL,
+        Skill.OpenStack
       ]
     },
     {
@@ -44,10 +44,10 @@ export class ProjectsService {
       thumbnail: "images/batteryvision3d.jpeg",
       url: "https://www.linkedin.com/posts/else42-gmbh_accure-datavisualization-batteryanalytics-activity-7328739288773193728-L9yQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAADcixtsBCYqbA5A_WCfQIVUUKYjGZm9Ir-s",
       type: "projects.batteryvision3d.type",
-      technologies: [
-        Technologies.ThreeJS,
-        Technologies.React,
-        Technologies.TypeScript
+      skills: [
+        Skill.ThreeJS,
+        Skill.React,
+        Skill.TypeScript
       ]
     },
     {
@@ -57,11 +57,11 @@ export class ProjectsService {
       description: "projects.testweasel.description",
       thumbnail: "images/testweasel.png",
       type: "projects.testweasel.type",
-      technologies: [
-        Technologies.Angular,
-        Technologies.TypeScript,
-        Technologies.Electron,
-        Technologies.NodeJS
+      skills: [
+        Skill.Angular,
+        Skill.TypeScript,
+        Skill.Electron,
+        Skill.NodeJS
       ]
     },
     {
@@ -72,13 +72,13 @@ export class ProjectsService {
       thumbnail: "images/windsight3d.jpg",
       url: "https://www.linkedin.com/posts/iqony-solutions_windpark-effizienz-transparenz-activity-7244620396954550272-hlL1?utm_source=share&utm_medium=member_desktop&rcm=ACoAADcixtsBCYqbA5A_WCfQIVUUKYjGZm9Ir-s",
       type: "projects.windsight3d.type",
-      technologies: [
-        Technologies.ThreeJS,
-        Technologies.Angular,
-        Technologies.TypeScript,
-        Technologies.PostgreSQL,
-        Technologies.NodeJS,
-        Technologies.Express,
+      skills: [
+        Skill.ThreeJS,
+        Skill.Angular,
+        Skill.TypeScript,
+        Skill.PostgreSQL,
+        Skill.NodeJS,
+        Skill.Express,
       ]
     },
     {
@@ -89,14 +89,14 @@ export class ProjectsService {
       repository: "https://github.com/SoWieMarkus/wheelgpt",
       url: "https://wheelgpt.dev",
       type: "projects.wheelgpt.type",
-      technologies: [
-        Technologies.TypeScript,
-        Technologies.NodeJS,
-        Technologies.Angular,
-        Technologies.Express,
-        Technologies.TypeScript,
-        Technologies.Prisma,
-        Technologies.SQLite,
+      skills: [
+        Skill.TypeScript,
+        Skill.NodeJS,
+        Skill.Angular,
+        Skill.Express,
+        Skill.TypeScript,
+        Skill.Prisma,
+        Skill.SQLite,
       ]
     },
     {
@@ -108,14 +108,14 @@ export class ProjectsService {
       repository: "https://github.com/SoWieMarkus/diploma-thesis",
       url: "https://www.tu-dresden.de/ing/informatik/dfki",
       type: "projects.thesis.type",
-      technologies: [
-        Technologies.Python,
-        Technologies.PyTorch,
-        Technologies.TensorFlow,
-        Technologies.Angular,
-        Technologies.ThreeJS,
-        Technologies.NodeJS,
-        Technologies.TypeScript
+      skills: [
+        Skill.Python,
+        Skill.PyTorch,
+        Skill.TensorFlow,
+        Skill.Angular,
+        Skill.ThreeJS,
+        Skill.NodeJS,
+        Skill.TypeScript
       ]
     },
     {
@@ -127,11 +127,11 @@ export class ProjectsService {
       repository: "https://github.com/priobike",
       url: "https://verkehrslage.vkw.tu-dresden.de/de/forschung-1/projekt-priobike-hh-nachhaltigkeit-und-digitalisierung-des-radverkehrs",
       type: "projects.priobike.type",
-      technologies: [
-        Technologies.Flutter,
-        Technologies.Dart,
-        Technologies.Docker,
-        Technologies.Python
+      skills: [
+        Skill.Flutter,
+        Skill.Dart,
+        Skill.Docker,
+        Skill.Python
       ]
     },
     {
@@ -141,10 +141,10 @@ export class ProjectsService {
       thumbnail: "images/pushy-island.png",
       repository: "https://github.com/SoWieMarkus/pushy-island-android",
       type: "projects.pushy-island.type",
-      technologies: [
-        Technologies.AndroidStudio,
-        Technologies.Java,
-        Technologies.HTML,
+      skills: [
+        Skill.AndroidStudio,
+        Skill.Java,
+        Skill.HTML,
       ]
     },
     {
@@ -155,9 +155,9 @@ export class ProjectsService {
       repository: "https://github.com/SoWieMarkus/dvb-fahrplan",
       url: "https://play.google.com/store/apps/details?id=markus.wieland.dvbfahrplan",
       type: "projects.dvb.type",
-      technologies: [
-        Technologies.AndroidStudio,
-        Technologies.Java,
+      skills: [
+        Skill.AndroidStudio,
+        Skill.Java,
       ]
     },
     {
@@ -168,10 +168,10 @@ export class ProjectsService {
       thumbnail: "images/cotd.png",
       repository: "https://github.com/SoWieMarkus/trackmania-cotd-app",
       type: "projects.cotd-leaderboard.type",
-      technologies: [
-        Technologies.AndroidStudio,
-        Technologies.Java,
-        Technologies.Spring
+      skills: [
+        Skill.AndroidStudio,
+        Skill.Java,
+        Skill.Spring
       ]
     }
   ]);

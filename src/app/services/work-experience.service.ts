@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
-import { Technology } from '../models/technology';
-import { Technologies } from '../models';
+import type { TSkill } from '../models';
+import { Skill } from '../models';
 
 export type WorkExperience = {
   startDate: Date;
@@ -9,7 +9,7 @@ export type WorkExperience = {
   company: string;
   location: string;
   description: string;
-  technologies: Technology[];
+  skills: TSkill[];
 }
 
 
@@ -25,11 +25,11 @@ export class WorkExperienceService {
       company: "work.sap.company",
       description: "work.sap.description",
       location: "common.location.berlin",
-      technologies: [
-        Technologies.Go,
-        Technologies.Docker,
-        Technologies.Kubernetes,
-        Technologies.OpenStack,
+      skills: [
+        Skill.Go,
+        Skill.Docker,
+        Skill.Kubernetes,
+        Skill.OpenStack,
       ]
     },
     {
@@ -39,16 +39,16 @@ export class WorkExperienceService {
       company: "work.else42.company",
       description: "work.else42.full.description",
       location: "common.location.dresden",
-      technologies: [
-        Technologies.Angular,
-        Technologies.React,
-        Technologies.TypeScript,
-        Technologies.NodeJS,
-        Technologies.ThreeJS,
-        Technologies.Prisma,
-        Technologies.PostgreSQL,
-        Technologies.Electron,
-        Technologies.Playwright,
+      skills: [
+        Skill.Angular,
+        Skill.React,
+        Skill.TypeScript,
+        Skill.NodeJS,
+        Skill.ThreeJS,
+        Skill.Prisma,
+        Skill.PostgreSQL,
+        Skill.Electron,
+        Skill.Playwright,
       ]
     },
     {
@@ -58,11 +58,11 @@ export class WorkExperienceService {
       company: "work.tud.company",
       description: "work.tud.description",
       location: "common.location.dresden",
-      technologies: [
-        Technologies.Flutter,
-        Technologies.Dart,
-        Technologies.Python,
-        Technologies.Docker
+      skills: [
+        Skill.Flutter,
+        Skill.Dart,
+        Skill.Python,
+        Skill.Docker
       ]
     },
     {
@@ -72,13 +72,13 @@ export class WorkExperienceService {
       company: "work.else42.company",
       description: "work.else42.student.description",
       location: "common.location.dresden",
-      technologies: [
-        Technologies.Angular,
-        Technologies.TypeScript,
-        Technologies.NodeJS,
-        Technologies.ThreeJS,
-        Technologies.d3,
-        Technologies.PHP
+      skills: [
+        Skill.Angular,
+        Skill.TypeScript,
+        Skill.NodeJS,
+        Skill.ThreeJS,
+        Skill.d3,
+        Skill.PHP
       ]
     },
     {
@@ -88,11 +88,11 @@ export class WorkExperienceService {
       company: "work.ipms.company",
       description: "work.ipms.description",
       location: "common.location.dresden",
-      technologies: [
-        Technologies.Java,
-        Technologies.PHP,
-        Technologies.Selenium,
-        Technologies.MySQL
+      skills: [
+        Skill.Java,
+        Skill.PHP,
+        Skill.Selenium,
+        Skill.MySQL
       ]
     }
   ]);
