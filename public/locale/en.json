@@ -17,28 +17,28 @@
     "sap": {
       "company": "SAP Cloud Infrastructure",
       "role": "Cloud Native Developer",
-      "description": "TODO"
+      "description": "Development and maintenance of cloud-native services for SAP Cloud Infrastructure. Contribution to the development of Cortex, an open-source service for intelligent workload placement and scheduling in Kubernetes environments."
     },
     "else42": {
       "company": "else42 GmbH",
       "student": {
         "role": "Student Assistant",
-        "description": "TODO"
+        "description": "Development of data visualizations and digital twins with focus on 3D visualizations."
       },
       "full": {
         "role": "Software Developer (Fullstack)",
-        "description": "TODO"
+        "description": "Lead Developer for TestWeasel, an AI-powered test automation solution using Electron and Angular. Development of 3D visualizations for digital twins of wind and battery parks (WindSight3D, BatteryVision3D) using Three.js. Backend development for data processing and REST APIs."
       }
     },
     "tud": {
       "company": "Technical University of Dresden",
       "role": "Student Assistant",
-      "description": "TODO"
+      "description": "Co-development of the smartphone app as part of the PrioBike project. Calculation and integration of accident hotspots involving cyclists."
     },
     "ipms": {
       "company": "Fraunhofer Institute for Photonic Microsystems",
       "role": "Student Assistant",
-      "description": "TODO"
+      "description": "Co-development and documentation of the Manufacturing Execution System of the Fraunhofer Institute for controlling the production of MEMS microchips."
     }
   },
   "education": {

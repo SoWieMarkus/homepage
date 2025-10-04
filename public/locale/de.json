@@ -17,17 +17,17 @@
     "sap": {
       "company": "SAP Cloud Infrastructure",
       "role": "Cloud Native Developer",
-      "description": "TODO"
+      "description": "Entwicklung und Wartung von cloud-nativen Services für die SAP Cloud Infrastructure. Beitrag zur Entwicklung von Cortex, einem Open-Source-Service für intelligente Workload-Platzierung und Scheduling in Kubernetes-Umgebungen."
     },
     "else42": {
       "company": "else42 GmbH",
       "student": {
         "role": "Studentischer Mitarbeiter",
-        "description": "TODO"
+        "description": "Entwicklung von Daten-Visualisierungen und digitalen Zwillingen mit Fokus auf 3D-Visualisierungen."
       },
       "full": {
         "role": "Software Entwickler (Fullstack)",
-        "description": "TODO"
+        "description": "Lead Developer für TestWeasel, eine KI-gestützte Test-Automatisierungslösung mit Electron und Angular. Entwicklung von 3D-Visualisierungen für digitale Zwillinge von Wind- und Batterieparks (WindSight3D, BatteryVision3D) mit Three.js. Backend-Entwicklung für Datenverarbeitung und REST APIs."
       }
     },
     "tud": {
