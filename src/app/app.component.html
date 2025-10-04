@@ -2,9 +2,9 @@
   <app-profile></app-profile>
   <div class="centered-container">
     <img class="flag" src="flags/de.jpg" alt="German Flag" (click)="switchLanguage('de')"
-      [title]="'common.choose-language' | translate">
+      [matTooltip]="'common.choose-language' | translate">
     <img class="flag" src="flags/en.jpg" alt="UK Flag" (click)="switchLanguage('en')"
-      [title]="'common.choose-language' | translate">
+      [matTooltip]="'common.choose-language' | translate">
   </div>
   <app-projects></app-projects>
   <app-work-experience></app-work-experience>

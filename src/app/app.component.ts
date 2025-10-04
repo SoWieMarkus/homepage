@@ -6,11 +6,12 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { MatIcon, MatIconRegistry } from '@angular/material/icon';
 import { ProfileComponent } from "./components/profile/profile.component";
 import { ProjectsComponent } from "./components/projects/projects.component";
-import { MatDivider } from '@angular/material/divider';
+import { MatDivider } from '@angular/material/divider'
+import { MatTooltip } from "@angular/material/tooltip"
 
 @Component({
   selector: 'app-root',
-  imports: [WorkExperienceComponent, EducationComponent, ProfileComponent, ProjectsComponent, MatIcon, MatDivider, TranslatePipe],
+  imports: [WorkExperienceComponent, EducationComponent, ProfileComponent, ProjectsComponent, MatIcon, MatDivider, TranslatePipe, MatTooltip],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
