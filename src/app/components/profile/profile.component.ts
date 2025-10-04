@@ -1,42 +1,42 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { MatChipsModule } from '@angular/material/chips';
-import { Technology } from '../../models/technology';
-import { Technologies } from '../../models';
-import { TechnologiesComponent } from "../technologies/technologies.component";
+import type { TSkill } from '../../models';
+import { Skill } from '../../models';
+import { SkillsComponent } from "../skills/skills.component";
 
 @Component({
   selector: 'app-profile',
-  imports: [MatIconModule, MatButtonModule, TranslatePipe, MatIconModule, MatChipsModule, TechnologiesComponent],
+  imports: [MatIconModule, MatButtonModule, TranslatePipe, MatIconModule, MatChipsModule, SkillsComponent],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss'
 })
 export class ProfileComponent {
 
-  protected readonly technologies = signal<Technology[]>([
-    Technologies.Go,
-    Technologies.TypeScript,
-    Technologies.JavaScript,
-    Technologies.NodeJS,
-    Technologies.Python,
-    Technologies.Java,
-    Technologies.Cpp,
-    Technologies.PHP,
+  protected readonly skills = signal<TSkill[]>([
+    Skill.Go,
+    Skill.TypeScript,
+    Skill.JavaScript,
+    Skill.NodeJS,
+    Skill.Python,
+    Skill.Java,
+    Skill.Cpp,
+    Skill.PHP,
 
-    Technologies.Docker,
-    Technologies.Kubernetes,
-    Technologies.OpenStack,
+    Skill.Docker,
+    Skill.Kubernetes,
+    Skill.OpenStack,
 
-    Technologies.HTML,
-    Technologies.CSS,
-    Technologies.SASS,
-    Technologies.ThreeJS,
+    Skill.HTML,
+    Skill.CSS,
+    Skill.SASS,
+    Skill.ThreeJS,
 
-    Technologies.Angular,
-    Technologies.React,
-    Technologies.Flutter,
-    Technologies.Electron,
+    Skill.Angular,
+    Skill.React,
+    Skill.Flutter,
+    Skill.Electron,
   ]);
 }

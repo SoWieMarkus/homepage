@@ -1,1 +1,2 @@
-export * as Technologies from './technologies';
+export * as Skill from './skills';
+export type { TSkill } from './skill';
