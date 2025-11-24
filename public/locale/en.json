@@ -9,127 +9,67 @@
   },
   "profile": {
     "greeting": "Hey! 👋",
-    "introduction": "I am Markus Wieland.",
-    "current-role": "Developer @ SAP Cloud Infrastructure"
+    "introduction": "I am John Doe.",
+    "current-role": "Here is my current position."
   },
   "work": {
     "header": "Work Experience",
-    "sap": {
-      "company": "SAP Cloud Infrastructure",
-      "role": "Cloud Native Developer",
-      "description": "Development and maintenance of cloud-native services for SAP Cloud Infrastructure. Contribution to the development of Cortex, an open-source service for intelligent workload placement and scheduling in Kubernetes environments."
+    "example": {
+      "company": "Example Company",
+      "role": "Example Role",
+      "description": "Here is a description of the role."
     },
-    "else42": {
-      "company": "else42 GmbH",
-      "student": {
-        "role": "Student Assistant",
-        "description": "Development of data visualizations and digital twins with focus on 3D visualizations."
-      },
-      "full": {
-        "role": "Software Developer (Fullstack)",
-        "description": "Lead Developer for TestWeasel, an AI-powered test automation solution using Electron and Angular. Development of 3D visualizations for digital twins of wind and battery parks (WindSight3D, BatteryVision3D) using Three.js. Backend development for data processing and REST APIs."
-      }
-    },
-    "tud": {
-      "company": "Technical University of Dresden",
-      "role": "Student Assistant",
-      "description": "Co-development of the smartphone app as part of the PrioBike project. Calculation and integration of accident hotspots involving cyclists."
-    },
-    "ipms": {
-      "company": "Fraunhofer Institute for Photonic Microsystems",
-      "role": "Student Assistant",
-      "description": "Co-development and documentation of the Manufacturing Execution System of the Fraunhofer Institute for controlling the production of MEMS microchips."
+    "example-previous": {
+      "company": "Former Example Company",
+      "role": "Former Example Role",
+      "description": "Here is a description of the role."
     }
   },
   "education": {
     "header": "Education",
-    "tud": {
-      "degree": "Diplom-Informatiker (equivalent to Master's degree in Computer Science)",
-      "institution": "Technical University of Dresden",
+    "example-university": {
+      "degree": "Your Degree",
+      "institution": "Your University",
       "specialization": {
         "minor": {
           "title": "Minor",
-          "description": "Geoinformatics"
+          "description": "Your minor (optional)"
         },
         "major": {
           "title": "Major",
-          "description": "Software Engineering & Computer Graphics"
-        },
-        "thesis": {
-          "title": "Diploma Thesis",
-          "description": "Design and evaluation of a smartphone-based eye-tracking solution for cycling with high robustness against changing environmental conditions (Grade 1.0)"
-        },
-        "final-grade": {
-          "title": "Final Grade",
-          "description": "1,3"
-        }
-      }
-    },
-    "jah": {
-      "degree": "Abitur",
-      "institution": "Julius-Ambrosius-Hülße Gymnasium",
-      "specialization": {
-        "subjects": {
-          "title": "Advanced Courses",
-          "description": "Mathematics, Physics"
+          "description": "Your major (optional)"
         },
         "thesis": {
           "title": "Thesis",
-          "description": "Approximations to the number Pi and current discussions on the topic"
+          "description": "Title of your thesis (optional)"
+        },
+        "final-grade": {
+          "title": "Final Grade",
+          "description": "1.3 (optional)"
+        }
+      }
+    },
+    "example": {
+      "degree": "Your Degree",
+      "institution": "Your School",
+      "specialization": {
+        "subjects": {
+          "title": "Advanced Courses",
+          "description": "Your advanced courses (optional)"
         }
       }
     }
   },
   "projects": {
     "header": "Projects",
-    "cortex": {
-      "title": "Cortex",
-      "description": "Cortex is a modular and extensible service for initial placement and scheduling in cloud-native environments covering workloads such as compute, storage, network, and other scheduling domains. It improves resource utilization and operational performance by making smart placement decisions based on the current state of the environment and defined constraints and objectives. I contributed to the development of this open-source project as part of my work at SAP Cloud Infrastructure.",
-      "type": "SAP Cloud Infrastructure | Open Source"
-    },
-    "batteryvision3d": {
-      "title": "BatteryVision3D",
-      "description": "BatteryVision3D is a digital twin of large-scale battery parks, developed in collaboration with ACCURE Battery Intelligence. The application visualizes important battery properties such as charge level and health status of individual batteries in real-time. The system enables operators to monitor the condition of their battery parks and make informed decisions for maintenance and optimization. I contributed as a developer to the development of this innovative visualization solution.",
-      "type": "else42 GmbH | ACCURE Battery Intelligence GmbH"
-    },
-    "testweasel": {
-      "title": "TestWeasel",
-      "description": "TestWeasel is an Electron app with Angular that uses the OpenAI API to automate frontend testing in a prompt-based manner. The application allows developers to describe test cases using natural language, which are then automatically converted into executable tests. This significantly simplifies the testing process and makes automated testing more accessible for developers of all experience levels. I was the lead developer for this project until I left the company in April 2025.",
-      "type": "else42 GmbH"
-    },
-    "windsight3d": {
-      "title": "WindSight3D",
-      "description": "WindSight3D is a digital twin of wind farms built with Three.js and Angular, visualizing turbine data like orientation, wind speed, and power output in real-time. The prototype <a href=\"https://www.linkedin.com/posts/else42-gmbh_energiewende-activity-7136282607616434176-aqKL?utm_source=share&utm_medium=member_desktop&rcm=ACoAADcixtsBCYqbA5A_WCfQIVUUKYjGZm9Ir-s\">won first place</a> in an Iqony Solutions competition as part of Germany 4.0. I developed the data processing backend that aggregates wind farm data and serves it via REST API, and led the Three.js visualization development for the production system.",
-      "type": "else42 GmbH | Iqony Solutions"
-    },
-    "thesis": {
-      "title": "Diploma Thesis",
-      "description": "Part of the PrioBike project by the City of Hamburg, which aims to make cycling more attractive. I developed and evaluated a smartphone-based eye-tracking solution for cyclists that uses the front camera and gaze detection to measure when users look at their handlebar-mounted phones. The system combines face landmark detection, 3D head pose estimation, and convolutional neural networks to determine gaze direction under various environmental conditions. This tool enables safety studies for cycling apps and helps optimize user interface design to reduce distraction while riding.",
-      "type": "Technical University of Dresden"
-    },
-    "priobike": {
-      "title": "PrioBike",
-      "description": "The PrioBike app allows cyclists in Hamburg to receive traffic light information while riding. You can use this information to adjust your riding behavior. For example, you can slow down if you know the light will remain red, or speed up to catch the next green phase. I contributed to the development of the app as part of the PrioBike research project at TU Dresden to explore this innovative way of cycling in harmony with traffic lights.",
-      "type": "Technical University of Dresden"
-    },
-    "pushy-island": {
-      "title": "Pushy Island App",
-      "description": "A self-developed Android remake of the classic Pushy Island 🏝️ game from Lernwerkstatt 7. Includes all original levels and new challenges with computer science logic components.",
+    "example": {
+      "title": "Example Project",
+      "description": "Here is a description of the project.",
       "type": "Open Source"
     },
-    "wheelgpt": {
-      "title": "WheelGPT",
-      "description": "WheelGPT is a Twitch bot for Trackmania that lets viewers check the current map and guess the streamer's next personal best time. The bot connects with a self-developed Openplanet Trackmania plugin that collects in-game data.",
-      "type": "Open Source"
-    },
-    "dvb": {
-      "title": "DVB Fahrplan 🚌",
-      "description": "DVB Fahrplan 🚌 is an app for Dresden, Germany, that lets you check real-time departure times and connections for public transport.",
-      "type": "Open Source"
-    },
-    "cotd-leaderboard": {
-      "title": "Cup of the Day Leaderboard",
-      "description": "Calculate a leaderboard for the Trackmania Cup of the Day 🏆, player statistics, and historical results and display it via an android app.",
+    "example-done": {
+      "title": "Completed Example Project",
+      "description": "Here is a description of the project.",
       "type": "Open Source"
     }
   }
