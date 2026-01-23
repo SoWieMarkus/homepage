@@ -31,7 +31,7 @@
     "@angular/build": "^21.1.1",
     "@angular/cli": "^21.1.1",
     "@angular/compiler-cli": "^21.1.1",
-    "@biomejs/biome": "2.3.11",
+    "@biomejs/biome": "2.3.12",
     "@types/jasmine": "~6.0.0",
     "jasmine-core": "~5.13.0",
     "karma": "~6.4.4",
