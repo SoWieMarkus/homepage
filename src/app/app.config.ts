@@ -13,7 +13,7 @@ export const appConfig: ApplicationConfig = {
     provideTranslateService({
       loader: provideTranslateHttpLoader({
         prefix: "./locale/",
-        suffix: ".json"
+        suffix: `.json?v=${Date.now()}`
       })
     })
   ]
