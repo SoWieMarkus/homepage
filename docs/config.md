@@ -87,7 +87,7 @@ In [cv.json](public/cv/cv.json), update the `profile` section:
 ```
 
 | Field | Type | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `name` | string | Your full name (displayed directly, not a translation key) |
 | `title` | string | Translation key for your current role |
 | `socials` | object | Optional links to your social profiles (remove any you don't want) |
@@ -157,7 +157,7 @@ Projects showcase your work with detailed information:
 ```
 
 | Field | Required | Type | Description |
-|-------|----------|------|-------------|
+| ------- | ---------- | ------ | ------------- |
 | `startDate` | ✓ | string | Start date in `YYYY-MM-DD` format |
 | `endDate` | | string | Optional end date (omit for ongoing projects) |
 | `title` | ✓ | string | Translation key for project name |
@@ -195,7 +195,7 @@ Document your professional history:
 ```
 
 | Field | Required | Type | Description |
-|-------|----------|------|-------------|
+| ------- | ---------- | ------ | ------------- |
 | `startDate` | ✓ | string | Start date in `YYYY-MM-DD` format |
 | `endDate` | | string | Optional end date (omit for current position) |
 | `role` | ✓ | string | Translation key for your job title |
@@ -203,7 +203,6 @@ Document your professional history:
 | `description` | ✓ | string | Translation key for role description |
 | `location` | ✓ | string | Translation key for work location |
 | `skills` | ✓ | array | Array of skill IDs you used in this role |
-
 
 - Current positions should not have an `endDate`
 - Locations can be reused by defining them in `common.location` in translation files
@@ -236,14 +235,13 @@ Detail your academic background:
 ```
 
 | Field | Required | Type | Description |
-|-------|----------|------|-------------|
+| ------- | ---------- | ------ | ------------- |
 | `startDate` | ✓ | string | Start date in `YYYY-MM-DD` format |
 | `endDate` | | string | Graduation/end date (optional for ongoing) |
 | `degree` | ✓ | string | Translation key for degree name |
 | `institution` | ✓ | string | Translation key for school/university name |
 | `location` | ✓ | string | Translation key for location |
 | `specialization` | ✓ | array | Array of objects with additional details |
-
 
 Use the specialization array to highlight:
 
