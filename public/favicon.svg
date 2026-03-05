@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- No background — transparent, works on any surface -->
+
+  <!-- M (upper-left) + W (lower-right), 180° rotated, shared center vertex -->
+  <path
+    d="M 16,50 L 16,14 L 33,40 L 50,14 L 50,50 L 50,86 L 67,60 L 84,86 L 84,50"
+    stroke="#0e7c7b"
+    stroke-width="7"
+    fill="none"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>
