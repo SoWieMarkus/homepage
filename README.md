@@ -1,101 +1,53 @@
 # Homepage
 
-This is my personal homepage where I showcase my projects and CV. The site is built with [Angular](https://angular.dev/) and can be run locally for development or deployed using Docker.
-
----
+A personal homepage showcasing my projects and professional experience. Built with [Angular](https://angular.dev/) and designed to be easily customizable through JSON configuration files. The site features a multi-language CV system, project portfolio, and responsive design. You can checkout my website at [https://sowiemark.us](https://sowiemark.us).
 
 ## Features
 
-- Project portfolio with detailed descriptions
-- CV and background information
-- Responsive UI built with Angular
+- Configure your profile, work experience, education, and skills through JSON files
+- Built-in internationalization with easy-to-manage translation files
+- Showcase your projects with descriptions, images, and tech stacks
 
----
+Check out the [Configuration Guide](docs/config.md) to learn how to set up your own CV and content.
 
-## Getting Started
+## Quick Start
 
 ### Development
 
-To start a local development server:
+Start a local development server:
 
 ```bash
 npm install
 ng serve
 ```
 
-Then open your browser at [http://localhost:4200/](http://localhost:4200/). The application will automatically reload if you change any source files.
+Open [http://localhost:4200/](http://localhost:4200/) to view the site. Changes to source files will automatically reload the page.
 
-### Building
+### Production Build
 
-To build the project for production:
+Build optimized production assets:
 
 ```bash
 ng build
 ```
 
-The build artifacts will be stored in the `dist/` directory.
+Build artifacts are stored in the `dist/` directory.
 
----
+## Docker Deployment
 
-## Docker
-
-You can build and run the application using Docker and Nginx.
-
-### Build the Docker image
+Run the application in a containerized environment with Nginx:
 
 ```bash
+# Build the image
 docker build -t homepage .
-```
 
-### Run the Docker container
-
-```bash
+# Run the container
 docker run -p 8080:80 homepage
 ```
 
-Then visit [http://localhost:8080/](http://localhost:8080/) in your browser.
+Visit [http://localhost:8080/](http://localhost:8080/) to see your deployed site.
 
----
+## Resources
 
-## Code Scaffolding
-
-To generate a new component:
-
-```bash
-ng generate component component-name
-```
-
-For a full list of schematics:
-
-```bash
-ng generate --help
-```
-
----
-
-## Testing
-
-### Unit Tests
-
-To execute unit tests with [Karma](https://karma-runner.github.io):
-
-```bash
-ng test
-```
-
-### End-to-End Tests
-
-For end-to-end (e2e) testing (requires a configured e2e framework):
-
-```bash
-ng e2e
-```
-
----
-
-## Additional Resources
-
-- [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli)
+- [Angular CLI Documentation](https://angular.dev/tools/cli)
 - [Angular Documentation](https://angular.io/docs)
-
----
