@@ -32,7 +32,7 @@
     "@angular/cli": "^22.2.1",
     "@angular/compiler-cli": "^22.2.1",
     "@biomejs/biome": "2.5.15",
-    "@types/jasmine": "~6.0.0",
+    "@types/jasmine": "~7.0.0",
     "baseline-browser-mapping": "^2.11.27",
     "jasmine-core": "~7.0.2",
     "karma": "~6.4.4",
