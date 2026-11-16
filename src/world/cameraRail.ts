@@ -1,4 +1,5 @@
 import { smoothstep } from "../story/progress";
+import { landToWorld, PARK } from "./chapters/wind/geo";
 
 export type Vec3 = readonly [number, number, number];
 
@@ -54,10 +55,19 @@ export function sampleRail(keys: readonly CameraKey[], p: number, snap = false):
   };
 }
 
+/** Land-space point (metres from the cyclist's street) as a world-space key. */
+function land(x: number, y: number, z: number): Vec3 {
+  const v = landToWorld(x, y, z);
+  return [v.x, v.y, v.z];
+}
+
+/** Point relative to the wind farm centre (metres). */
+const park = (x: number, y: number, z: number) => land(PARK.x + x, y, PARK.z + z);
+
 /**
- * Camera path through the story. Chapters 1–2 are choreographed; chapters
- * 3–4 still frame their placeholders.
- *   android  ~1 unit  · thesis ~4 units · twins ~40 units · cloud ~120 units
+ * Camera path through the story. Chapters 1–3 are choreographed; chapter 4
+ * still frames its placeholder.
+ *   android ~1 unit · thesis ~10 units · twins ~10⁴ units (1 m = 7 units)
  */
 export const rail: CameraKey[] = [
   // android: start inside the display, pull back until the apps are readable
@@ -68,8 +78,9 @@ export const rail: CameraKey[] = [
   // thesis: the phone spins, then the cyclist rides towards us and stops
   // with the handlebar right under it
   { at: 0.9, position: [1.6, 1.0, 5.5], target: [-0.3, 0, 0], fov: 40 },
-  { at: 1.0, position: [10, 3, 4.6], target: [-1.2, 0.9, 0], fov: 45 },
-  { at: 1.08, position: [9.4, 3.3, 4.2], target: [-1.2, 1.0, 0], fov: 45 },
+  // (target below the phone so it sits above the centre of the screen)
+  { at: 1.0, position: [11.5, 2.2, 5.2], target: [-1.2, -0.4, 0], fov: 45 },
+  { at: 1.08, position: [10.8, 2.4, 4.8], target: [-1.2, -0.3, 0], fov: 45 },
   // rider's point of view: handlebar, phone, road ahead
   { at: 1.18, position: [-1.13, 3.77, 0], target: [3.2, -1.9, 0.3], fov: 58 },
   { at: 1.34, position: [-1.13, 3.77, 0.02], target: [3.6, -1.5, 0.7], fov: 58 },
@@ -79,8 +90,14 @@ export const rail: CameraKey[] = [
   // the twin lab: face and phone at (0, 0, 0)
   { at: 1.84, position: [5.4, 4.0, 10.2], target: [-0.9, 2.1, 0], fov: 40 },
   { at: 2, position: [6.0, 4.6, 11], target: [-0.9, 2.1, 0], fov: 40 },
-  { at: 2.15, position: [30, 22, 60], target: [0, 6, 0], fov: 45 },
-  { at: 2.8, position: [-40, 30, 55], target: [0, 8, 0], fov: 45 },
+  // digital twins: lift off above the street, Hamburg shrinks below…
+  { at: 2.16, position: land(20, 170, 160), target: land(0, 0, -20), fov: 45 },
+  { at: 2.32, position: land(150, 1150, 1000), target: land(0, 0, -80), fov: 45 },
+  // …turn towards the countryside and fly out to the wind farm
+  { at: 2.47, position: land(1900, 1250, 1300), target: land(3600, 0, -1300), fov: 45 },
+  { at: 2.62, position: park(-1150, 380, 1050), target: park(0, 70, 0), fov: 45 },
+  { at: 2.85, position: park(-550, 300, 1250), target: park(100, 80, 0), fov: 45 },
+  { at: 3, position: park(150, 420, 1350), target: park(100, 80, 0), fov: 45 },
   { at: 3.15, position: [0, 60, 260], target: [0, 0, 0], fov: 40 },
   { at: 4, position: [90, 70, 220], target: [0, 0, 0], fov: 40 },
 ];

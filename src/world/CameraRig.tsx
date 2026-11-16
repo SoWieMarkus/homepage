@@ -1,11 +1,22 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
-import { type PerspectiveCamera, Vector3 } from "three";
+import { type Fog, type FogExp2, type PerspectiveCamera, Vector3 } from "three";
 import { storyNow } from "../story/store";
 import { rail, sampleRail } from "./cameraRail";
 
 /** Fraction of the screen width the scene moves right on desktop. */
 const SCENE_SHIFT = 0.13;
+
+/**
+ * Distance fog that scales with how far the camera is from what it looks at.
+ * Close up (the phone) the city around it is fogged away; as the camera pulls
+ * back, the world emerges. This is what lets one world hold every chapter.
+ */
+function scaleFog(fog: Fog | FogExp2 | null, distance: number) {
+  if (!fog || !("near" in fog)) return;
+  fog.near = distance * 6;
+  fog.far = distance * 30;
+}
 
 /** Drives the camera along the rail from the scroll progress, with damping. */
 export function CameraRig() {
@@ -28,8 +39,9 @@ export function CameraRig() {
     target.current.lerp(goalTarget.current, k);
     camera.lookAt(target.current);
 
-    // keep depth precision across a scale range of ~1 to ~300 units
+    // keep depth precision across a scale range of ~1 to ~10⁵ units
     const distance = camera.position.distanceTo(target.current);
+    scaleFog(state.scene.fog, distance);
     const fov = camera.fov + (pose.fov - camera.fov) * k;
     const near = distance / 200;
     const far = distance * 40;

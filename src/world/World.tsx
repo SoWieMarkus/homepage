@@ -4,7 +4,9 @@ import { useStory } from "../story/store";
 import { LabelLayer, LabelProjector } from "./annotations/Label";
 import { CameraRig } from "./CameraRig";
 import { BikeChapter } from "./chapters/bike/BikeChapter";
-import { GlobePlaceholder, WindPlaceholder } from "./chapters/Placeholders";
+import { GlobePlaceholder } from "./chapters/Placeholders";
+import { LandChapter } from "./chapters/wind/LandChapter";
+import { TurbinePanel, TurbinePanelProjector } from "./chapters/wind/panel";
 import { PhoneChapter } from "./chapters/phone/PhoneChapter";
 import { palette } from "./palette";
 import styles from "./World.module.css";
@@ -32,16 +34,19 @@ export default function World() {
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           camera={{ fov: 40, near: 0.01, far: 100, position: [0, 0.2, 1.4] }}
         >
+          <fog attach="fog" args={[palette.background, 10, 60]} />
           <CameraRig />
           <LabelProjector />
           <hemisphereLight args={[palette.surface, palette.background, 1.4]} />
           <directionalLight position={[3, 5, 4]} intensity={1.6} />
           <PhoneChapter />
           <BikeChapter />
-          <WindPlaceholder />
+          <LandChapter />
+          <TurbinePanelProjector />
           <GlobePlaceholder />
         </Canvas>
         <LabelLayer />
+        <TurbinePanel />
       </div>
     </WebGLBoundary>
   );
