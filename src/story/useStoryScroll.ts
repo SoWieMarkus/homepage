@@ -3,7 +3,7 @@ import { type RefObject, useEffect } from "react";
 import { chapters } from "../content/story";
 import { detectQuality, reducedMotionQuery } from "./environment";
 import { clamp01, storyProgress } from "./progress";
-import { useStory } from "./store";
+import { storyNow } from "./store";
 
 let lenis: Lenis | null = null;
 
@@ -18,9 +18,8 @@ export function scrollToY(y: number) {
  * `story` wraps the chapter sections, `cv` is where the story lands.
  */
 export function useStoryScroll(story: RefObject<HTMLElement | null>, cvId: string) {
-  const { setScroll, setEnvironment } = useStory.getState();
-
   useEffect(() => {
+    const { setScroll, setEnvironment } = storyNow();
     const query = reducedMotionQuery();
 
     const setup = () => {
@@ -51,7 +50,7 @@ export function useStoryScroll(story: RefObject<HTMLElement | null>, cvId: strin
       lenis?.destroy();
       lenis = null;
     };
-  }, [story, cvId, setScroll, setEnvironment]);
+  }, [story, cvId]);
 }
 
 /** Document Y at which chapter `index` sits nicely in view. */

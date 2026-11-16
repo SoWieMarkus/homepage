@@ -1,4 +1,4 @@
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { type PerspectiveCamera, Vector3 } from "three";
 import { storyNow } from "../story/store";
@@ -6,13 +6,13 @@ import { rail, sampleRail } from "./cameraRail";
 
 /** Drives the camera along the rail from the scroll progress, with damping. */
 export function CameraRig() {
-  const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const target = useRef(new Vector3());
   const goalPos = useRef(new Vector3());
   const goalTarget = useRef(new Vector3());
   const first = useRef(true);
 
-  useFrame((_, dt) => {
+  useFrame((state, dt) => {
+    const camera = state.camera as PerspectiveCamera;
     const { progress, reducedMotion } = storyNow();
     const pose = sampleRail(rail, progress, reducedMotion);
     goalPos.current.set(...pose.position);

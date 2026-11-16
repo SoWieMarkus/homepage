@@ -23,6 +23,16 @@ export function storyProgress(
   return Math.min(count, Math.max(0, p));
 }
 
+/**
+ * Opacity of a chapter's text panel: fades in as the chapter starts and out
+ * before the next one, so two panels never overlap. The last panel stays.
+ */
+export function panelOpacity(p: number, index: number, count: number): number {
+  const fadeIn = index === 0 ? 1 : smoothstep(index - 0.05, index + 0.12, p);
+  const fadeOut = index === count - 1 ? 0 : smoothstep(index + 0.78, index + 0.92, p);
+  return fadeIn * (1 - fadeOut);
+}
+
 /** Half width of the scan transition around each chapter boundary. */
 export const TRANSITION = 0.14;
 

@@ -23,7 +23,13 @@ export function PhonePlaceholder() {
           <meshStandardMaterial color={palette.background} roughness={0.3} />
         </mesh>
       </Twin>
-      <Dimension from={[-0.25, -0.58, 0]} to={[0.25, -0.58, 0]} tick={[0, 1, 0]} label="71 mm" reveal={reveal} />
+      <Dimension
+        from={[-0.25, -0.58, 0]}
+        to={[0.25, -0.58, 0]}
+        tick={[0, 1, 0]}
+        label="71 mm"
+        reveal={reveal}
+      />
       <Label position={[0.3, 0.4, 0]} reveal={reveal}>
         x 0.000 · y 0.000 · z 0.000
       </Label>
@@ -92,7 +98,7 @@ export function WindPlaceholder() {
         ))}
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[60, 30, 1, 1]} />
-          <meshStandardMaterial color={palette.surfaceDark} roughness={1} />
+          <meshStandardMaterial color={palette.ground} roughness={1} />
         </mesh>
       </Twin>
       <Dimension from={[18, 0, 0]} to={[18, 12.2, 0]} tick={[1, 0, 0]} label="HUB 120 m" reveal={reveal} />

@@ -1,3 +1,4 @@
+import { smoothstep } from "../../story/progress";
 import { Color, Vector3, type Material } from "three";
 
 /** Uniforms shared by every material of one <Twin>. */
@@ -114,16 +115,12 @@ export function scanFronts(
   max: number,
   band: number,
 ): { solid: number; wire: number; plane: number; intensity: number } {
-  const smooth = (a: number, b: number, x: number) => {
-    const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-    return t * t * (3 - 2 * t);
-  };
   const from = min - band;
   const span = max - min + 2 * band;
   // sweep: 0..1 progress of the plane across the object
   const sweep = exiting ? 1 - reveal : reveal;
-  const lead = smooth(0, 0.6, sweep);
-  const trail = smooth(0.4, 1, sweep);
+  const lead = smoothstep(0, 0.6, sweep);
+  const trail = smoothstep(0.4, 1, sweep);
   const wire = exiting ? trail : lead;
   const solid = exiting ? lead : trail;
   return {

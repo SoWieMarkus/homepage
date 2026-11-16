@@ -1,8 +1,14 @@
 import { Canvas } from "@react-three/fiber";
 import { Component, type ReactNode, useEffect, useRef } from "react";
 import { useStory } from "../story/store";
+import { LabelLayer, LabelProjector } from "./annotations/Label";
 import { CameraRig } from "./CameraRig";
-import { BikePlaceholder, GlobePlaceholder, PhonePlaceholder, WindPlaceholder } from "./chapters/Placeholders";
+import {
+  BikePlaceholder,
+  GlobePlaceholder,
+  PhonePlaceholder,
+  WindPlaceholder,
+} from "./chapters/Placeholders";
 import { palette } from "./palette";
 import styles from "./World.module.css";
 
@@ -29,6 +35,7 @@ export default function World() {
           camera={{ fov: 40, near: 0.01, far: 100, position: [0, 0.2, 1.4] }}
         >
           <CameraRig />
+          <LabelProjector />
           <hemisphereLight args={[palette.surface, palette.background, 1.4]} />
           <directionalLight position={[3, 5, 4]} intensity={1.6} />
           <PhonePlaceholder />
@@ -36,6 +43,7 @@ export default function World() {
           <WindPlaceholder />
           <GlobePlaceholder />
         </Canvas>
+        <LabelLayer />
       </div>
     </WebGLBoundary>
   );

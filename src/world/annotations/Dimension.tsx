@@ -15,8 +15,10 @@ interface DimensionProps {
   reveal: () => Reveal;
 }
 
+const Z: [number, number, number] = [0, 0, 1];
+
 /** Engineering dimension line: line, end ticks and a measurement label. */
-export function Dimension({ from, to, tick = [0, 0, 1], label, reveal }: DimensionProps) {
+export function Dimension({ from, to, tick = Z, label, reveal }: DimensionProps) {
   const line = useRef<ComponentRef<typeof Line>>(null);
 
   const points = useMemo(() => {
@@ -42,7 +44,15 @@ export function Dimension({ from, to, tick = [0, 0, 1], label, reveal }: Dimensi
 
   return (
     <>
-      <Line ref={line} points={points} segments color={palette.accent} lineWidth={1} transparent opacity={0} />
+      <Line
+        ref={line}
+        points={points}
+        segments
+        color={palette.accent}
+        lineWidth={1}
+        transparent
+        opacity={0}
+      />
       <Label position={mid} reveal={reveal}>
         {label}
       </Label>

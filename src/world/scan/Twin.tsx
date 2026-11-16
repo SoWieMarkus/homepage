@@ -1,5 +1,5 @@
 import { extend, type ThreeElement, useFrame } from "@react-three/fiber";
-import { useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   AdditiveBlending,
   Box3,
@@ -37,10 +37,14 @@ const SKIP = "scanSkip";
  * a glowing scan plane sweeps through, turning the object into a wireframe
  * twin and then into a solid (or the other way round).
  */
-export function Twin({ reveal, direction = [0, 1, 0], edgeAngle = 25, children }: TwinProps) {
+const UP: [number, number, number] = [0, 1, 0];
+
+export function Twin({ reveal, direction = UP, edgeAngle = 25, children }: TwinProps) {
   const group = useRef<Group>(null);
   const plane = useRef<Mesh>(null);
-  const uniforms = useMemo(() => createScanUniforms(palette.accent), []);
+  // three.js uniforms are mutated every frame, so they live in a ref
+  const [initialUniforms] = useState(() => createScanUniforms(palette.accent));
+  const uniformsRef = useRef(initialUniforms);
   const extent = useRef({ min: 0, max: 1, center: new Vector3(), size: 1 });
   const [dx, dy, dz] = direction;
   const dir = useMemo(() => new Vector3(dx, dy, dz).normalize(), [dx, dy, dz]);
@@ -48,6 +52,7 @@ export function Twin({ reveal, direction = [0, 1, 0], edgeAngle = 25, children }
   useLayoutEffect(() => {
     const root = group.current;
     if (!root) return;
+    const uniforms = uniformsRef.current;
     uniforms.uScanDir.value.copy(dir);
 
     const meshes: Mesh[] = [];
@@ -79,13 +84,24 @@ export function Twin({ reveal, direction = [0, 1, 0], edgeAngle = 25, children }
     );
     const along = corners.map((c) => c.dot(dir));
     const size = box.getSize(new Vector3()).length();
-    extent.current = { min: Math.min(...along), max: Math.max(...along), center: box.getCenter(new Vector3()), size };
-    uniforms.uScanBand.value = size * 0.06;
+    const min = Math.min(...along);
+    const max = Math.max(...along);
+    extent.current = { min, max, center: box.getCenter(new Vector3()), size };
+    // band scales with the depth swept through, cells with the whole object
+    uniforms.uScanBand.value = (max - min) * 0.1 + size * 0.015;
     uniforms.uScanCell.value = size * 0.012;
 
     if (plane.current) {
-      plane.current.quaternion.copy(new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), dir));
-      plane.current.scale.setScalar(size * 1.1);
+      // fit the plane to the object's outline as seen along the sweep direction
+      const q = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), dir);
+      const ax = new Vector3(1, 0, 0).applyQuaternion(q);
+      const ay = new Vector3(0, 1, 0).applyQuaternion(q);
+      const spread = (axis: Vector3) => {
+        const d = corners.map((c) => c.dot(axis));
+        return Math.max(...d) - Math.min(...d);
+      };
+      plane.current.quaternion.copy(q);
+      plane.current.scale.set(spread(ax) * 1.15, spread(ay) * 1.15, 1);
     }
 
     return () => {
@@ -95,7 +111,7 @@ export function Twin({ reveal, direction = [0, 1, 0], edgeAngle = 25, children }
         (line.material as Material).dispose();
       }
     };
-  }, [uniforms, dir, edgeAngle]);
+  }, [dir, edgeAngle]);
 
   useFrame(() => {
     const root = group.current;
@@ -105,6 +121,7 @@ export function Twin({ reveal, direction = [0, 1, 0], edgeAngle = 25, children }
     if (!root.visible) return;
 
     const { min, max, center } = extent.current;
+    const uniforms = uniformsRef.current;
     const f = scanFronts(value, exiting, min, max, uniforms.uScanBand.value);
     uniforms.uSolidFront.value = f.solid;
     uniforms.uWireFront.value = f.wire;
@@ -156,7 +173,7 @@ class ScanPlaneMaterial extends ShaderMaterial {
           float fade = 1.0 - smoothstep(0.55, 1.0, max(c.x, c.y));
           vec2 g = abs(fract(vUv * 24.0) - 0.5);
           float grid = 1.0 - smoothstep(0.0, 0.06, min(g.x, g.y));
-          float a = (0.05 + grid * 0.35) * fade * uIntensity;
+          float a = (0.012 + grid * 0.22) * fade * uIntensity;
           gl_FragColor = vec4(uColor, a);
         }
       `,

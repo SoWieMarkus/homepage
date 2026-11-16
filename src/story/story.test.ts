@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { rail, sampleRail, type CameraKey } from "../world/cameraRail";
-import { chapterReveal, storyProgress, TRANSITION } from "./progress";
+import { chapterReveal, panelOpacity, storyProgress, TRANSITION } from "./progress";
+
+// 4 chapters of 1000px each, story starts at 800px, viewport 1000px
+const at = (scrollY: number) => storyProgress(scrollY, 800, 4000, 1000, 4);
 
 describe("storyProgress", () => {
-  // 4 chapters of 1000px each, story starts at 800px, viewport 1000px
-  const at = (scrollY: number) => storyProgress(scrollY, 800, 4000, 1000, 4);
-
   it("starts a chapter when its section reaches the viewport center", () => {
     expect(at(300)).toBe(0);
     expect(at(1300)).toBe(1);
@@ -43,6 +43,20 @@ describe("chapterReveal", () => {
   it("swaps instantly with reduced motion", () => {
     expect(chapterReveal(0.99, 1, 4, true).value).toBe(0);
     expect(chapterReveal(1.01, 1, 4, true).value).toBe(1);
+  });
+});
+
+describe("panelOpacity", () => {
+  it("never shows two panels at once", () => {
+    for (let p = 0; p <= 4; p += 0.01) {
+      const visible = [0, 1, 2, 3].filter((i) => panelOpacity(p, i, 4) > 0.01);
+      expect(visible.length).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("keeps the current panel fully visible mid-chapter", () => {
+    expect(panelOpacity(1.5, 1, 4)).toBe(1);
+    expect(panelOpacity(4, 3, 4)).toBe(1);
   });
 });
 

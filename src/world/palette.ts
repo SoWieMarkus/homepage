@@ -6,6 +6,7 @@ export const palette = {
   /** solid surfaces: pale blueprint paper, lit */
   surface: "#c9d8e0",
   surfaceDark: "#5f7a8a",
+  ground: "#10232f",
   /** wireframe twin lines */
   wire: "#8fc1dc",
   grid: "#2a4556",

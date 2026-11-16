@@ -1,8 +1,10 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { chapters } from "../content/story";
 import { useLang } from "../i18n/LangContext";
 import { hasWebGL } from "./environment";
+import { panelOpacity } from "./progress";
 import { ProgressRail } from "./ProgressRail";
+import { useStory } from "./store";
 import styles from "./Story.module.css";
 import { useStoryScroll } from "./useStoryScroll";
 
@@ -12,8 +14,22 @@ const World = lazy(() => import("../world/World"));
 export function Story() {
   const { t } = useLang();
   const story = useRef<HTMLDivElement>(null);
+  const panels = useRef<(HTMLDivElement | null)[]>([]);
   const [webgl] = useState(hasWebGL);
   useStoryScroll(story, "cv");
+
+  // fade panels from the store without re-rendering on every scroll event
+  useEffect(() => {
+    const apply = (p: number) =>
+      panels.current.forEach((el, i) => {
+        if (!el) return;
+        const o = panelOpacity(p, i, chapters.length);
+        el.style.opacity = String(o);
+        el.style.visibility = o > 0.01 ? "visible" : "hidden";
+      });
+    apply(useStory.getState().progress);
+    return useStory.subscribe((s) => apply(s.progress));
+  }, []);
 
   return (
     <>
@@ -26,7 +42,12 @@ export function Story() {
       <div ref={story} className={styles.story} id="story">
         {chapters.map((chapter, i) => (
           <section key={chapter.id} className={styles.chapter} aria-labelledby={`chapter-${chapter.id}`}>
-            <div className={styles.panel}>
+            <div
+              className={styles.panel}
+              ref={(el) => {
+                panels.current[i] = el;
+              }}
+            >
               <p className={`mono ${styles.kicker}`}>
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 <span>{chapter.year}</span>
