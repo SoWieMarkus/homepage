@@ -1,8 +1,8 @@
 import Lenis from "lenis";
 import { type RefObject, useEffect } from "react";
-import { chapters } from "../content/story";
+import { chapterWeights } from "../content/story";
 import { detectQuality, reducedMotionQuery } from "./environment";
-import { clamp01, storyProgress } from "./progress";
+import { clamp01, storyOffset, storyProgress } from "./progress";
 import { storyNow } from "./store";
 
 let lenis: Lenis | null = null;
@@ -33,7 +33,7 @@ export function useStoryScroll(story: RefObject<HTMLElement | null>, cvId: strin
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const top = rect.top + window.scrollY;
-      const progress = storyProgress(window.scrollY, top, rect.height, window.innerHeight, chapters.length);
+      const progress = storyProgress(window.scrollY, top, rect.height, window.innerHeight, chapterWeights);
       const cvTop = document.getElementById(cvId)?.getBoundingClientRect().top ?? Infinity;
       setScroll(progress, clamp01(1 - cvTop / window.innerHeight));
     };
@@ -56,6 +56,10 @@ export function useStoryScroll(story: RefObject<HTMLElement | null>, cvId: strin
 /** Document Y at which chapter `index` sits nicely in view. */
 export function chapterScrollY(story: HTMLElement, index: number): number {
   const rect = story.getBoundingClientRect();
-  const section = rect.height / chapters.length;
-  return rect.top + window.scrollY + (index + 0.3) * section - window.innerHeight / 2;
+  return (
+    rect.top +
+    window.scrollY +
+    storyOffset(index + 0.3, chapterWeights) * rect.height -
+    window.innerHeight / 2
+  );
 }

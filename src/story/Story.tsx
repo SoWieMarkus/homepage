@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { type CSSProperties, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { chapters } from "../content/story";
 import { useLang } from "../i18n/LangContext";
 import { hasWebGL } from "./environment";
@@ -45,7 +45,12 @@ export function Story() {
       <ProgressRail story={story} />
       <div ref={story} className={styles.story} id="story">
         {chapters.map((chapter, i) => (
-          <section key={chapter.id} className={styles.chapter} aria-labelledby={`chapter-${chapter.id}`}>
+          <section
+            key={chapter.id}
+            className={styles.chapter}
+            style={{ "--scroll": chapter.scroll } as CSSProperties}
+            aria-labelledby={`chapter-${chapter.id}`}
+          >
             <div
               className={styles.panel}
               ref={(el) => {

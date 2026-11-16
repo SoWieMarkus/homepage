@@ -6,7 +6,8 @@ export const smoothstep = (edge0: number, edge1: number, x: number) => {
 };
 
 /**
- * Story progress in chapter units: chapter i spans [i, i + 1).
+ * Story progress in chapter units: chapter i spans [i, i + 1), however long
+ * its section is (`weights` are the relative section lengths).
  * Measured at the viewport's vertical center, so a chapter starts when its
  * section reaches the middle of the screen.
  */
@@ -15,12 +16,29 @@ export function storyProgress(
   storyTop: number,
   storyHeight: number,
   viewport: number,
-  count: number,
+  weights: readonly number[],
 ): number {
-  if (storyHeight <= 0 || count <= 0) return 0;
-  const section = storyHeight / count;
-  const p = (scrollY + viewport / 2 - storyTop) / section;
-  return Math.min(count, Math.max(0, p));
+  const total = weights.reduce((a, w) => a + w, 0);
+  if (storyHeight <= 0 || total <= 0) return 0;
+  // position along the story, in weight units
+  let y = ((scrollY + viewport / 2 - storyTop) / storyHeight) * total;
+  if (y <= 0) return 0;
+  for (const [i, w] of weights.entries()) {
+    if (y < w) return i + y / w;
+    y -= w;
+  }
+  return weights.length;
+}
+
+/** Inverse of storyProgress: where progress p sits along the story (0..1 of its height). */
+export function storyOffset(p: number, weights: readonly number[]): number {
+  const total = weights.reduce((a, w) => a + w, 0);
+  if (total <= 0) return 0;
+  const clamped = Math.min(weights.length, Math.max(0, p));
+  const whole = Math.floor(clamped);
+  let y = weights.slice(0, whole).reduce((a, w) => a + w, 0);
+  if (whole < weights.length) y += (clamped - whole) * (weights[whole] ?? 0);
+  return y / total;
 }
 
 /**

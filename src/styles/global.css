@@ -26,18 +26,6 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  /* blueprint paper: fine grid + major grid every 5 cells */
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px),
-    linear-gradient(rgb(150 186 207 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(150 186 207 / 0.05) 1px, transparent 1px);
-  background-size:
-    calc(var(--grid) * 5) calc(var(--grid) * 5),
-    calc(var(--grid) * 5) calc(var(--grid) * 5),
-    var(--grid) var(--grid),
-    var(--grid) var(--grid);
-  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;

@@ -17,7 +17,19 @@ export const RADIUS = 40_000;
 
 /** Progress windows for chapter 3 (spans 2..3). */
 export const T = {
+  /** the city grows out from the cyclist while the camera climbs away */
+  cityReveal: [2.0, 2.45],
   cityNames: [2.12, 2.48],
+  /** the cyclist rides their route; each signal turns green just before they reach it… */
+  greenWave: [2.15, 2.3],
+  /** …then the traffic in the rest of the city flows green too */
+  allGreen: [2.29, 2.325],
+  /** part of the city lifts off and flies along the curve to the wind farm… */
+  morph: [2.33, 2.56],
+  /** …where the points become the turbines' digital twin */
+  twinWire: [2.53, 2.59],
+  twinSolid: [2.56, 2.62],
+  settle: [2.57, 2.63],
   park: [2.55, 3.05],
 } as const;
 
@@ -64,100 +76,161 @@ export function mulberry32(seed: number) {
 
 // --- Hamburg as a street network -------------------------------------------------
 
-/** City centre (m), a little north of the cyclist's street. */
-export const CENTRE = { x: 120, z: -380 } as const;
-/** Lake in the north (the Alster) and the river in the south (the Elbe). */
-export const ALSTER = { x0: -60, x1: 260, z0: -900, z1: -560 } as const;
-export const ELBE = { z0: 420, z1: 640 } as const;
+/** Radius of a ring road at angle a: round, with a gentle wobble. */
+const ringRadius = (r: number, a: number) => r * (1 + 0.06 * Math.sin(a * 3 + r));
+/** Angle on the inner ring where the cyclist rides (heading +x, the ring's tangent there). */
+const RING_START = Math.PI / 2;
+const INNER_RING = 420;
 
-const inWater = (x: number, z: number) =>
-  (x > ALSTER.x0 && x < ALSTER.x1 && z > ALSTER.z0 && z < ALSTER.z1) || (z > ELBE.z0 && z < ELBE.z1);
-
-/** Lines lifted slightly above the ground so they never sink into it. */
-const LIFT = 0.6;
+/** City centre (m): placed so the inner ring road runs right through the cyclist. */
+export const CENTRE = { x: 0, z: -ringRadius(INNER_RING, RING_START) } as const;
 
 type Segment = [number, number, number, number];
 
-/** Split long segments so they follow the curvature, then drape them. */
-function drape(segments: Segment[], out: number[], step = 150) {
-  const p = new Vector3();
-  for (const [x0, z0, x1, z1] of segments) {
-    const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / step));
-    for (let i = 0; i < n; i++) {
-      for (const t of [i / n, (i + 1) / n]) {
-        landPoint(x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, LIFT, p);
-        out.push(p.x, p.y, p.z);
-      }
-    }
-  }
-}
-
-/** Keep only the parts of a segment that are on land. */
-function dry(segments: Segment[], pieces = 8): Segment[] {
-  const out: Segment[] = [];
-  for (const [x0, z0, x1, z1] of segments) {
-    for (let i = 0; i < pieces; i++) {
-      const a = i / pieces;
-      const b = (i + 1) / pieces;
-      const mx = x0 + (x1 - x0) * ((a + b) / 2);
-      const mz = z0 + (z1 - z0) * ((a + b) / 2);
-      if (!inWater(mx, mz))
-        out.push([x0 + (x1 - x0) * a, z0 + (z1 - z0) * a, x0 + (x1 - x0) * b, z0 + (z1 - z0) * b]);
-    }
-  }
-  return out;
-}
-
-export interface StreetNetwork {
-  /** ring roads, arterials, the cyclist's street and the road to the wind farm */
-  major: Float32Array;
-  /** local streets */
-  minor: Float32Array;
+/** Points in land coordinates, draped on the GPU. */
+export interface PointSet {
+  /** (x, z, random) triples */
+  position: Float32Array;
+  /**
+   * Distance along the street the point lies on (m), signed by the street's
+   * direction of travel, so light can run along it like traffic.
+   */
+  along: Float32Array;
+  /** metres along the cyclist's route for points on it, -1 elsewhere */
+  route: Float32Array;
 }
 
 /**
- * Hamburg, roughly: ring roads around the centre, arterials radiating out,
- * an organic mesh of local streets, and the road out to the wind farm.
- * Returned as line-segment vertex pairs in land space, draped on the sphere.
+ * Scatter points along segments, as a laser scan of a street would: a few
+ * metres apart, jittered across the street. Segments that
+ * continue one another form one street and share a running distance.
  */
-export function streetNetwork(seed = 20231215): StreetNetwork {
-  const rand = mulberry32(seed);
+function scan(
+  segments: Segment[],
+  spacing: number,
+  jitter: number,
+  rand: () => number,
+  routeStart: (index: number) => number | undefined = () => undefined,
+): PointSet {
+  const position: number[] = [];
+  const along: number[] = [];
+  const route: number[] = [];
+  let run = 0;
+  let sign = 1;
+  let prev: Segment | null = null;
+  for (const [index, seg] of segments.entries()) {
+    const [x0, z0, x1, z1] = seg;
+    const start = routeStart(index);
+    if (!prev || prev[2] !== x0 || prev[3] !== z0) {
+      // a new street: random start and direction of travel
+      run = rand() * 1000;
+      sign = rand() < 0.5 ? -1 : 1;
+    }
+    prev = seg;
+    const len = Math.hypot(x1 - x0, z1 - z0);
+    if (len < 1e-6) continue;
+    const nx = -(z1 - z0) / len;
+    const nz = (x1 - x0) / len;
+    const n = Math.max(1, Math.round(len / spacing));
+    for (let i = 0; i < n; i++) {
+      const t = (i + rand()) / n;
+      const j = (rand() - 0.5) * 2 * jitter;
+      const x = x0 + (x1 - x0) * t + nx * j;
+      const z = z0 + (z1 - z0) * t + nz * j;
+      position.push(x, z, rand());
+      along.push(sign * (run + t * len));
+      route.push(start === undefined ? -1 : start + t * len);
+    }
+    run += len;
+  }
+  return {
+    position: new Float32Array(position),
+    along: new Float32Array(along),
+    route: new Float32Array(route),
+  };
+}
+
+export interface StreetCloud {
+  /** ring roads and arterials (the cyclist's route among them) */
+  major: PointSet;
+  /** local streets */
+  minor: PointSet;
+}
+
+/** Point on a ring road around the centre. */
+const ringAt = (r: number, a: number): [number, number] => [
+  CENTRE.x + Math.cos(a) * ringRadius(r, a),
+  CENTRE.z + Math.sin(a) * ringRadius(r, a),
+];
+
+interface Roads {
+  major: Segment[];
+  minor: Segment[];
+  /** route distance (m) at the start of each major segment on the route */
+  route: Map<number, number>;
+  routeLength: number;
+}
+
+/**
+ * Hamburg, roughly: ring roads around the centre, arterials radiating out and
+ * an organic mesh of local streets. The cyclist rides on the inner ring; their
+ * route follows it, then turns onto the arterial heading out towards the wind
+ * farm (east).
+ */
+function buildRoads(rand: () => number): Roads {
   const major: Segment[] = [];
   const minor: Segment[] = [];
 
-  // the cyclist's street, straight through the origin along x
-  major.push([-900, 0, 900, 0]);
-
-  // ring roads
-  for (const r of [420, 900, 1500]) {
-    const n = Math.round(r / 40);
+  // ring roads, starting under the cyclist and running with them (angle decreasing)
+  const inner: number[] = [];
+  for (const r of [INNER_RING, 900, 1500]) {
+    const n = Math.round((2 * Math.PI * r) / 60);
     for (let i = 0; i < n; i++) {
-      const a0 = (i / n) * Math.PI * 2;
-      const a1 = ((i + 1) / n) * Math.PI * 2;
-      const w = (a: number) => r * (1 + 0.06 * Math.sin(a * 3 + r));
-      major.push([
-        CENTRE.x + Math.cos(a0) * w(a0),
-        CENTRE.z + Math.sin(a0) * w(a0),
-        CENTRE.x + Math.cos(a1) * w(a1),
-        CENTRE.z + Math.sin(a1) * w(a1),
-      ]);
+      const a0 = RING_START - (i / n) * Math.PI * 2;
+      const a1 = RING_START - ((i + 1) / n) * Math.PI * 2;
+      if (r === INNER_RING) inner.push(major.length);
+      major.push([...ringAt(r, a0), ...ringAt(r, a1)]);
     }
   }
 
   // arterials, slightly wiggly, from the inner ring outwards
+  const arterials: number[][] = [];
+  const starts: number[] = [];
   for (let k = 0; k < 11; k++) {
     let a = (k / 11) * Math.PI * 2 + rand() * 0.2;
-    let x = CENTRE.x + Math.cos(a) * 420;
-    let z = CENTRE.z + Math.sin(a) * 420;
+    starts.push(a);
+    let x = CENTRE.x + Math.cos(a) * INNER_RING;
+    let z = CENTRE.z + Math.sin(a) * INNER_RING;
+    const indices: number[] = [];
     for (let s = 0; s < 14; s++) {
       a += (rand() - 0.5) * 0.12;
       const nx = x + Math.cos(a) * 160;
       const nz = z + Math.sin(a) * 160;
+      indices.push(major.length);
       major.push([x, z, nx, nz]);
       x = nx;
       z = nz;
     }
+    arterials.push(indices);
   }
+
+  // the route: along the inner ring until the eastern arterial (k = 0), a short
+  // link onto it, then out along it towards the wind farm
+  const route = new Map<number, number>();
+  let distance = 0;
+  const follow = (index: number) => {
+    const [x0, z0, x1, z1] = major[index]!;
+    route.set(index, distance);
+    distance += Math.hypot(x1 - x0, z1 - z0);
+  };
+  const turn = starts[0]!;
+  const step = (Math.PI * 2) / inner.length;
+  for (let i = 0; RING_START - (i + 1) * step >= turn; i++) follow(inner[i]!);
+  const ringEnd = major[route.size > 0 ? inner[route.size - 1]! : inner[0]!]!;
+  const arterial = major[arterials[0]![0]!]!;
+  major.push([ringEnd[2], ringEnd[3], arterial[0], arterial[1]]);
+  follow(major.length - 1);
+  for (const index of arterials[0]!) follow(index);
 
   // local streets: a jittered lattice, thinned out, densest near the centre
   const pitch = 110;
@@ -190,15 +263,35 @@ export function streetNetwork(seed = 20231215): StreetNetwork {
     }
   }
 
-  // the road out of town to the wind farm
-  major.push([900, 0, PARK.x - 600, PARK.z + 300]);
-
-  const majorOut: number[] = [];
-  const minorOut: number[] = [];
-  drape(dry(major), majorOut);
-  drape(dry(minor, 2), minorOut);
-  return { major: new Float32Array(majorOut), minor: new Float32Array(minorOut) };
+  return { major, minor, route, routeLength: distance };
 }
+
+const STREET_SEED = 20231215;
+
+/** Hamburg's streets, scanned into points. */
+export function streetCloud(seed = STREET_SEED): StreetCloud {
+  const rand = mulberry32(seed);
+  const roads = buildRoads(rand);
+  return {
+    major: scan(roads.major, 4, 3, rand, (i) => roads.route.get(i)),
+    minor: scan(roads.minor, 7, 1.5, rand),
+  };
+}
+
+/** How far (m) from the cyclist the city has appeared: 0 until the camera leaves the bike. */
+export const CITY_REACH = 9000;
+export const revealRadius = (p: number) => CITY_REACH * phase(T.cityReveal, p) ** 1.5;
+/** The cyclist's route through the city: its length (m) and a signal every `spacing` metres. */
+export const ROUTE = { length: buildRoads(mulberry32(STREET_SEED)).routeLength, spacing: 150 } as const;
+
+/** Where the cyclist is on their route (m) at progress p. */
+export const riderOnRoute = (p: number) => ROUTE.length * phase(T.greenWave, p);
+/** How far ahead of the cyclist (m) a signal turns green. */
+export const SIGNAL_LEAD = ROUTE.spacing * 0.6;
+/** Is the signal at route distance `at` green at progress p? */
+export const signalGreen = (at: number, p: number) => riderOnRoute(p) >= at - SIGNAL_LEAD;
+/** 0..1 how far the rest of the city's traffic has turned green. */
+export const allGreen = (p: number) => phase(T.allGreen, p);
 
 // --- wind farm -----------------------------------------------------------------
 
@@ -215,19 +308,6 @@ export function turbinePositions(): [number, number][] {
     }
   }
   return out;
-}
-
-/** Field boundaries around the wind farm, as draped line segments. */
-export function fieldLines(seed = 7): Float32Array {
-  const rand = mulberry32(seed);
-  const segs: Segment[] = [];
-  const x0 = PARK.x - 2400;
-  const z0 = PARK.z - 1800;
-  for (let i = 0; i <= 12; i++) segs.push([x0 + i * 400 + (rand() - 0.5) * 60, z0, x0 + i * 400, z0 + 3600]);
-  for (let j = 0; j <= 9; j++) segs.push([x0, z0 + j * 400, x0 + 4800, z0 + j * 400 + (rand() - 0.5) * 60]);
-  const out: number[] = [];
-  drape(segs, out, 200);
-  return new Float32Array(out);
 }
 
 /** Simulated wind at a turbine (m/s): gusty but smooth. */
@@ -253,5 +333,3 @@ export const cityNames = (p: number) =>
 /** 0..1 how interactive / annotated the wind farm is. */
 export const parkPresence = (p: number) =>
   phase([T.park[0], T.park[0] + 0.06], p) * (1 - phase([T.park[1] - 0.06, T.park[1]], p));
-
-export { inWater };

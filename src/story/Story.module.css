@@ -10,7 +10,8 @@
 }
 
 .chapter {
-  height: 240svh;
+  /* --scroll: the chapter's relative length, set per section */
+  height: calc(240svh * var(--scroll, 1));
   padding: 0 var(--gutter);
 }
 
@@ -66,7 +67,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    height: 200svh;
+    height: calc(200svh * var(--scroll, 1));
     padding: 0 16px 16px;
   }
 

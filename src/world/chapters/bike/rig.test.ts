@@ -8,9 +8,16 @@ import {
   focusState,
   M,
   MOUNT_ROTATION,
+  MOUNT_TILT,
   PHONE_REST,
   phonePose,
   sceneState,
+  collapseProgress,
+  lookPresence,
+  SIGNAL_SWITCH,
+  signalDistance,
+  signalState,
+  T,
 } from "./rig";
 
 describe("bike chapter rig", () => {
@@ -36,21 +43,44 @@ describe("bike chapter rig", () => {
     expect(end.rotation.angleTo(new Quaternion().setFromEuler(MOUNT_ROTATION))).toBeLessThan(1e-6);
   });
 
-  it("points the mounted display at the rider and slightly up", () => {
+  it("points the mounted display back at the rider and up, leaning back like a bar mount", () => {
     const normal = new Vector3(0, 0, 1).applyQuaternion(phonePose(1.2).rotation);
-    expect(normal.x).toBeLessThan(-0.8);
-    expect(normal.y).toBeGreaterThan(0.4);
+    expect(normal.x).toBeLessThan(-0.55);
+    expect(normal.y).toBeGreaterThan(0.7);
+    // the display's up direction leans back towards the rider
+    expect(normal.y).toBeCloseTo(Math.sin(MOUNT_TILT), 6);
   });
 
   it("hovers above the mount until the bike has arrived", () => {
     expect(phonePose(0.98).position.y).toBeGreaterThan(PHONE_REST.y + 0.5);
   });
 
-  it("converts the scene to a twin and keeps phone + face for the lab", () => {
-    expect(sceneState(1.3)).toMatchObject({ solid: 0 });
-    expect(sceneState(1.75).solid).toBe(1);
-    expect(sceneState(1.85).wireOpacity).toBe(0);
+  it("keeps the bike solid while riding, then a wireframe under the stick figure until the exit", () => {
+    expect(sceneState(1.5)).toMatchObject({ solid: 0 });
+    expect(sceneState(T.convert[1]).solid).toBe(1);
+    expect(sceneState(1.85).wireOpacity).toBeGreaterThan(0.6);
+    expect(sceneState(2.1).wireOpacity).toBe(0);
     expect(focusState(1.85).wireOpacity).toBeGreaterThan(0.9);
     expect(focusState(2.1).wireOpacity).toBe(0);
+  });
+
+  it("lets the rider see a red light ahead turn green before passing it", () => {
+    expect(signalState(T.signal[0])).toBe("red");
+    expect(signalState(SIGNAL_SWITCH.amber + 0.005)).toBe("redAmber");
+    expect(signalState(SIGNAL_SWITCH.green)).toBe("green");
+    // still ahead when it switches, behind the rider at the end
+    expect(signalDistance(SIGNAL_SWITCH.green)).toBeGreaterThan(10);
+    expect(signalDistance(T.signal[1])).toBeLessThan(0);
+  });
+
+  it("only allows looking around through the rider's eyes", () => {
+    expect(lookPresence(T.look[0] - 0.01)).toBe(0);
+    expect(lookPresence((T.look[0] + T.look[1]) / 2)).toBe(1);
+    expect(lookPresence(T.look[1] + 0.01)).toBe(0);
+  });
+
+  it("collapses the point cloud only in the twin", () => {
+    expect(collapseProgress(1.6)).toBe(0);
+    expect(collapseProgress(T.collapse[1])).toBe(1);
   });
 });

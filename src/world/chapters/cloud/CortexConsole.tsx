@@ -13,6 +13,7 @@ const text = {
   again: { de: "Noch eine VM", en: "Another VM" },
   full: { de: "Halle voll", en: "Hall is full" },
   reset: { de: "zurücksetzen", en: "reset" },
+  weights: { de: "Gewichtung der besten Hosts", en: "Weights of the best hosts" },
   placed: { de: "VMs platziert", en: "VMs placed" },
   cpu: { de: "CPU belegt", en: "CPU allocated" },
   hint: {
@@ -53,6 +54,10 @@ export function CortexConsole() {
   const best = decision?.chosen ? decision.scores.get(decision.chosen) : undefined;
   const full = phase === "done" && decision !== null && decision.chosen === null;
   const allocation = history.at(-1) ?? 0;
+  // the weighing, as the user sees it: the best hosts and their scores
+  const ranked = decision ? [...decision.scores].toSorted((a, b) => b[1] - a[1]).slice(0, 6) : [];
+  const weighing = step >= ORDER.indexOf("weigh") && ranked.length > 0;
+  const decided = step >= ORDER.indexOf("place");
 
   const detail: Record<string, string> = {
     filter: decision ? `${HOSTS} → ${passed}` : `${HOSTS}`,
@@ -96,6 +101,20 @@ export function CortexConsole() {
           );
         })}
       </ol>
+
+      {weighing && (
+        <ol className={styles.weights} aria-label={t(text.weights)}>
+          {ranked.map(([id, s]) => (
+            <li key={id} className={decided && id === decision?.chosen ? styles.best : ""}>
+              <span>{id}</span>
+              <span className={styles.bar}>
+                <span style={{ width: `${(s * 100).toFixed(1)}%` }} />
+              </span>
+              <span className={styles.detail}>{s.toFixed(2)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
 
       <dl className={styles.metrics}>
         <div>

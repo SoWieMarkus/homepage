@@ -119,6 +119,57 @@
   white-space: nowrap;
 }
 
+/* the weighing: the best hosts, their bars grow as Cortex scores them */
+.weights {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-dim);
+}
+
+.weights li {
+  display: grid;
+  grid-template-columns: 40px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar {
+  height: 6px;
+  background: var(--line);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink-faint);
+  animation: grow 1s var(--ease);
+  transform-origin: left;
+}
+
+.weights .best {
+  color: var(--accent);
+}
+
+.weights .best .bar span {
+  background: var(--accent);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar span {
+    animation: none;
+  }
+}
+
 .metrics {
   display: grid;
   grid-template-columns: 1fr 1fr auto;

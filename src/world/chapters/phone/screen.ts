@@ -14,6 +14,7 @@ import {
   uvToCanvas,
   type Rect,
 } from "./layout";
+import { RideClip } from "./rideClip";
 
 export interface ScreenApp {
   title: string;
@@ -74,6 +75,7 @@ export class PhoneScreen {
   private hover: number | null = null;
   private dirty = true;
   private lastKey = "";
+  private readonly ride = new RideClip();
 
   constructor(private readonly apps: ScreenApp[]) {
     const canvas = document.createElement("canvas");
@@ -110,8 +112,11 @@ export class PhoneScreen {
     const typed = this.typedChars(time);
     const caret = Math.floor(time * 2) % 2 === 0;
     const ride = progress >= RIDE_AT;
+    if (ride) this.ride.tick(time);
     const key = ride
-      ? `r:${Math.floor(time * 4)}`
+      ? this.ride.ready
+        ? `clip:${this.ride.version}`
+        : `r:${Math.floor(time * 4)}`
       : wipe >= 1
         ? `v:${this.view}`
         : `c:${typed}:${caret}:${wipe.toFixed(3)}`;
@@ -124,8 +129,12 @@ export class PhoneScreen {
     ctx.fillRect(0, 0, SCREEN.width, SCREEN.height);
 
     if (ride) {
-      this.drawRide(time);
-      this.drawStatusBar();
+      // the recording brings its own status bar; the drawn view is the fallback
+      if (this.ride.ready) this.ride.draw(ctx, SCREEN.width, SCREEN.height);
+      else {
+        this.drawRide(time);
+        this.drawStatusBar();
+      }
       this.texture.needsUpdate = true;
       return;
     }
@@ -204,6 +213,7 @@ export class PhoneScreen {
   }
 
   dispose(): void {
+    this.ride.dispose();
     this.texture.dispose();
   }
 
@@ -215,7 +225,7 @@ export class PhoneScreen {
     return Math.min(CODE.length, Math.floor(t * TYPE_SPEED));
   }
 
-  /** PrioBike-style ride view: traffic light prediction and speed advice. */
+  /** Fallback ride view until the recording plays: traffic light prediction and speed advice. */
   private drawRide(time: number) {
     const { ctx } = this;
     const W = SCREEN.width;

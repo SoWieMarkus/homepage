@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { portraitFov, rail, sampleRail, type CameraKey } from "../world/cameraRail";
-import { chapterReveal, panelOpacity, storyProgress, TRANSITION } from "./progress";
+import { chapterReveal, panelOpacity, storyOffset, storyProgress, TRANSITION } from "./progress";
 
 // 4 chapters of 1000px each, story starts at 800px, viewport 1000px
-const at = (scrollY: number) => storyProgress(scrollY, 800, 4000, 1000, 4);
+const at = (scrollY: number) => storyProgress(scrollY, 800, 4000, 1000, [1, 1, 1, 1]);
+// weights 1, 2, 1: sections of 1000, 2000 and 1000 px
+const weighted = (y: number) => storyProgress(y, 800, 4000, 1000, [1, 2, 1]);
 
 describe("storyProgress", () => {
   it("starts a chapter when its section reaches the viewport center", () => {
@@ -15,6 +17,21 @@ describe("storyProgress", () => {
   it("clamps to [0, count]", () => {
     expect(at(0)).toBe(0);
     expect(at(99_999)).toBe(4);
+  });
+
+  it("gives longer chapters more scroll for the same progress", () => {
+    expect(weighted(1300)).toBe(1);
+    expect(weighted(2300)).toBe(1.5);
+    expect(weighted(3300)).toBe(2);
+    expect(weighted(3800)).toBe(2.5);
+  });
+
+  it("maps progress back to its place in the story", () => {
+    const w = [1, 2, 1.3, 1.5];
+    for (const p of [0, 0.4, 1, 1.7, 2.2, 3.9, 4]) {
+      const y = storyOffset(p, w) * 5800 + 800 - 500;
+      expect(storyProgress(y, 800, 5800, 1000, w)).toBeCloseTo(p, 9);
+    }
   });
 });
 

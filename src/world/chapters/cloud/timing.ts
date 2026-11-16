@@ -1,14 +1,16 @@
 import { smoothstep } from "../../../story/progress";
 
 /*
- * Progress windows for chapter 4 (spans 3..4): fly from the wind farm to the
- * data hall at Walldorf, play with Cortex, then pull out to the globe with
+ * Progress windows for chapter 4 (spans 3..4): dive into the fibre cable at
+ * the wind farm, ride it underground to the data hall at Walldorf, play with Cortex, then pull out to the globe with
  * all regions linked up as the finale (and the backdrop of the CV).
  * Kept free of three.js so the story text can read it without loading the world.
  */
 export const T = {
+  /** down the cable shaft at the wind farm and along the fibre to Walldorf */
+  cable: [3.05, 3.22],
   /** the hall and the Cortex console */
-  hall: [3.22, 3.3],
+  hall: [3.25, 3.32],
   /** leaving the hall */
   leave: [3.56, 3.62],
   /** regions and labels appear as the camera reaches orbit */

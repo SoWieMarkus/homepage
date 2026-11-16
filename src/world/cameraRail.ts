@@ -1,7 +1,11 @@
 import { smoothstep } from "../story/progress";
 import { Vector3 } from "three";
-import { M } from "./chapters/bike/rig";
+import { bikeToWorld, M } from "./chapters/bike/rig";
+import { COLS } from "./chapters/cloud/cortex";
 import { aboveHall, GLOBE_CENTRE, hallWorld } from "./chapters/cloud/earth";
+import { cablePose, SHAFT } from "./chapters/cloud/fibre";
+import { colX, HATCH } from "./chapters/cloud/hall";
+import { T } from "./chapters/cloud/timing";
 import { PARK, RADIUS, worldAt } from "./chapters/wind/geo";
 
 export type Vec3 = readonly [number, number, number];
@@ -77,6 +81,9 @@ function land(x: number, h: number, z: number): Vec3 {
   return [v.x, v.y, v.z];
 }
 
+/** World-space key from bike metres (forward +x, right +z), with the bike parked. */
+const bike = (x: number, y: number, z: number): Vec3 => vec(bikeToWorld([x, y, z]));
+
 /** Same, relative to the wind farm centre. */
 const park = (x: number, h: number, z: number) => land(PARK.x + x, h, PARK.z + z);
 
@@ -106,35 +113,62 @@ export const rail: CameraKey[] = [
   { at: 0.9, position: [1.6, 1.0, 5.5], target: [-0.3, 0, 0], fov: 40 },
   // (target below the phone so it sits above the centre of the screen)
   { at: 1.0, position: [11.5, 2.2, 5.2], target: [-1.2, -0.4, 0], fov: 45 },
-  { at: 1.08, position: [10.8, 2.4, 4.8], target: [-1.2, -0.3, 0], fov: 45 },
-  // rider's point of view: handlebar, phone, road ahead
-  { at: 1.18, position: [-1.13, 3.77, 0], target: [3.2, -1.9, 0.3], fov: 58 },
-  { at: 1.34, position: [-1.13, 3.77, 0.02], target: [3.6, -1.5, 0.7], fov: 58 },
-  // pull back to see the whole cyclist
-  { at: 1.52, position: [2.5, 1.5, 27], target: [-2.6, -1.4, 0], fov: 40 },
-  { at: 1.68, position: [10, 3, 24], target: [-2.6, -1.2, 0], fov: 40 },
+  { at: 1.06, position: [10.8, 2.4, 4.8], target: [-1.2, -0.3, 0], fov: 45 },
+  // over the rider's shoulder: the phone in the middle of the picture
+  { at: 1.11, position: bike(-0.16, 1.86, 0.46), target: bike(0.41, 1.1, 0), fov: 40 },
+  { at: 1.16, position: bike(-0.12, 1.84, 0.42), target: bike(0.41, 1.1, 0), fov: 38 },
+  // looking up with the rider: the red light ahead comes closer, turns green
+  { at: 1.21, position: bike(0.32, 1.56, 0.1), target: bike(25, 5.0, 1.0), fov: 50 },
+  { at: 1.31, position: bike(0.34, 1.56, 0.08), target: bike(12, 5.4, 0.8), fov: 52 },
+  // through the rider's eyes (the visitor may look around)
+  // (a little behind the eyes; look down to the phone or up the street)
+  { at: 1.37, position: bike(0.12, 1.55, 0), target: bike(3.0, 0.4, 0), fov: 66 },
+  { at: 1.49, position: bike(0.12, 1.55, 0), target: bike(3.0, 0.4, 0), fov: 66 },
+  // third person: watch them pedal
+  { at: 1.56, position: bike(0.6, 1.2, 3.6), target: bike(0.05, 0.85, 0), fov: 40 },
+  { at: 1.66, position: bike(-0.4, 1.4, 3.4), target: bike(0.05, 0.9, 0), fov: 40 },
   // the twin lab: face and phone at (0, 0, 0)
-  { at: 1.84, position: [5.4, 4.0, 10.2], target: [-0.9, 2.1, 0], fov: 40 },
+  { at: 1.8, position: [7.4, 4.6, 14.8], target: [-1.7, 1.2, 0], fov: 40 },
+  { at: 1.9, position: [8.0, 5.0, 15.8], target: [-1.7, 1.2, 0], fov: 40 },
   { at: 2, position: [6.0, 4.6, 11], target: [-0.9, 2.1, 0], fov: 40 },
-  // digital twins: lift off above the street, Hamburg shrinks below…
-  { at: 2.16, position: land(20, 170, 160), target: land(0, 0, -20), fov: 45 },
-  { at: 2.32, position: land(150, 1300, 1100), target: land(100, 0, -200), fov: 45 },
-  // …then follow the curve of the land towards the countryside: the horizon
-  // bends, the wind farm comes up over it
-  { at: 2.42, position: land(1700, 1900, 600), target: land(5200, 0, -1600), fov: 45 },
-  { at: 2.52, position: land(3900, 1300, -300), target: land(6000, 0, -1900), fov: 45 },
+  // digital twins: straight up from the street, our route below with its
+  // signals turning green, then Hamburg shrinks below…
+  { at: 2.07, position: land(-10, 70, 45), target: land(60, 0, 0), fov: 45 },
+  { at: 2.16, position: land(-60, 320, 380), target: land(250, 0, -120), fov: 45 },
+  { at: 2.24, position: land(1100, 1100, 1200), target: land(1650, 0, -450), fov: 45 },
+  { at: 2.29, position: land(1500, 1300, 1300), target: land(1950, 0, -450), fov: 45 },
+  // …the whole city in view while it peels away towards the wind farm…
+  { at: 2.33, position: land(800, 1500, 1350), target: land(800, 0, -450), fov: 45 },
+  { at: 2.43, position: land(500, 1600, 1300), target: land(700, 0, -550), fov: 45 },
+  // …then follow the stream along the curve of the land: the horizon bends,
+  // the wind farm comes up over it
+  { at: 2.48, position: land(2000, 1900, 700), target: land(4800, 0, -1500), fov: 45 },
+  { at: 2.53, position: land(3900, 1300, -300), target: land(6000, 0, -1900), fov: 45 },
   { at: 2.62, position: park(-1150, 380, 1050), target: park(0, 70, 0), fov: 45 },
   { at: 2.85, position: park(-550, 300, 1250), target: park(100, 80, 0), fov: 45 },
   { at: 3, position: park(150, 420, 1350), target: park(100, 80, 0), fov: 45 },
-  // cloud: from the wind farm across the land to the data hall at Walldorf…
-  { at: 3.08, position: land(2800, 2600, -200), target: HALL, fov: 45 },
-  { at: 3.15, position: vec(aboveHall(-900, 1600, 1300)), target: HALL, fov: 45 },
-  { at: 3.21, position: vec(hallWorld(-60, 180, 140)), target: HALL, fov: 45 },
-  // …standing in the cold aisle between the racks…
-  { at: 3.28, position: vec(hallWorld(-23, 1.7, 0)), target: vec(hallWorld(8, 1.1, 0)), fov: 60 },
+  // cloud: down the cable shaft beside the wind farm…
+  { at: 3.03, position: land(SHAFT.x - 70, 140, SHAFT.z + 110), target: land(SHAFT.x, 0, SHAFT.z), fov: 45 },
+  // …along the fibre underground (the camera rides it, see fibre.ts)…
+  { at: T.cable[0], ...cablePose(T.cable[0]) },
+  { at: T.cable[1], ...cablePose(T.cable[1]) },
+  // …and up through the hatch into the aisle between the racks…
+  {
+    at: 3.25,
+    position: vec(hallWorld(HATCH.x + 0.4, 1.65, HATCH.z)),
+    target: vec(hallWorld(colX(COLS - 1) + 2, 1.1, HATCH.z)),
+    fov: 62,
+  },
+  {
+    at: 3.29,
+    position: vec(hallWorld(HATCH.x + 1.4, 1.65, HATCH.z)),
+    target: vec(hallWorld(colX(COLS - 1) + 2, 1.1, HATCH.z)),
+    fov: 62,
+  },
   // …overview for the Cortex demo (held while you play)…
-  { at: 3.35, position: vec(hallWorld(-20, 24, 24)), target: vec(hallWorld(2, -9, 5)), fov: 45 },
-  { at: 3.55, position: vec(hallWorld(-16, 26, 27)), target: vec(hallWorld(2, -9, 5)), fov: 45 },
+  // (from the side every rack faces, so each server that slides out is in sight)
+  { at: 3.34, position: vec(hallWorld(-5.5, 6.2, 12.5)), target: vec(hallWorld(-1.2, -1.6, -1.8)), fov: 45 },
+  { at: 3.55, position: vec(hallWorld(-5, 6.6, 13.2)), target: vec(hallWorld(-1.2, -1.6, -1.8)), fov: 45 },
   // …then all the way out: the land becomes the globe, every region linked
   { at: 3.63, position: vec(aboveHall(-600, 3500, 2800)), target: HALL, fov: 45 },
   { at: 3.73, position: orbit([0.05, 1, 0.6], 1.9), target: CENTRE, fov: 40 },

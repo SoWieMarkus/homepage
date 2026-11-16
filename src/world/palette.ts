@@ -8,7 +8,6 @@ export const palette = {
   surfaceDark: "#5f7a8a",
   ground: "#10232f",
   body: "#a9bfcb",
-  water: "#0e2a3a",
   ink: "#dce7ed",
   /** only for "it works" moments: green light, gaze hits the phone */
   success: "#7bd389",

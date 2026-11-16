@@ -2,15 +2,18 @@ import { Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 import { BIKE_REST } from "../bike/rig";
 import {
-  fieldLines,
-  inWater,
+  CENTRE,
+  CITY_REACH,
   landNormal,
   landPoint,
   PARK,
   power,
   RADIUS,
+  revealRadius,
+  ROUTE,
   rotorRpm,
-  streetNetwork,
+  streetCloud,
+  T,
   TURBINE,
   turbinePositions,
   windSpeed,
@@ -38,46 +41,89 @@ describe("curved land", () => {
   });
 });
 
-describe("street network", () => {
-  const net = streetNetwork();
+describe("street cloud", () => {
+  const net = streetCloud();
 
-  it("is deterministic, sizeable and made of segment pairs", () => {
-    expect(streetNetwork().major).toEqual(net.major);
-    expect(net.major.length % 6).toBe(0);
-    expect(net.minor.length / 6).toBeGreaterThan(400);
-  });
+  const major = net.major.position;
+  const minor = net.minor.position;
 
-  it("lies just above the curved ground", () => {
-    const p = new Vector3();
-    for (const arr of [net.major, net.minor]) {
-      for (let i = 0; i < arr.length; i += 3 * 37) {
-        p.set(arr[i]!, arr[i + 1]!, arr[i + 2]!);
-        const h = p.distanceTo(centre) - RADIUS;
-        expect(h).toBeGreaterThan(0.3);
-        expect(h).toBeLessThan(1);
-      }
+  it("is deterministic, sizeable and made of (x, z, random) triples", () => {
+    expect(streetCloud().major.position).toEqual(major);
+    expect(major.length % 3).toBe(0);
+    expect(minor.length / 3).toBeGreaterThan(5000);
+    for (let i = 2; i < minor.length; i += 3 * 41) {
+      expect(minor[i]).toBeGreaterThanOrEqual(0);
+      expect(minor[i]).toBeLessThan(1);
     }
   });
 
   it("includes the cyclist's street through the origin", () => {
     let found = false;
-    for (let i = 0; i < net.major.length; i += 3) {
-      if (Math.abs(net.major[i]!) < 1 && Math.abs(net.major[i + 2]!) < 1) found = true;
+    for (let i = 0; i < major.length; i += 3) {
+      if (Math.abs(major[i]!) < 5 && Math.abs(major[i + 1]!) < 5) found = true;
     }
     expect(found).toBe(true);
   });
 
-  it("keeps the water clear of streets", () => {
-    // sample segment midpoints of local streets
-    for (let i = 0; i < net.minor.length; i += 6) {
-      const mx = (net.minor[i]! + net.minor[i + 3]!) / 2;
-      const mz = (net.minor[i + 2]! + net.minor[i + 5]!) / 2;
-      expect(inWater(mx, mz)).toBe(false);
+  it("routes the cyclist through the network: from under the bike along the ring, out east", () => {
+    const { position, route } = net.major;
+    let start = Infinity;
+    let end = -Infinity;
+    let endX = 0;
+    let onRoute = 0;
+    for (let i = 0; i < route.length; i++) {
+      const d = route[i]!;
+      if (d < 0) continue;
+      onRoute++;
+      expect(d).toBeLessThanOrEqual(ROUTE.length + 1e-6);
+      if (d < start) start = d;
+      if (d > end) {
+        end = d;
+        endX = position[i * 3]!;
+      }
+      // the first metres run right under the bike, along +x
+      if (d < 20) {
+        expect(Math.abs(position[i * 3]! - d)).toBeLessThan(8);
+        expect(Math.abs(position[i * 3 + 1]!)).toBeLessThan(6);
+      }
+    }
+    expect(onRoute).toBeGreaterThan(500);
+    expect(start).toBeLessThan(10);
+    expect(ROUTE.length).toBeGreaterThan(2000);
+    // it leaves the city towards the wind farm
+    expect(endX).toBeGreaterThan(1800);
+    expect(net.minor.route.every((r) => r === -1)).toBe(true);
+  });
+
+  it("keeps the city together: no road out to the wind farm", () => {
+    for (const arr of [major, minor]) {
+      for (let i = 0; i < arr.length; i += 3) {
+        expect(Math.hypot(arr[i]! - CENTRE.x, arr[i + 1]! - CENTRE.z)).toBeLessThan(3000);
+      }
     }
   });
 
-  it("draws field boundaries around the wind farm", () => {
-    expect(fieldLines().length).toBeGreaterThan(100);
+  it("measures distance along each street for the light pulses", () => {
+    for (const set of [net.major, net.minor]) expect(set.along.length).toBe(set.position.length / 3);
+    // consecutive points of a ring road are a few metres apart along it
+    const a = net.major.along;
+    let close = 0;
+    for (let i = 1; i < 400; i++) if (Math.abs(Math.abs(a[i]!) - Math.abs(a[i - 1]!)) < 12) close++;
+    expect(close).toBeGreaterThan(300);
+    // traffic runs both ways
+    expect([...a].some((v) => v < 0)).toBe(true);
+    expect([...a].some((v) => v > 0)).toBe(true);
+  });
+});
+
+describe("city reveal", () => {
+  it("shows nothing during the ride and the whole map once the camera has climbed", () => {
+    expect(revealRadius(1.5)).toBe(0);
+    expect(revealRadius(T.cityReveal[0])).toBe(0);
+    expect(revealRadius(2.16)).toBeGreaterThan(200);
+    expect(revealRadius(2.16)).toBeLessThan(1500);
+    expect(revealRadius(T.cityReveal[1])).toBe(CITY_REACH);
+    expect(CITY_REACH).toBeGreaterThan(Math.hypot(PARK.x, PARK.z));
   });
 });
 
