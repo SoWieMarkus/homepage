@@ -1,5 +1,5 @@
-import { smoothstep } from "../../story/progress";
-import { Color, Vector3, type Material } from "three";
+import { Color, type Material, Vector3 } from "three";
+import { type Reveal, smoothstep } from "../../story/progress";
 
 /** Uniforms shared by every material of one <Twin>. */
 export interface ScanUniforms {
@@ -8,12 +8,10 @@ export interface ScanUniforms {
   /** Front position along uScanDir for solids and for wireframes. */
   uSolidFront: { value: number };
   uWireFront: { value: number };
-  /** +1: visible behind the front (building), -1: visible ahead of it (dismantling). */
+  /** +1: visible behind the front (building), -1: visible ahead of it (removing). */
   uScanSign: { value: number };
-  /** Width of the glowing band and the ragged edge, in world units. */
+  /** Width of the glowing band, in world units. */
   uScanBand: { value: number };
-  /** Voxel size of the dissolve pattern, in world units. */
-  uScanCell: { value: number };
   uScanAccent: { value: Color };
 }
 
@@ -24,7 +22,6 @@ export function createScanUniforms(accent: string): ScanUniforms {
     uWireFront: { value: 0 },
     uScanSign: { value: 1 },
     uScanBand: { value: 0.1 },
-    uScanCell: { value: 0.02 },
     uScanAccent: { value: new Color(accent) },
   };
 }
@@ -51,24 +48,16 @@ uniform float uSolidFront;
 uniform float uWireFront;
 uniform float uScanSign;
 uniform float uScanBand;
-uniform float uScanCell;
 uniform vec3 uScanAccent;
-
-float scanHash(vec3 p) {
-  p = fract(p * 0.3183099 + 0.1);
-  p *= 17.0;
-  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-}
 `;
 
-// Distance from the front into the visible side. A voxel hash makes the edge
-// look like the object is being digitised cell by cell.
+// A clean cut at the scan front: no dissolving, the plane simply converts
+// what it passes.
 const fragmentClip = /* glsl */ `
 #include <clipping_planes_fragment>
 float scanDist = dot(vScanPos, uScanDir);
 float scanEdge = uScanSign * (SCAN_FRONT - scanDist);
-float scanJitter = scanHash(floor(vScanPos / uScanCell)) - 0.5;
-if (scanEdge + scanJitter * uScanBand * 0.6 < 0.0) discard;
+if (scanEdge < 0.0) discard;
 `;
 
 const fragmentGlow = /* glsl */ `
@@ -103,31 +92,56 @@ export function applyScan(material: Material, uniforms: ScanUniforms, kind: Scan
 }
 
 /**
- * Where the fronts sit for a reveal value, given the object's extent
- * [min, max] along the sweep direction.
- * Building: the wireframe leads, the solid follows.
- * Dismantling: the solid goes first, then the wireframe.
+ * What a twin shows right now. `solid` and `wire` are how far each front has
+ * swept across the object (0 = at the start, 1 = past the end).
+ * sign +1: the part behind the front is visible (things appear),
+ * sign −1: the part ahead of it is visible (things are removed).
  */
+export interface ScanState {
+  sign: 1 | -1;
+  solid: number;
+  wire: number;
+  /** Opacity of the wireframe edges (0 hides them). */
+  wireOpacity: number;
+}
+
+/** Fully built: solid with subtle blueprint edges. */
+export const SOLID: ScanState = { sign: 1, solid: 1, wire: 1, wireOpacity: 0.35 };
+
+/** Build/dismantle driven by a chapter reveal (used by the placeholder chapters). */
+export function fromReveal({ value, exiting }: Reveal): ScanState {
+  if (exiting) {
+    const sweep = 1 - value;
+    return { sign: -1, solid: smoothstep(0, 0.6, sweep), wire: smoothstep(0.4, 1, sweep), wireOpacity: 0.75 };
+  }
+  return { sign: 1, solid: smoothstep(0.4, 1, value), wire: smoothstep(0, 0.6, value), wireOpacity: 0.75 };
+}
+
+/** Whether anything of the twin is visible in this state. */
+export function isVisible(s: ScanState): boolean {
+  const solid = s.sign > 0 ? s.solid > 0 : s.solid < 1;
+  const wire = (s.sign > 0 ? s.wire > 0 : s.wire < 1) && s.wireOpacity > 0.001;
+  return solid || wire;
+}
+
+/** Front positions along the sweep axis for an object spanning [min, max]. */
 export function scanFronts(
-  reveal: number,
-  exiting: boolean,
+  s: ScanState,
   min: number,
   max: number,
   band: number,
 ): { solid: number; wire: number; plane: number; intensity: number } {
   const from = min - band;
   const span = max - min + 2 * band;
-  // sweep: 0..1 progress of the plane across the object
-  const sweep = exiting ? 1 - reveal : reveal;
-  const lead = smoothstep(0, 0.6, sweep);
-  const trail = smoothstep(0.4, 1, sweep);
-  const wire = exiting ? trail : lead;
-  const solid = exiting ? lead : trail;
+  // at 0 and 1 the front is out of reach, so the result does not depend on
+  // the measured extent (twins can share an extent measured elsewhere)
+  const at = (x: number) => (x <= 0 ? -1e9 : x >= 1 ? 1e9 : from + span * x);
+  // the visible scan plane rides on whichever front is currently moving
+  const moving = s.solid > 0 && s.solid < 1 ? s.solid : s.wire > 0 && s.wire < 1 ? s.wire : 0;
   return {
-    solid: from + span * solid,
-    wire: from + span * wire,
-    // the visible scan plane rides on the leading front
-    plane: from + span * lead,
-    intensity: Math.sin(Math.PI * lead),
+    solid: at(s.solid),
+    wire: at(s.wire),
+    plane: from + span * moving,
+    intensity: Math.sin(Math.PI * moving),
   };
 }

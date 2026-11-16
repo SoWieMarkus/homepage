@@ -1,44 +1,14 @@
 import { Dimension } from "../annotations/Dimension";
 import { Label } from "../annotations/Label";
 import { palette } from "../palette";
+import { fromReveal } from "../scan/scanMaterial";
 import { Twin } from "../scan/Twin";
 import { useChapterReveal } from "./useChapterReveal";
 
 // Stage 2 stand-ins at the scale of the real scenes, to tune camera and scan.
-// Each chapter replaces its placeholder with the real scene in stages 4-6.
+// Each chapter replaces its placeholder with the real scene in stages 5-6.
 
 const Surface = () => <meshStandardMaterial color={palette.surface} roughness={0.75} metalness={0.05} />;
-
-export function BikePlaceholder() {
-  const reveal = useChapterReveal(1);
-  return (
-    <group position={[0, 0.35, 0]}>
-      <Twin reveal={reveal} direction={[1, 0, 0]}>
-        {[-0.55, 0.55].map((x) => (
-          <mesh key={x} position={[x, 0, 0]}>
-            <torusGeometry args={[0.34, 0.025, 8, 32]} />
-            <Surface />
-          </mesh>
-        ))}
-        <mesh position={[0, 0.3, 0]} rotation={[0, 0, 0.2]}>
-          <boxGeometry args={[1.1, 0.05, 0.05]} />
-          <Surface />
-        </mesh>
-        <mesh position={[0.45, 0.55, 0]}>
-          <boxGeometry args={[0.05, 0.5, 0.05]} />
-          <Surface />
-        </mesh>
-        <mesh position={[0, 1.2, 0]}>
-          <capsuleGeometry args={[0.18, 0.7, 4, 12]} />
-          <Surface />
-        </mesh>
-      </Twin>
-      <Label position={[0.55, 0.85, 0]} reveal={reveal}>
-        PHONE · HANDLEBAR MOUNT
-      </Label>
-    </group>
-  );
-}
 
 export function WindPlaceholder() {
   const reveal = useChapterReveal(2);
@@ -49,7 +19,7 @@ export function WindPlaceholder() {
   ];
   return (
     <group>
-      <Twin reveal={reveal}>
+      <Twin state={() => fromReveal(reveal())}>
         {turbines.map(([x, z]) => (
           <group key={`${x}:${z}`} position={[x, 0, z]}>
             <mesh position={[0, 6, 0]}>
@@ -82,7 +52,7 @@ export function GlobePlaceholder() {
   const reveal = useChapterReveal(3);
   return (
     <group>
-      <Twin reveal={reveal} direction={[0.4, 1, 0.2]} edgeAngle={10}>
+      <Twin state={() => fromReveal(reveal())} direction={[0.4, 1, 0.2]} edgeAngle={10}>
         <mesh>
           <icosahedronGeometry args={[50, 3]} />
           <meshStandardMaterial color={palette.surface} roughness={0.9} flatShading />

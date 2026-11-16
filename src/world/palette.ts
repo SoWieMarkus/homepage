@@ -7,6 +7,9 @@ export const palette = {
   surface: "#c9d8e0",
   surfaceDark: "#5f7a8a",
   ground: "#10232f",
+  body: "#a9bfcb",
+  /** only for "it works" moments: green light, gaze hits the phone */
+  success: "#7bd389",
   /** wireframe twin lines */
   wire: "#8fc1dc",
   grid: "#2a4556",

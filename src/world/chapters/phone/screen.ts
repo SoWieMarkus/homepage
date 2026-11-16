@@ -30,6 +30,7 @@ const C = {
   line: "#24414f",
   accent: "#ff9d3a",
 };
+const SUCCESS = "#7bd389";
 const MONO = '"IBM Plex Mono", ui-monospace, monospace';
 const SANS = '"IBM Plex Sans", system-ui, sans-serif';
 
@@ -52,6 +53,10 @@ const HOLD = 2.5; // seconds the finished code stays before retyping
 
 /** Progress window in which the display wipes from code to the home screen. */
 export const WIPE = [0.3, 0.42] as const;
+/** The home screen stays clickable until the phone starts to spin away. */
+export const INTERACTIVE_UNTIL = 0.78;
+/** From here (mid-spin, display turned away) the phone shows the ride view. */
+export const RIDE_AT = 0.88;
 
 type View = "home" | "game";
 export type ClickResult = { open: string } | null;
@@ -96,7 +101,7 @@ export class PhoneScreen {
 
   /** True once the display shows something you can click. */
   interactive(progress: number): boolean {
-    return progress >= WIPE[1];
+    return progress >= WIPE[1] && progress < INTERACTIVE_UNTIL;
   }
 
   /** Redraw if anything changed. Call every frame. */
@@ -104,7 +109,12 @@ export class PhoneScreen {
     const wipe = smoothstep(WIPE[0], WIPE[1], progress);
     const typed = this.typedChars(time);
     const caret = Math.floor(time * 2) % 2 === 0;
-    const key = wipe >= 1 ? `v:${this.view}` : `c:${typed}:${caret}:${wipe.toFixed(3)}`;
+    const ride = progress >= RIDE_AT;
+    const key = ride
+      ? `r:${Math.floor(time * 4)}`
+      : wipe >= 1
+        ? `v:${this.view}`
+        : `c:${typed}:${caret}:${wipe.toFixed(3)}`;
     if (!this.dirty && key === this.lastKey) return;
     this.lastKey = key;
     this.dirty = false;
@@ -112,6 +122,13 @@ export class PhoneScreen {
     const { ctx } = this;
     ctx.fillStyle = C.bg;
     ctx.fillRect(0, 0, SCREEN.width, SCREEN.height);
+
+    if (ride) {
+      this.drawRide(time);
+      this.drawStatusBar();
+      this.texture.needsUpdate = true;
+      return;
+    }
 
     if (wipe < 1) this.drawCode(typed, caret);
     if (wipe > 0) {
@@ -196,6 +213,66 @@ export class PhoneScreen {
     const cycle = CODE.length / TYPE_SPEED + HOLD;
     const t = time % cycle;
     return Math.min(CODE.length, Math.floor(t * TYPE_SPEED));
+  }
+
+  /** PrioBike-style ride view: traffic light prediction and speed advice. */
+  private drawRide(time: number) {
+    const { ctx } = this;
+    const W = SCREEN.width;
+    const CYCLE = 14;
+    const GREEN_FROM = 8;
+    const t = time % CYCLE;
+    const green = t >= GREEN_FROM;
+    const secondsLeft = Math.ceil(green ? CYCLE - t : GREEN_FROM - t);
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = C.faint;
+    ctx.font = `400 18px ${MONO}`;
+    ctx.fillText("ride · hamburg", 40, 110);
+
+    // next signal
+    ctx.fillStyle = green ? SUCCESS : C.ink;
+    ctx.font = `600 46px ${SANS}`;
+    ctx.fillText(green ? "Green" : "Red", 40, 200);
+    ctx.fillStyle = C.dim;
+    ctx.font = `400 22px ${MONO}`;
+    ctx.fillText(green ? `for ${secondsLeft} s` : `green in ${secondsLeft} s`, 40, 240);
+
+    // phase bar: red | green, with "now" marker
+    const bar = { x: 40, y: 290, w: W - 80, h: 26 };
+    const split = bar.x + (bar.w * GREEN_FROM) / CYCLE;
+    ctx.fillStyle = "#3a2420";
+    ctx.fillRect(bar.x, bar.y, split - bar.x, bar.h);
+    ctx.fillStyle = SUCCESS;
+    ctx.fillRect(split, bar.y, bar.x + bar.w - split, bar.h);
+    const now = bar.x + (bar.w * t) / CYCLE;
+    ctx.fillStyle = C.ink;
+    ctx.fillRect(now - 2, bar.y - 10, 4, bar.h + 20);
+
+    // speed advice
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 120px ${SANS}`;
+    ctx.fillText("21", 40, 520);
+    ctx.fillStyle = C.dim;
+    ctx.font = `400 26px ${MONO}`;
+    ctx.fillText("km/h", 200, 520);
+    ctx.fillStyle = C.faint;
+    ctx.font = `400 20px ${MONO}`;
+    ctx.fillText("keep this speed to", 40, 580);
+    ctx.fillText("catch the green wave", 40, 610);
+
+    // route line
+    ctx.strokeStyle = C.line;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(60, SCREEN.height - 120);
+    ctx.bezierCurveTo(160, SCREEN.height - 260, 300, SCREEN.height - 180, W - 60, SCREEN.height - 380);
+    ctx.stroke();
+    ctx.fillStyle = C.accent;
+    ctx.beginPath();
+    ctx.arc(60, SCREEN.height - 120, 12, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   private drawStatusBar() {

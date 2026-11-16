@@ -1,5 +1,5 @@
 import { extend, type ThreeElement, useFrame } from "@react-three/fiber";
-import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, type RefObject, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   AdditiveBlending,
   Box3,
@@ -15,37 +15,80 @@ import {
   ShaderMaterial,
   Vector3,
 } from "three";
-import type { Reveal } from "../../story/progress";
+import { setOpacity } from "../mutate";
 import { palette } from "../palette";
-import { applyScan, createScanUniforms, scanFronts } from "./scanMaterial";
+import { applyScan, createScanUniforms, isVisible, type ScanState, scanFronts } from "./scanMaterial";
 
 interface TwinProps {
-  /** Called every frame; how far this twin is built. */
-  reveal: () => Reveal;
+  /** Called every frame: what the twin shows right now. */
+  state: () => ScanState;
   /** Sweep direction of the scan plane. */
   direction?: [number, number, number];
   /** Crease angle (degrees) above which an edge is drawn in the wireframe. */
   edgeAngle?: number;
+  /**
+   * Measure the sweep extent from this object instead of the twin itself,
+   * so several twins can share one scan (e.g. rider, phone and bike).
+   */
+  extentFrom?: RefObject<Object3D | null>;
+  /** Re-measure every frame (for twins that move). */
+  dynamic?: boolean;
+  /** Draw the glowing scan plane. */
+  showPlane?: boolean;
   children: ReactNode;
 }
 
 const isMesh = (o: Object3D): o is Mesh => (o as Mesh).isMesh === true;
 const SKIP = "scanSkip";
-
-/**
- * Wraps plain meshes and gives them the digital-twin transition:
- * a glowing scan plane sweeps through, turning the object into a wireframe
- * twin and then into a solid (or the other way round).
- */
 const UP: [number, number, number] = [0, 1, 0];
 
-export function Twin({ reveal, direction = UP, edgeAngle = 25, children }: TwinProps) {
+interface Extent {
+  min: number;
+  max: number;
+  center: Vector3;
+  size: number;
+  corners: Vector3[];
+}
+
+function measure(target: Object3D, dir: Vector3): Extent {
+  target.updateWorldMatrix(true, true);
+  const box = new Box3();
+  target.traverse((o) => {
+    if (isMesh(o) && !o.userData[SKIP] && o.visible) box.expandByObject(o, false);
+  });
+  const corners = [box.min, box.max].flatMap((a) =>
+    [box.min, box.max].flatMap((b) => [box.min, box.max].map((c) => new Vector3(a.x, b.y, c.z))),
+  );
+  const along = corners.map((c) => c.dot(dir));
+  return {
+    min: Math.min(...along),
+    max: Math.max(...along),
+    center: box.getCenter(new Vector3()),
+    size: box.getSize(new Vector3()).length(),
+    corners,
+  };
+}
+
+/**
+ * Wraps plain meshes and gives them the digital-twin look: a glowing scan
+ * plane sweeps through and switches parts between solid and wireframe twin.
+ */
+export function Twin({
+  state,
+  direction = UP,
+  edgeAngle = 25,
+  extentFrom,
+  dynamic = false,
+  showPlane = true,
+  children,
+}: TwinProps) {
   const group = useRef<Group>(null);
   const plane = useRef<Mesh>(null);
-  // three.js uniforms are mutated every frame, so they live in a ref
+  // three.js objects are mutated every frame, so they live in refs
   const [initialUniforms] = useState(() => createScanUniforms(palette.accent));
   const uniformsRef = useRef(initialUniforms);
-  const extent = useRef({ min: 0, max: 1, center: new Vector3(), size: 1 });
+  const lines = useRef<LineSegments[]>([]);
+  const extent = useRef<Extent | null>(null);
   const [dx, dy, dz] = direction;
   const dir = useMemo(() => new Vector3(dx, dy, dz).normalize(), [dx, dy, dz]);
 
@@ -60,7 +103,7 @@ export function Twin({ reveal, direction = UP, edgeAngle = 25, children }: TwinP
       if (isMesh(o) && !o.userData[SKIP]) meshes.push(o);
     });
 
-    const lines: LineSegments[] = [];
+    const added: LineSegments[] = [];
     for (const mesh of meshes) {
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       for (const m of materials) applyScan(m as Material, uniforms, "solid");
@@ -72,75 +115,78 @@ export function Twin({ reveal, direction = UP, edgeAngle = 25, children }: TwinP
       line.userData[SKIP] = true;
       line.raycast = () => {};
       mesh.add(line);
-      lines.push(line);
+      added.push(line);
     }
-
-    // extent along the sweep direction, measured once in world space
-    root.updateWorldMatrix(true, true);
-    const box = new Box3();
-    for (const mesh of meshes) box.expandByObject(mesh, true);
-    const corners = [box.min, box.max].flatMap((a) =>
-      [box.min, box.max].flatMap((b) => [box.min, box.max].map((c) => new Vector3(a.x, b.y, c.z))),
-    );
-    const along = corners.map((c) => c.dot(dir));
-    const size = box.getSize(new Vector3()).length();
-    const min = Math.min(...along);
-    const max = Math.max(...along);
-    extent.current = { min, max, center: box.getCenter(new Vector3()), size };
-    // band scales with the depth swept through, cells with the whole object
-    uniforms.uScanBand.value = (max - min) * 0.1 + size * 0.015;
-    uniforms.uScanCell.value = size * 0.012;
-
-    if (plane.current) {
-      // fit the plane to the object's outline as seen along the sweep direction
-      const q = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), dir);
-      const ax = new Vector3(1, 0, 0).applyQuaternion(q);
-      const ay = new Vector3(0, 1, 0).applyQuaternion(q);
-      const spread = (axis: Vector3) => {
-        const d = corners.map((c) => c.dot(axis));
-        return Math.max(...d) - Math.min(...d);
-      };
-      plane.current.quaternion.copy(q);
-      plane.current.scale.set(spread(ax) * 1.15, spread(ay) * 1.15, 1);
-    }
+    lines.current = added;
+    extent.current = null;
 
     return () => {
-      for (const line of lines) {
+      for (const line of added) {
         line.removeFromParent();
         line.geometry.dispose();
         (line.material as Material).dispose();
       }
+      lines.current = [];
     };
   }, [dir, edgeAngle]);
 
   useFrame(() => {
     const root = group.current;
     if (!root) return;
-    const { value, exiting } = reveal();
-    root.visible = value > 0.001;
+    const s = state();
+    root.visible = isVisible(s);
     if (!root.visible) return;
 
-    const { min, max, center } = extent.current;
+    if (!extent.current || dynamic || extentFrom) {
+      const e = measure(extentFrom?.current ?? root, dir);
+      const uniforms = uniformsRef.current;
+      // band scales with the depth swept through
+      uniforms.uScanBand.value = (e.max - e.min) * 0.06 + e.size * 0.01;
+      extent.current = e;
+    }
+    const { min, max, center, corners } = extent.current;
     const uniforms = uniformsRef.current;
-    const f = scanFronts(value, exiting, min, max, uniforms.uScanBand.value);
+    const f = scanFronts(s, min, max, uniforms.uScanBand.value);
     uniforms.uSolidFront.value = f.solid;
     uniforms.uWireFront.value = f.wire;
-    uniforms.uScanSign.value = exiting ? -1 : 1;
+    uniforms.uScanSign.value = s.sign;
+    setOpacity(
+      lines.current.map((l) => l.material as LineBasicMaterial),
+      s.wireOpacity,
+    );
 
     const p = plane.current;
-    if (p) {
-      p.visible = f.intensity > 0.01;
-      // put the plane on the front, through the object's center
-      p.position.copy(center).addScaledVector(dir, f.plane - center.dot(dir));
-      p.parent?.worldToLocal(p.position);
-      (p.material as ShaderMaterial).uniforms.uIntensity!.value = f.intensity;
+    if (!p) return;
+    p.visible = showPlane && f.intensity > 0.01;
+    if (!p.visible) return;
+    // fit the plane to the outline as seen along the sweep, centred on the front
+    const q = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), dir);
+    const spread = (axis: Vector3) => {
+      const d = corners.map((c) => c.dot(axis));
+      return Math.max(...d) - Math.min(...d);
+    };
+    p.quaternion.copy(q);
+    p.scale.set(
+      spread(new Vector3(1, 0, 0).applyQuaternion(q)) * 1.15,
+      spread(new Vector3(0, 1, 0).applyQuaternion(q)) * 1.15,
+      1,
+    );
+    p.position.copy(center).addScaledVector(dir, f.plane - center.dot(dir));
+    if (p.parent) {
+      p.parent.worldToLocal(p.position);
+      // undo parent rotation/scale so the plane stays world-aligned
+      const parentQ = p.parent.getWorldQuaternion(new Quaternion()).invert();
+      p.quaternion.premultiply(parentQ);
+      const ps = p.parent.getWorldScale(new Vector3());
+      p.scale.divide(ps);
     }
+    (p.material as ShaderMaterial).uniforms.uIntensity!.value = f.intensity;
   });
 
   return (
     <group ref={group}>
       {children}
-      <mesh ref={plane} userData={{ [SKIP]: true }} raycast={() => {}} renderOrder={10}>
+      <mesh ref={plane} userData={{ [SKIP]: true }} raycast={() => {}} renderOrder={10} visible={false}>
         <planeGeometry args={[1, 1, 1, 1]} />
         <scanPlaneMaterial />
       </mesh>

@@ -3,7 +3,8 @@ import { Component, type ReactNode, useEffect, useRef } from "react";
 import { useStory } from "../story/store";
 import { LabelLayer, LabelProjector } from "./annotations/Label";
 import { CameraRig } from "./CameraRig";
-import { BikePlaceholder, GlobePlaceholder, WindPlaceholder } from "./chapters/Placeholders";
+import { BikeChapter } from "./chapters/bike/BikeChapter";
+import { GlobePlaceholder, WindPlaceholder } from "./chapters/Placeholders";
 import { PhoneChapter } from "./chapters/phone/PhoneChapter";
 import { palette } from "./palette";
 import styles from "./World.module.css";
@@ -36,7 +37,7 @@ export default function World() {
           <hemisphereLight args={[palette.surface, palette.background, 1.4]} />
           <directionalLight position={[3, 5, 4]} intensity={1.6} />
           <PhoneChapter />
-          <BikePlaceholder />
+          <BikeChapter />
           <WindPlaceholder />
           <GlobePlaceholder />
         </Canvas>

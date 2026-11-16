@@ -1,12 +1,15 @@
 import { RoundedBox } from "@react-three/drei";
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import type { Group } from "three";
 import { projects } from "../../../content/cv";
 import { storyNow } from "../../../story/store";
 import { Dimension } from "../../annotations/Dimension";
 import { Label } from "../../annotations/Label";
 import { palette } from "../../palette";
 import { Twin } from "../../scan/Twin";
+import { bikeFrame, phoneBody } from "../bike/refs";
+import { focusState, phase, phonePose, SCAN_DIRECTION } from "../bike/rig";
 import { useChapterReveal } from "../useChapterReveal";
 import { PhoneScreen } from "./screen";
 
@@ -27,9 +30,19 @@ const setCursor = (e: ThreeEvent<PointerEvent>, pointer: boolean) => {
   if (canvas instanceof HTMLElement) canvas.style.cursor = pointer ? "pointer" : "";
 };
 
+const phoneState = () => focusState(storyNow().progress);
+const LABELS_LEAVE = [0.74, 0.8] as const;
+
 /** Chapter 1: Android. Code types itself on the display, then my apps appear. */
 export function PhoneChapter() {
-  const reveal = useChapterReveal(0);
+  // labels belong to chapter 1 and leave before the phone starts to spin;
+  // the phone itself lives on into chapter 2
+  const chapter = useChapterReveal(0);
+  const reveal = useCallback(() => {
+    const r = chapter();
+    return { ...r, value: Math.min(r.value, 1 - phase(LABELS_LEAVE, storyNow().progress)) };
+  }, [chapter]);
+  const pose = useRef<Group>(null);
 
   const screen = useMemo(() => {
     const apps = projects
@@ -51,7 +64,10 @@ export function PhoneChapter() {
   }, [screen]);
 
   useFrame(({ clock }) => {
-    screen.update(clock.elapsedTime, storyNow().progress);
+    const p = storyNow().progress;
+    screen.update(clock.elapsedTime, p);
+    const g = pose.current;
+    if (g) phonePose(p, g.position, g.quaternion);
   });
 
   const active = () => reveal().value > 0.95 && screen.interactive(storyNow().progress);
@@ -75,34 +91,36 @@ export function PhoneChapter() {
   const { width, height, depth } = PHONE;
   return (
     <group>
-      <Twin reveal={reveal}>
-        <RoundedBox args={[width, height, depth]} radius={0.045} smoothness={4}>
-          <meshStandardMaterial color={palette.surface} roughness={0.55} metalness={0.1} />
-        </RoundedBox>
-        {/* display */}
-        <mesh
-          position={[0, 0, depth / 2 + 0.0008]}
-          onPointerMove={onMove}
-          onPointerLeave={onLeave}
-          onClick={onClick}
-        >
-          <planeGeometry args={[SCREEN_W, SCREEN_H]} />
-          <meshBasicMaterial map={screen.texture} toneMapped={false} />
-        </mesh>
-        {/* side buttons */}
-        <mesh position={[width / 2 + 0.004, 0.22, 0]}>
-          <boxGeometry args={[0.008, 0.13, 0.02]} />
-          <meshStandardMaterial color={palette.surfaceDark} />
-        </mesh>
-        <mesh position={[width / 2 + 0.004, 0.02, 0]}>
-          <boxGeometry args={[0.008, 0.07, 0.02]} />
-          <meshStandardMaterial color={palette.surfaceDark} />
-        </mesh>
-        {/* camera bump */}
-        <RoundedBox args={[0.16, 0.2, 0.012]} radius={0.02} position={[-0.12, 0.36, -depth / 2 - 0.006]}>
-          <meshStandardMaterial color={palette.surfaceDark} roughness={0.4} />
-        </RoundedBox>
-      </Twin>
+      <group ref={pose}>
+        <Twin state={phoneState} direction={SCAN_DIRECTION} extentFrom={bikeFrame}>
+          <RoundedBox ref={phoneBody} args={[width, height, depth]} radius={0.045} smoothness={4}>
+            <meshStandardMaterial color={palette.surface} roughness={0.55} metalness={0.1} />
+          </RoundedBox>
+          {/* display */}
+          <mesh
+            position={[0, 0, depth / 2 + 0.0008]}
+            onPointerMove={onMove}
+            onPointerLeave={onLeave}
+            onClick={onClick}
+          >
+            <planeGeometry args={[SCREEN_W, SCREEN_H]} />
+            <meshBasicMaterial map={screen.texture} toneMapped={false} />
+          </mesh>
+          {/* side buttons */}
+          <mesh position={[width / 2 + 0.004, 0.22, 0]}>
+            <boxGeometry args={[0.008, 0.13, 0.02]} />
+            <meshStandardMaterial color={palette.surfaceDark} />
+          </mesh>
+          <mesh position={[width / 2 + 0.004, 0.02, 0]}>
+            <boxGeometry args={[0.008, 0.07, 0.02]} />
+            <meshStandardMaterial color={palette.surfaceDark} />
+          </mesh>
+          {/* camera bump */}
+          <RoundedBox args={[0.16, 0.2, 0.012]} radius={0.02} position={[-0.12, 0.36, -depth / 2 - 0.006]}>
+            <meshStandardMaterial color={palette.surfaceDark} roughness={0.4} />
+          </RoundedBox>
+        </Twin>
+      </group>
 
       <Dimension
         from={[-width / 2, -height / 2 - 0.07, 0]}
