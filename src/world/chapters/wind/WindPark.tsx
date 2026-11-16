@@ -20,6 +20,7 @@ import {
 } from "./geo";
 import { M } from "../bike/rig";
 import { GLOBE_CENTRE } from "../cloud/earth";
+import { T as T_CLOUD } from "../cloud/timing";
 import { terrainHeight } from "./countryside";
 import { LANDSCAPE_CEILING } from "./Landscape";
 import { builtProgress, restAngle, turbineState } from "./morph";
@@ -31,6 +32,14 @@ const TURBINES = turbinePositions();
 const TOP = landPoint(PARK.x, PARK.z, terrainHeight(PARK.x, PARK.z) + TURBINE.hub + TURBINE.rotor + 60);
 const tuple = (v: Vector3): [number, number, number] => [v.x, v.y, v.z];
 const annotations = () => ({ value: 0.85 + 0.15 * parkPresence(storyNow().progress), exiting: false });
+
+const THIRD = (Math.PI * 2) / 3;
+
+/** Ease a rotor angle towards the nearest angle that looks like `rest`. */
+function towardsRest(angle: number, rest: number, dt: number): number {
+  const target = rest + Math.round((angle - rest) / THIRD) * THIRD;
+  return angle + (target - angle) * (1 - Math.exp(-dt * 4));
+}
 
 /** One blade geometry, shared by all 27 blades. */
 const BLADE = bladeGeometry();
@@ -52,9 +61,15 @@ function Turbine({ index, x, z }: { index: number; x: number; z: number }) {
 
   useFrame(({ clock }, dt) => {
     if (!rotor.current) return;
+    const p = storyNow().progress;
     // hold still at the pose the points land on until the twin is complete
-    if (builtProgress(storyNow().progress) < 1) {
+    if (builtProgress(p) < 1) {
       rotor.current.rotation.x = restAngle(index);
+      return;
+    }
+    // before dissolving, swing to the rest pose again (blades repeat every 120°)
+    if (p > T_CLOUD.dissolve[0] - 0.03) {
+      rotor.current.rotation.x = towardsRest(rotor.current.rotation.x, restAngle(index), dt);
       return;
     }
     const rpm = rotorRpm(windSpeed(clock.elapsedTime, index));

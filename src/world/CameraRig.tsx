@@ -4,7 +4,7 @@ import { type Fog, type FogExp2, type PerspectiveCamera, Vector3 } from "three";
 import { storyNow } from "../story/store";
 import { portraitFov, rail, sampleRail } from "./cameraRail";
 import { lookPresence } from "./chapters/bike/rig";
-import { cableActive, cablePose } from "./chapters/cloud/fibre";
+import { followActive, followPose } from "./chapters/cloud/bundle";
 import { GLOBE_CENTRE, NORTH_AXIS } from "./chapters/cloud/earth";
 import { hallPresence, spinPresence } from "./chapters/cloud/timing";
 import { listenLookAround, lookOffset, turnTarget } from "./lookAround";
@@ -53,13 +53,12 @@ export function CameraRig() {
     const look = lookOffset(dt);
     const free = reducedMotion ? 0 : lookPresence(progress);
     if (free > 0) turnTarget(goalPos.current, goalTarget.current, look.yaw * free, look.pitch * free);
-    // inside the fibre the camera rides the cable's centre line (no shortcuts through its walls)
-    const inCable = cableActive(progress);
-    if (inCable) {
-      const c = cablePose(progress);
-      goalPos.current.set(...c.position);
-      goalTarget.current.set(...c.target);
-      pose.fov = c.fov;
+    // from the wind farm to the hall the camera rides beside the bundle of points
+    if (followActive(progress)) {
+      const f = followPose(progress);
+      goalPos.current.set(...f.position);
+      goalTarget.current.set(...f.target);
+      pose.fov = f.fov;
     }
 
     // the finale: the globe turns on its own (the camera circles it westward
@@ -74,7 +73,7 @@ export function CameraRig() {
     camera.up.copy(WORLD_UP).lerp(NORTH_AXIS, spin).normalize();
 
     // frame-rate independent damping; jump on first frame and with reduced motion
-    const k = first.current || reducedMotion || inCable ? 1 : 1 - Math.exp(-dt * 5);
+    const k = first.current || reducedMotion ? 1 : 1 - Math.exp(-dt * 5);
     first.current = false;
     camera.position.lerp(goalPos.current, k);
     target.current.lerp(goalTarget.current, k);

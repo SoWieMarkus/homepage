@@ -3,8 +3,8 @@ import { Vector3 } from "three";
 import { bikeToWorld, M } from "./chapters/bike/rig";
 import { COLS } from "./chapters/cloud/cortex";
 import { geoDirection, geoWorld, GLOBE_CENTRE, hallWorld } from "./chapters/cloud/earth";
-import { cablePose, SHAFT } from "./chapters/cloud/fibre";
-import { colX, HATCH } from "./chapters/cloud/hall";
+import { followPose } from "./chapters/cloud/bundle";
+import { AISLE, colX } from "./chapters/cloud/hall";
 import { T } from "./chapters/cloud/timing";
 import { PARK, RADIUS, worldAt } from "./chapters/wind/geo";
 
@@ -150,22 +150,24 @@ export const rail: CameraKey[] = [
   { at: 2.62, position: park(-1150, 380, 1050), target: park(0, 70, 0), fov: 45 },
   { at: 2.85, position: park(-550, 300, 1250), target: park(100, 80, 0), fov: 45 },
   { at: 3, position: park(150, 420, 1350), target: park(100, 80, 0), fov: 45 },
-  // cloud: down the cable shaft beside the wind farm…
-  { at: 3.03, position: land(SHAFT.x - 70, 140, SHAFT.z + 110), target: land(SHAFT.x, 0, SHAFT.z), fov: 45 },
-  // …along the fibre underground (the camera rides it, see fibre.ts)…
-  { at: T.cable[0], ...cablePose(T.cable[0]) },
-  { at: T.cable[1], ...cablePose(T.cable[1]) },
-  // …and up through the hatch into the aisle between the racks…
+  // cloud: the wind farm dissolves into points again…
+  { at: 3.035, position: park(-750, 260, 950), target: park(0, 80, 0), fov: 45 },
+  // …which bundle into a fibre of light; the camera rides along to Walldorf…
+  { at: T.follow[0], ...followPose(T.follow[0]) },
+  { at: T.follow[1], ...followPose(T.follow[1]) },
+  // …the points land on the server fronts as the racks rise…
+  { at: 3.22, position: vec(hallWorld(-16, 40, 30)), target: vec(hallWorld(0, 0, 0)), fov: 45 },
+  // …and down into the aisle between the racks
   {
-    at: 3.25,
-    position: vec(hallWorld(HATCH.x + 0.4, 1.65, HATCH.z)),
-    target: vec(hallWorld(colX(COLS - 1) + 2, 1.1, HATCH.z)),
+    at: 3.255,
+    position: vec(hallWorld(AISLE.x + 0.4, 1.65, AISLE.z)),
+    target: vec(hallWorld(colX(COLS - 1) + 2, 1.1, AISLE.z)),
     fov: 62,
   },
   {
     at: 3.29,
-    position: vec(hallWorld(HATCH.x + 1.4, 1.65, HATCH.z)),
-    target: vec(hallWorld(colX(COLS - 1) + 2, 1.1, HATCH.z)),
+    position: vec(hallWorld(AISLE.x + 1.4, 1.65, AISLE.z)),
+    target: vec(hallWorld(colX(COLS - 1) + 2, 1.1, AISLE.z)),
     fov: 62,
   },
   // …overview for the Cortex demo (held while you play)…

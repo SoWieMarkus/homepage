@@ -1,6 +1,7 @@
 import { Quaternion, Vector3 } from "three";
 import type { ScanState } from "../../scan/scanMaterial";
 import { phase } from "../bike/rig";
+import { T as T_CLOUD } from "../cloud/timing";
 import {
   CENTRE,
   landPoint,
@@ -65,8 +66,10 @@ export const settleProgress = (p: number) => phase(T.settle, p);
 /** 0..1 how built the turbine twin is (1 = solid and spinning). */
 export const builtProgress = (p: number) => phase(T.twinSolid, p);
 
-/** The turbines appear only once the points have arrived. */
+/** The turbines appear only once the points have arrived, and dissolve into points again on the way to the hall. */
 export function turbineState(p: number): ScanState {
+  const gone = phase(T_CLOUD.dissolve, p);
+  if (gone > 0) return { sign: -1, solid: gone, wire: gone, wireOpacity: 0.6 * (1 - gone) };
   return {
     sign: 1,
     wire: phase(T.twinWire, p),

@@ -21,7 +21,7 @@ export interface CloudOptions {
 }
 
 /** Land (x, z) plus height → point on the sphere whose top touches the origin. */
-const LAND_GLSL = /* glsl */ `
+export const LAND_GLSL = /* glsl */ `
   const float R = ${RADIUS.toFixed(1)};
   // y written as h·cosφ − 2R·sin²(φ/2) to stay precise near the cyclist
   vec3 drape(vec2 land, float h) {

@@ -23,5 +23,5 @@ export const facing = (_row: number) => 1;
 /** Centre height of a server slot. */
 export const slotY = (slot: number) => SERVER.base + (slot + 0.5) * SERVER.h;
 
-/** The floor hatch where the fibre comes up: at the head of the middle aisle. */
-export const HATCH = { x: colX(0) - 1.6, z: (rowZ(2) + rowZ(3)) / 2 } as const;
+/** The head of the middle aisle, where the camera lands in the hall. */
+export const AISLE = { x: colX(0) - 1.6, z: (rowZ(2) + rowZ(3)) / 2 } as const;

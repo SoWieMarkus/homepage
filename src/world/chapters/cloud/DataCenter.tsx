@@ -26,8 +26,9 @@ import { palette } from "../../palette";
 import { mulberry32 } from "../wind/geo";
 import { COLS, createHosts, type Decision, ROWS } from "./cortex";
 import { hallPlacement, hallPresence } from "./earth";
-import { colX, facing, HALL, HATCH, HOST_SLOT, RACK, rowZ, SERVER, slotY } from "./hall";
+import { AISLE, colX, facing, HALL, HOST_SLOT, RACK, rowZ, SERVER, slotY } from "./hall";
 import { type Phase, PHASE_MS, useCortex } from "./store";
+import { T } from "./timing";
 
 const HOSTS = createHosts();
 const RACKS = ROWS * COLS;
@@ -273,7 +274,7 @@ function disposeHall(h: Hall) {
 }
 
 const motion: Motion = { slide: 0, boost: 1, color: new Color() };
-const vmFrom = new Vector3(HATCH.x + 2, 2.8, HATCH.z);
+const vmFrom = new Vector3(AISLE.x + 2, 2.8, AISLE.z);
 const vmTo = new Vector3();
 
 /** Move the host servers (and their LEDs) and the VM for this moment of the placement. */
@@ -331,8 +332,9 @@ export function DataCenter() {
     const group = ref.current;
     if (!group) return;
     const p = storyNow().progress;
-    // the hall is only there from the cable's end until we leave for orbit
-    group.visible = p > 3.15 && p < 3.75;
+    // the racks rise out of the floor as the points land, and stay until we leave for orbit
+    group.visible = p > T.arrive[0] && p < 3.75;
+    group.scale.y = Math.max(0.001, smoothstep(T.arrive[0], T.arrive[1], p));
     if (!group.visible) return;
     animateHall(hall, storyNow().reducedMotion ? 0 : clock.elapsedTime);
   });
@@ -348,11 +350,6 @@ export function DataCenter() {
       <primitive object={hall.servers} />
       <primitive object={hall.leds} />
       <primitive object={hall.vm} />
-      {/* the floor hatch the fibre comes up through */}
-      <mesh position={[HATCH.x, 0.02, HATCH.z]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.9, 1.05, 32]} />
-        <meshBasicMaterial color={palette.accent} toneMapped={false} />
-      </mesh>
 
       {(["a", "b", "c"] as const).map((az, k) => (
         <Label

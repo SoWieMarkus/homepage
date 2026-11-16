@@ -2,7 +2,7 @@ import { Color } from "three";
 import { describe, expect, it } from "vitest";
 import { createHosts, decide, DEFAULT_REQUEST } from "./cortex";
 import { hostMotion } from "./DataCenter";
-import { colX, facing, HATCH, rowZ } from "./hall";
+import { AISLE, colX, facing, rowZ } from "./hall";
 import { PHASE_MS } from "./store";
 
 const hosts = createHosts();
@@ -14,10 +14,10 @@ const weakest = scored[0]![0];
 const motion = () => ({ slide: 0, boost: 1, color: new Color() });
 
 describe("data hall layout", () => {
-  it("puts the hatch at the head of an aisle, all racks facing the demo camera", () => {
-    expect(HATCH.x).toBeLessThan(colX(0));
-    expect(HATCH.z).toBeGreaterThan(rowZ(2));
-    expect(HATCH.z).toBeLessThan(rowZ(3));
+  it("lands the camera at the head of an aisle, all racks facing the demo camera", () => {
+    expect(AISLE.x).toBeLessThan(colX(0));
+    expect(AISLE.z).toBeGreaterThan(rowZ(2));
+    expect(AISLE.z).toBeLessThan(rowZ(3));
     for (let row = 0; row < 6; row++) expect(facing(row)).toBe(1);
   });
 });

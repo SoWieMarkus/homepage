@@ -1,5 +1,5 @@
 import { BIKE_REST, M } from "../bike/rig";
-import { Cable } from "./Cable";
+import { Flow } from "./Flow";
 import { DataCenter } from "./DataCenter";
 import { Globe } from "./Globe";
 import { Links } from "./Links";
@@ -11,7 +11,7 @@ import { Links } from "./Links";
 export function CloudChapter() {
   return (
     <group position={BIKE_REST} scale={M}>
-      <Cable />
+      <Flow />
       <DataCenter />
       <Globe />
       <Links />
