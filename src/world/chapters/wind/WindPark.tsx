@@ -7,12 +7,22 @@ import { Label } from "../../annotations/Label";
 import { palette } from "../../palette";
 import { SOLID } from "../../scan/scanMaterial";
 import { Twin } from "../../scan/Twin";
-import { PARK, parkPresence, rotorRpm, TURBINE, turbinePositions, windSpeed } from "./geo";
+import {
+  landPoint,
+  landUpright,
+  PARK,
+  parkPresence,
+  rotorRpm,
+  TURBINE,
+  turbinePositions,
+  windSpeed,
+} from "./geo";
 import { useTurbinePanel } from "./panel";
 
 const solid = () => SOLID;
 const TURBINES = turbinePositions();
-const TOP = new Vector3(PARK.x, TURBINE.hub + TURBINE.rotor + 40, PARK.z);
+const TOP = landPoint(PARK.x, PARK.z, TURBINE.hub + TURBINE.rotor + 60);
+const tuple = (v: Vector3): [number, number, number] => [v.x, v.y, v.z];
 const annotations = () => ({ value: 0.85 + 0.15 * parkPresence(storyNow().progress), exiting: false });
 
 /** Blade: tapered, root at the hub, pointing up (metres). */
@@ -28,7 +38,7 @@ function Blade({ angle }: { angle: number }) {
   );
 }
 
-/** One turbine facing west (−x), rotor turns about the x axis. */
+/** One turbine standing upright on the curved land, facing west (−x). */
 function Turbine({ index, x, z }: { index: number; x: number; z: number }) {
   const rotor = useRef<Group>(null);
   const hub = TURBINE.hub;
@@ -42,7 +52,12 @@ function Turbine({ index, x, z }: { index: number; x: number; z: number }) {
   const { onOver, onOut } = useTurbinePanel(index);
 
   return (
-    <group position={[x, 0, z]} onPointerOver={onOver} onPointerOut={onOut}>
+    <group
+      position={landPoint(x, z)}
+      quaternion={landUpright(x, z)}
+      onPointerOver={onOver}
+      onPointerOut={onOut}
+    >
       <mesh position={[0, hub / 2, 0]}>
         <cylinderGeometry args={[1.8, 3.2, hub, 12, 1]} />
         <meshStandardMaterial color={palette.surface} roughness={0.7} />
@@ -82,12 +97,12 @@ export function WindPark() {
           <Turbine key={`${x}:${z}`} index={i} x={x} z={z} />
         ))}
       </Twin>
-      <Label position={[top.x, top.y, top.z]} reveal={annotations}>
+      <Label position={tuple(top)} reveal={annotations}>
         {`WINDPARK · 9 × ${TURBINE.ratedMW} MW · HOVER A TURBINE`}
       </Label>
       <Dimension
-        from={[first[0] + 40, 0, first[1]]}
-        to={[first[0] + 40, TURBINE.hub, first[1]]}
+        from={tuple(landPoint(first[0] + 40, first[1], 0))}
+        to={tuple(landPoint(first[0] + 40, first[1], TURBINE.hub))}
         tick={[1, 0, 0]}
         label={`HUB ${TURBINE.hub} m`}
         reveal={annotations}

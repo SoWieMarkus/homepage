@@ -3,7 +3,7 @@ import { useCallback, useRef } from "react";
 import { Vector3 } from "three";
 import { create } from "zustand";
 import { storyNow } from "../../../story/store";
-import { landToWorld, parkPresence, power, rotorRpm, TURBINE, turbinePositions, windSpeed } from "./geo";
+import { parkPresence, power, rotorRpm, TURBINE, turbinePositions, windSpeed, worldAt } from "./geo";
 import styles from "./panel.module.css";
 
 /*
@@ -61,6 +61,8 @@ export function useTurbinePanel(index: number) {
 }
 
 const anchor = new Vector3();
+/** Panel width + leader line + margin to the right edge (px). */
+const PANEL_ROOM = 300;
 
 function writePanel(nodes: PanelNodes, index: number, t: number, x: number, y: number, opacity: number) {
   const { root } = nodes;
@@ -98,11 +100,14 @@ export function TurbinePanelProjector() {
       nodes.root.style.visibility = "hidden";
       return;
     }
-    landToWorld(pos[0], TURBINE.hub + 4, pos[1], anchor).project(camera);
+    worldAt(pos[0], pos[1], TURBINE.hub + 4, anchor).project(camera);
     nodes.root.style.visibility = "visible";
     const x = (anchor.x * 0.5 + 0.5) * size.width;
     const y = (-anchor.y * 0.5 + 0.5) * size.height;
-    writePanel(nodes, index, clock.elapsedTime, x, y, presence);
+    // near the right edge (progress rail) the panel opens to the left
+    const flip = x > size.width - PANEL_ROOM;
+    nodes.root.dataset.flip = String(flip);
+    writePanel(nodes, index, clock.elapsedTime, flip ? x - PANEL_ROOM + 24 : x, y, presence);
   });
   return null;
 }

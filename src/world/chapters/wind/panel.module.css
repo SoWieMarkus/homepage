@@ -26,6 +26,16 @@
   border-top: 1px solid var(--accent);
 }
 
+.panel[data-flip="true"] {
+  border-right: 2px solid var(--accent);
+  border-left: 1px solid var(--line-strong);
+}
+
+.panel[data-flip="true"]::before {
+  right: -28px;
+  left: auto;
+}
+
 .title {
   margin: 0 0 8px;
   color: var(--accent);

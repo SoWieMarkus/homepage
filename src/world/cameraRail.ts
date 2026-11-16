@@ -1,5 +1,5 @@
 import { smoothstep } from "../story/progress";
-import { landToWorld, PARK } from "./chapters/wind/geo";
+import { PARK, worldAt } from "./chapters/wind/geo";
 
 export type Vec3 = readonly [number, number, number];
 
@@ -55,14 +55,17 @@ export function sampleRail(keys: readonly CameraKey[], p: number, snap = false):
   };
 }
 
-/** Land-space point (metres from the cyclist's street) as a world-space key. */
-function land(x: number, y: number, z: number): Vec3 {
-  const v = landToWorld(x, y, z);
+/**
+ * World-space key from land coordinates: (x, z) in metres from the
+ * cyclist's street along the curved ground, h metres above it.
+ */
+function land(x: number, h: number, z: number): Vec3 {
+  const v = worldAt(x, z, h);
   return [v.x, v.y, v.z];
 }
 
-/** Point relative to the wind farm centre (metres). */
-const park = (x: number, y: number, z: number) => land(PARK.x + x, y, PARK.z + z);
+/** Same, relative to the wind farm centre. */
+const park = (x: number, h: number, z: number) => land(PARK.x + x, h, PARK.z + z);
 
 /**
  * Camera path through the story. Chapters 1–3 are choreographed; chapter 4
@@ -92,9 +95,11 @@ export const rail: CameraKey[] = [
   { at: 2, position: [6.0, 4.6, 11], target: [-0.9, 2.1, 0], fov: 40 },
   // digital twins: lift off above the street, Hamburg shrinks below…
   { at: 2.16, position: land(20, 170, 160), target: land(0, 0, -20), fov: 45 },
-  { at: 2.32, position: land(150, 1150, 1000), target: land(0, 0, -80), fov: 45 },
-  // …turn towards the countryside and fly out to the wind farm
-  { at: 2.47, position: land(1900, 1250, 1300), target: land(3600, 0, -1300), fov: 45 },
+  { at: 2.32, position: land(150, 1300, 1100), target: land(100, 0, -200), fov: 45 },
+  // …then follow the curve of the land towards the countryside: the horizon
+  // bends, the wind farm comes up over it
+  { at: 2.42, position: land(1700, 1900, 600), target: land(5200, 0, -1600), fov: 45 },
+  { at: 2.52, position: land(3900, 1300, -300), target: land(6000, 0, -1900), fov: 45 },
   { at: 2.62, position: park(-1150, 380, 1050), target: park(0, 70, 0), fov: 45 },
   { at: 2.85, position: park(-550, 300, 1250), target: park(100, 80, 0), fov: 45 },
   { at: 3, position: park(150, 420, 1350), target: park(100, 80, 0), fov: 45 },
