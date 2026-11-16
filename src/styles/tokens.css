@@ -1,0 +1,22 @@
+/* One base hue (blueprint), one accent (the scan light). Nothing else. */
+:root {
+  --bg: #0b1821;
+  --bg-raised: #0f212d;
+  --bg-sunken: #08131a;
+  --ink: #dce7ed;
+  --ink-dim: #8ea6b4;
+  --ink-faint: #6f8a9a; /* ≥ 4.5:1 on --bg */
+  --line: rgb(150 186 207 / 0.16);
+  --line-strong: rgb(150 186 207 / 0.34);
+  --accent: #ff9d3a;
+  --accent-ink: #1a0f02;
+  --accent-soft: rgb(255 157 58 / 0.14);
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --content: 1120px;
+  --radius: 2px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}

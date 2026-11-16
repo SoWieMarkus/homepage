@@ -1,0 +1,109 @@
+.rail {
+  position: fixed;
+  top: 50%;
+  right: var(--gutter);
+  z-index: 15;
+  height: min(52svh, 420px);
+  transform: translateY(-50%);
+  transition:
+    opacity 0.3s var(--ease),
+    visibility 0.3s;
+}
+
+.away {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.track {
+  position: absolute;
+  inset: 0 auto 0 auto;
+  right: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleY(var(--fill, 0));
+  transform-origin: top;
+}
+
+.marks {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marks li {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.mark {
+  position: relative;
+  padding: 4px 16px 4px 8px;
+  border: none;
+  background: none;
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+
+/* tick on the track */
+.mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.mark:hover {
+  color: var(--ink);
+}
+
+.passed::after {
+  border-color: var(--accent);
+}
+
+.active {
+  color: var(--accent);
+}
+
+.active::after {
+  background: var(--accent);
+}
+
+@media (max-width: 767px) {
+  .rail {
+    top: 56px;
+    right: 0;
+    left: 0;
+    height: 2px;
+    transform: none;
+  }
+
+  .track {
+    inset: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .fill {
+    transform: scaleX(var(--fill, 0));
+    transform-origin: left;
+  }
+
+  .marks {
+    display: none;
+  }
+}

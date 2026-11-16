@@ -1,0 +1,89 @@
+.story {
+  position: relative;
+  z-index: 1;
+  /* text column only; the rest of the screen belongs to the world */
+  pointer-events: none;
+}
+
+.coda {
+  height: 110svh;
+}
+
+.chapter {
+  /* --scroll: the chapter's relative length, set per section */
+  height: calc(240svh * var(--scroll, 1));
+  padding: 0 var(--gutter);
+}
+
+.panel {
+  position: sticky;
+  top: 28svh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 26rem;
+  padding: 20px 22px;
+  border: 1px solid var(--line-strong);
+  border-left: 2px solid var(--accent);
+  background: rgb(11 24 33 / 0.9);
+  pointer-events: auto;
+}
+
+.kicker {
+  display: flex;
+  justify-content: space-between;
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.text {
+  color: var(--ink-dim);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* phones: compact panel at the bottom, scene above */
+@media (max-width: 767px) {
+  .chapter {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: calc(200svh * var(--scroll, 1));
+    padding: 0 16px 16px;
+  }
+
+  /* sits at the end of the section and sticks to the viewport bottom */
+  .panel {
+    top: auto;
+    bottom: 16px;
+    max-width: none;
+    padding: 14px 16px;
+    font-size: 0.9375rem;
+  }
+
+  .text {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

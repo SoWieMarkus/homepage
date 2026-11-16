@@ -1,0 +1,13 @@
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.index {
+  color: var(--accent);
+}

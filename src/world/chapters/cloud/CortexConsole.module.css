@@ -1,0 +1,232 @@
+.console {
+  position: fixed;
+  right: calc(var(--gutter) + 110px);
+  bottom: 32px;
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 300px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-left: 2px solid var(--accent);
+  background: rgb(8 19 26 / 0.94);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  visibility: hidden;
+  /* the world container ignores the pointer; the console must not */
+  pointer-events: auto;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    visibility 0.3s;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--accent);
+}
+
+.dim {
+  color: var(--ink-faint);
+}
+
+.button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.button:hover:not(:disabled) .dim {
+  color: var(--accent-ink);
+}
+
+.button:disabled {
+  border-color: var(--line-strong);
+  background: none;
+  color: var(--ink-dim);
+  cursor: progress;
+}
+
+/* the decision graph: three nodes, the active one lit */
+.graph {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.graph li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-faint);
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.graph li + li::before {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  left: -15px;
+  color: var(--ink-faint);
+  transform: translateY(-50%);
+}
+
+.graph .passed {
+  border-color: var(--ink-faint);
+  color: var(--ink-dim);
+}
+
+.graph .active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.detail {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* the weighing: the best hosts, their bars grow as Cortex scores them */
+.weights {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-dim);
+}
+
+.weights li {
+  display: grid;
+  grid-template-columns: 40px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar {
+  height: 6px;
+  background: var(--line);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink-faint);
+  animation: grow 1s var(--ease);
+  transform-origin: left;
+}
+
+.weights .best {
+  color: var(--accent);
+}
+
+.weights .best .bar span {
+  background: var(--accent);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar span {
+    animation: none;
+  }
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin: 0;
+}
+
+.metrics dt {
+  color: var(--ink-faint);
+}
+
+.metrics dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.spark {
+  width: 80px;
+  height: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.spark polyline {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.4;
+}
+
+.link {
+  flex: none;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .console {
+    top: 68px;
+    right: 16px;
+    bottom: auto;
+    left: 16px;
+    width: auto;
+  }
+
+  .foot .dim {
+    display: none;
+  }
+}
