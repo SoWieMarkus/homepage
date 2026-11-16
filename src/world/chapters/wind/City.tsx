@@ -1,8 +1,12 @@
-import { useMemo } from "react";
-import { BufferGeometry, Float32BufferAttribute, PlaneGeometry } from "three";
+import { useFrame } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
+import { BufferGeometry, Float32BufferAttribute, type Group, PlaneGeometry } from "three";
+import { smoothstep } from "../../../story/progress";
 import { storyNow } from "../../../story/store";
 import { Label } from "../../annotations/Label";
 import { palette } from "../../palette";
+import { M } from "../bike/rig";
+import { GLOBE_CENTRE } from "../cloud/earth";
 import { ALSTER, CENTRE, cityNames, ELBE, fieldLines, landPoint, RADIUS, streetNetwork } from "./geo";
 
 const names = () => ({ value: 0.85 + 0.15 * cityNames(storyNow().progress), exiting: false });
@@ -51,29 +55,39 @@ export function City() {
     [],
   );
 
+  // from orbit the streets would only be a smudge on the globe: fade them out
+  const map = useRef<Group>(null);
+  useFrame(({ camera }) => {
+    if (!map.current) return;
+    const altitude = camera.position.distanceTo(GLOBE_CENTRE) / M - RADIUS;
+    map.current.visible = smoothstep(8000, 20000, altitude) < 1;
+  });
+
   return (
     <group>
-      {/* the ground: a cap of the land sphere */}
+      {/* the ground: the whole land sphere, which becomes the globe in chapter 4 */}
       <mesh position={[0, -RADIUS, 0]}>
-        <sphereGeometry args={[RADIUS, 256, 96, 0, Math.PI * 2, 0, 0.6]} />
+        <sphereGeometry args={[RADIUS, 256, 192]} />
         <meshStandardMaterial color={palette.background} roughness={1} />
       </mesh>
-      <mesh geometry={water.alster}>
-        <meshStandardMaterial color={palette.water} roughness={0.3} />
-      </mesh>
-      <mesh geometry={water.elbe}>
-        <meshStandardMaterial color={palette.water} roughness={0.3} />
-      </mesh>
+      <group ref={map}>
+        <mesh geometry={water.alster}>
+          <meshStandardMaterial color={palette.water} roughness={0.3} />
+        </mesh>
+        <mesh geometry={water.elbe}>
+          <meshStandardMaterial color={palette.water} roughness={0.3} />
+        </mesh>
 
-      <lineSegments geometry={net.minor}>
-        <lineBasicMaterial color={palette.wire} transparent opacity={0.3} />
-      </lineSegments>
-      <lineSegments geometry={net.major}>
-        <lineBasicMaterial color={palette.wire} transparent opacity={0.8} />
-      </lineSegments>
-      <lineSegments geometry={net.fields}>
-        <lineBasicMaterial color={palette.gridMajor} transparent opacity={0.7} />
-      </lineSegments>
+        <lineSegments geometry={net.minor}>
+          <lineBasicMaterial color={palette.wire} transparent opacity={0.3} />
+        </lineSegments>
+        <lineSegments geometry={net.major}>
+          <lineBasicMaterial color={palette.wire} transparent opacity={0.8} />
+        </lineSegments>
+        <lineSegments geometry={net.fields}>
+          <lineBasicMaterial color={palette.gridMajor} transparent opacity={0.7} />
+        </lineSegments>
+      </group>
 
       <Label position={tuple(CENTRE.x, CENTRE.z, 220)} reveal={names}>
         HAMBURG · 53.55° N 9.99° E

@@ -5,6 +5,10 @@
   pointer-events: none;
 }
 
+.coda {
+  height: 110svh;
+}
+
 .chapter {
   height: 240svh;
   padding: 0 var(--gutter);

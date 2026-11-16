@@ -71,6 +71,8 @@ export function Story() {
           </section>
         ))}
       </div>
+      {/* room to play with the last scene (the Cortex demo) before the CV arrives */}
+      <div className={styles.coda} aria-hidden="true" />
     </>
   );
 }

@@ -4,7 +4,8 @@ import { useStory } from "../story/store";
 import { LabelLayer, LabelProjector } from "./annotations/Label";
 import { CameraRig } from "./CameraRig";
 import { BikeChapter } from "./chapters/bike/BikeChapter";
-import { GlobePlaceholder } from "./chapters/Placeholders";
+import { CloudChapter } from "./chapters/cloud/CloudChapter";
+import { CortexConsole } from "./chapters/cloud/CortexConsole";
 import { LandChapter } from "./chapters/wind/LandChapter";
 import { TurbinePanel, TurbinePanelProjector } from "./chapters/wind/panel";
 import { PhoneChapter } from "./chapters/phone/PhoneChapter";
@@ -43,10 +44,11 @@ export default function World() {
           <BikeChapter />
           <LandChapter />
           <TurbinePanelProjector />
-          <GlobePlaceholder />
+          <CloudChapter />
         </Canvas>
         <LabelLayer />
         <TurbinePanel />
+        <CortexConsole />
       </div>
     </WebGLBoundary>
   );
