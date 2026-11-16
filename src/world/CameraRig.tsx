@@ -5,7 +5,8 @@ import { storyNow } from "../story/store";
 import { portraitFov, rail, sampleRail } from "./cameraRail";
 import { lookPresence } from "./chapters/bike/rig";
 import { cableActive, cablePose } from "./chapters/cloud/fibre";
-import { hallPresence } from "./chapters/cloud/timing";
+import { GLOBE_CENTRE, NORTH_AXIS } from "./chapters/cloud/earth";
+import { hallPresence, spinPresence } from "./chapters/cloud/timing";
 import { listenLookAround, lookOffset, turnTarget } from "./lookAround";
 
 /** Fraction of the screen width the scene moves right on desktop. */
@@ -26,12 +27,20 @@ function scaleFog(fog: Fog | FogExp2 | null, distance: number) {
   fog.far = distance * 30;
 }
 
+const WORLD_UP = new Vector3(0, 1, 0);
+
+/** Turn a world point around the Earth's axis through the globe's centre. */
+function orbitAxis(v: Vector3, angle: number) {
+  v.sub(GLOBE_CENTRE).applyAxisAngle(NORTH_AXIS, angle).add(GLOBE_CENTRE);
+}
+
 /** Drives the camera along the rail from the scroll progress, with damping. */
 export function CameraRig() {
   const target = useRef(new Vector3());
   const goalPos = useRef(new Vector3());
   const goalTarget = useRef(new Vector3());
   const first = useRef(true);
+  const spinAngle = useRef(0);
   useEffect(listenLookAround, []);
 
   useFrame((state, dt) => {
@@ -52,6 +61,17 @@ export function CameraRig() {
       goalTarget.current.set(...c.target);
       pose.fov = c.fov;
     }
+
+    // the finale: the globe turns on its own (the camera circles it westward
+    // around the Earth's axis, so the surface moves east), north drifting up
+    const spin = reducedMotion ? 0 : spinPresence(progress);
+    spinAngle.current = spin > 0 ? spinAngle.current + dt * 0.09 * spin : 0;
+    if (spin > 0) {
+      const angle = -spinAngle.current * spin;
+      orbitAxis(goalPos.current, angle);
+      orbitAxis(goalTarget.current, angle);
+    }
+    camera.up.copy(WORLD_UP).lerp(NORTH_AXIS, spin).normalize();
 
     // frame-rate independent damping; jump on first frame and with reduced motion
     const k = first.current || reducedMotion || inCable ? 1 : 1 - Math.exp(-dt * 5);

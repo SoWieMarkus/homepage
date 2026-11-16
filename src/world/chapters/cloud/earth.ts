@@ -63,7 +63,7 @@ export interface Region {
 export const REGIONS: Region[] = [
   { name: "Walldorf", lat: 49.3, lon: 8.64, azs: 3 },
   { name: "Frankfurt", lat: 50.11, lon: 8.68, azs: 3 },
-  { name: "Berlin", lat: 52.52, lon: 13.4, azs: 2 },
+  { name: "St. Leon-Rot", lat: 49.27, lon: 8.6, azs: 2 },
   { name: "Amsterdam", lat: 52.37, lon: 4.9, azs: 3 },
   { name: "Paris", lat: 48.86, lon: 2.35, azs: 2 },
   { name: "Virginia", lat: 39.04, lon: -77.49, azs: 3 },
@@ -108,7 +108,18 @@ export const hallPlacement = () => ({
 /** Point above Walldorf, h metres high, offset (dx, dz) in land metres. */
 export const aboveHall = (dx: number, h: number, dz: number) => worldAt(WX + dx, WZ + dz, h, tmp).clone();
 
-export { globePresence, hallPresence, T } from "./timing";
+export { germanyPresence, globePresence, hallPresence, spinPresence, T } from "./timing";
+
+/** Regions in Germany: they show up first, while the camera is still over the country. */
+export const GERMAN_REGIONS = new Set(["Walldorf", "Frankfurt", "St. Leon-Rot"]);
+
+/** Point h metres above lat/lon, in world space. */
+export function geoWorld(lat: number, lon: number, h = 0, out = new Vector3()): Vector3 {
+  return geoPoint(lat, lon, h, out).multiplyScalar(M).add(BIKE_REST);
+}
+
+/** The Earth's axis (towards the north pole) in land and world space (no rotation between them). */
+export const NORTH_AXIS = geoDirection(90, 0);
 
 // --- links between regions ------------------------------------------------------------
 

@@ -69,7 +69,7 @@ describe("globe frame", () => {
   it("lists the 16 approximate regions with 2–3 AZs each", () => {
     expect(REGIONS).toHaveLength(16);
     expect(REGIONS.every((r) => r.azs >= 2 && r.azs <= 3)).toBe(true);
-    expect(perCountry(["Walldorf", "Frankfurt", "Berlin"])).toBe(3);
+    expect(perCountry(["Walldorf", "Frankfurt", "St. Leon-Rot"])).toBe(3);
     expect(perCountry(["Virginia", "California", "Illinois"])).toBe(3);
     expect(perCountry(["Tokyo", "Osaka"])).toBe(2);
   });

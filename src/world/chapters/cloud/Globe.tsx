@@ -17,7 +17,8 @@ import { setOpacity } from "../../mutate";
 import { palette } from "../../palette";
 import { M } from "../bike/rig";
 import { RADIUS } from "../wind/geo";
-import { geoPoint, GLOBE_CENTRE, globePresence, REGIONS, WALLDORF } from "./earth";
+import { GERMAN_REGIONS, geoPoint, germanyPresence, GLOBE_CENTRE, globePresence, REGIONS } from "./earth";
+import { GERMANY } from "./germany";
 
 /** Lines float this high above the surface (m). */
 const LINE_H = 60;
@@ -72,19 +73,39 @@ function graticule(): BufferGeometry {
   return segments(out);
 }
 
+/** Germany's outline as line segments, a little above the coastlines. */
+function germanyOutline(): BufferGeometry {
+  const out: number[] = [];
+  const p = new Vector3();
+  for (const ring of GERMANY) {
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i]!;
+      const b = ring[(i + 1) % ring.length]!;
+      geoPoint(a[1], a[0], LINE_H + 20, p);
+      out.push(p.x, p.y, p.z);
+      geoPoint(b[1], b[0], LINE_H + 20, p);
+      out.push(p.x, p.y, p.z);
+    }
+  }
+  return segments(out);
+}
+
 /** One dot per region and a ring of smaller dots for its availability zones. */
-function markers() {
+function markers(german: boolean) {
   const regions: number[] = [];
   const azs: number[] = [];
   const p = new Vector3();
   for (const r of REGIONS) {
+    if (GERMAN_REGIONS.has(r.name) !== german) continue;
     geoPoint(r.lat, r.lon, 120, p);
     regions.push(p.x, p.y, p.z);
     for (let i = 0; i < r.azs; i++) {
       const a = (i / r.azs) * Math.PI * 2;
+      // German regions sit close together: a tighter ring of zones
+      const spread = german ? 0.12 : 1.4;
       geoPoint(
-        r.lat + Math.sin(a) * 1.4,
-        r.lon + (Math.cos(a) * 1.4) / Math.cos((r.lat * Math.PI) / 180),
+        r.lat + Math.sin(a) * spread,
+        r.lon + (Math.cos(a) * spread) / Math.cos((r.lat * Math.PI) / 180),
         120,
         p,
       );
@@ -94,66 +115,137 @@ function markers() {
   return { regions: segments(regions), azs: segments(azs) };
 }
 
-const regionLabel = () => ({ value: 0.85 + 0.15 * globePresence(storyNow().progress), exiting: false });
+const reveal = (presence: (p: number) => number) => () => ({
+  value: 0.85 + 0.15 * presence(storyNow().progress),
+  exiting: false,
+});
+const regionLabel = reveal(globePresence);
+// the German labels make room once the whole world is in view (their dots stay)
+const germanLabel = reveal((p) => germanyPresence(p) * (1 - globePresence(p)));
 const tuple = (v: Vector3): [number, number, number] => [v.x, v.y, v.z];
 
+interface GlobeMaterials {
+  lines: LineBasicMaterial[];
+  germany: LineBasicMaterial | null;
+  german: PointsMaterial[];
+  world: PointsMaterial[];
+}
+
+function fadeGlobe(m: GlobeMaterials, far: number, germany: number, globe: number) {
+  setOpacity(m.lines, far * 0.85);
+  // the outline gives way to the globe's own coastlines
+  if (m.germany) m.germany.opacity = germany * (1 - globe);
+  setOpacity(m.german, germany);
+  setOpacity(m.world, Math.max(far, globe) * globe);
+}
+
 /**
- * Coastlines, a graticule and the cloud regions on the land sphere. They fade
- * in with altitude, so they never cut through the city or the wind farm.
+ * Coastlines, a graticule, Germany and the cloud regions on the land sphere.
+ * Rising out of the hall, Germany's outline and its three regions come
+ * first; the rest of the world fades in with altitude.
  */
 export function Globe() {
-  const geo = useMemo(() => ({ coast: coastlines(), grid: graticule(), ...markers() }), []);
-  const lineMats = useRef<LineBasicMaterial[]>([]);
-  const pointMats = useRef<PointsMaterial[]>([]);
-  const walldorf = useMemo(() => tuple(geoPoint(WALLDORF.lat, WALLDORF.lon, 400)), []);
+  const geo = useMemo(
+    () => ({
+      coast: coastlines(),
+      grid: graticule(),
+      germany: germanyOutline(),
+      german: markers(true),
+      world: markers(false),
+    }),
+    [],
+  );
+  const mats = useRef<GlobeMaterials>({ lines: [], germany: null, german: [], world: [] });
   const top = useMemo(() => tuple(geoPoint(22, -42, 4000)), []);
+  const country = useMemo(() => tuple(geoPoint(54.6, 9.2, 900)), []);
+  const germanSites = useMemo(
+    () =>
+      REGIONS.filter((r) => GERMAN_REGIONS.has(r.name)).map((r) => ({
+        name: r.name,
+        azs: r.azs,
+        // St. Leon-Rot is Walldorf's neighbour: its label sits a little further south
+        at: tuple(
+          r.name === "St. Leon-Rot" ? geoPoint(r.lat - 0.5, r.lon + 0.1, 400) : geoPoint(r.lat, r.lon, 400),
+        ),
+      })),
+    [],
+  );
 
   useFrame(({ camera }) => {
     const altitude = camera.position.distanceTo(GLOBE_CENTRE) / M - RADIUS;
-    const far = smoothstep(9000, 40000, altitude);
-    const presence = globePresence(storyNow().progress);
-    setOpacity(lineMats.current, far * 0.85);
-    setOpacity(pointMats.current, Math.max(far, presence) * presence);
+    const p = storyNow().progress;
+    fadeGlobe(mats.current, smoothstep(9000, 40000, altitude), germanyPresence(p), globePresence(p));
   });
 
-  const lineMat = (el: LineBasicMaterial | null) => {
-    if (el && !lineMats.current.includes(el)) lineMats.current.push(el);
-  };
-  const pointMat = (el: PointsMaterial | null) => {
-    if (el && !pointMats.current.includes(el)) pointMats.current.push(el);
-  };
+  const collect =
+    (list: keyof Omit<GlobeMaterials, "germany">) => (el: LineBasicMaterial | PointsMaterial | null) => {
+      const arr = mats.current[list] as (LineBasicMaterial | PointsMaterial)[];
+      if (el && !arr.includes(el)) arr.push(el);
+    };
 
   return (
     <group>
       <lineSegments geometry={geo.grid}>
-        <lineBasicMaterial ref={lineMat} color={palette.grid} transparent opacity={0} depthWrite={false} />
+        <lineBasicMaterial
+          ref={collect("lines")}
+          color={palette.grid}
+          transparent
+          opacity={0}
+          depthWrite={false}
+        />
       </lineSegments>
       <lineSegments geometry={geo.coast}>
-        <lineBasicMaterial ref={lineMat} color={palette.wire} transparent opacity={0} depthWrite={false} />
-      </lineSegments>
-      <points geometry={geo.azs}>
-        <pointsMaterial
-          ref={pointMat}
+        <lineBasicMaterial
+          ref={collect("lines")}
           color={palette.wire}
-          size={4}
-          sizeAttenuation={false}
           transparent
           opacity={0}
+          depthWrite={false}
         />
-      </points>
-      <points geometry={geo.regions}>
-        <pointsMaterial
-          ref={pointMat}
+      </lineSegments>
+      <lineSegments geometry={geo.germany}>
+        <lineBasicMaterial
+          ref={(el) => {
+            mats.current.germany = el;
+          }}
           color={palette.accent}
-          size={9}
-          sizeAttenuation={false}
           transparent
           opacity={0}
+          depthWrite={false}
         />
-      </points>
-      <Label position={walldorf} reveal={regionLabel}>
-        WALLDORF · 3 AZ
+      </lineSegments>
+      {(["german", "world"] as const).map((group) => (
+        <group key={group}>
+          <points geometry={geo[group].azs}>
+            <pointsMaterial
+              ref={collect(group)}
+              color={palette.wire}
+              size={4}
+              sizeAttenuation={false}
+              transparent
+              opacity={0}
+            />
+          </points>
+          <points geometry={geo[group].regions}>
+            <pointsMaterial
+              ref={collect(group)}
+              color={palette.accent}
+              size={9}
+              sizeAttenuation={false}
+              transparent
+              opacity={0}
+            />
+          </points>
+        </group>
+      ))}
+      <Label position={country} reveal={germanLabel}>
+        GERMANY · 3 REGIONS
       </Label>
+      {germanSites.map((r) => (
+        <Label key={r.name} position={r.at} reveal={germanLabel}>
+          {`${r.name.toUpperCase()} · ${r.azs} AZ`}
+        </Label>
+      ))}
       <Label position={top} reveal={regionLabel}>
         16 REGIONS · 2–3 AVAILABILITY ZONES EACH
       </Label>

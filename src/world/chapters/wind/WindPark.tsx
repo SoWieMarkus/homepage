@@ -11,13 +11,17 @@ import {
   landPoint,
   landUpright,
   PARK,
+  RADIUS,
   parkPresence,
   rotorRpm,
   TURBINE,
   turbinePositions,
   windSpeed,
 } from "./geo";
+import { M } from "../bike/rig";
+import { GLOBE_CENTRE } from "../cloud/earth";
 import { terrainHeight } from "./countryside";
+import { LANDSCAPE_CEILING } from "./Landscape";
 import { builtProgress, restAngle, turbineState } from "./morph";
 import { bladeGeometry, TURBINE_MODEL } from "./turbine";
 import { useTurbinePanel } from "./panel";
@@ -107,12 +111,18 @@ function Turbine({ index, x, z }: { index: number; x: number; z: number }) {
  * from the city, then spinning with simulated wind; hover for live data.
  */
 export function WindPark() {
+  const group = useRef<Group>(null);
+  useFrame(({ camera }) => {
+    if (!group.current) return;
+    const altitude = camera.position.distanceTo(GLOBE_CENTRE) / M - RADIUS;
+    group.current.visible = altitude < LANDSCAPE_CEILING;
+  });
   const first = TURBINES[0] ?? [PARK.x, PARK.z];
   const foot = terrainHeight(first[0], first[1]);
   const top = TOP;
 
   return (
-    <group>
+    <group ref={group}>
       <Twin state={turbines} showPlane={false} edgeAngle={35}>
         {TURBINES.map(([x, z], i) => (
           <Turbine key={`${x}:${z}`} index={i} x={x} z={z} />

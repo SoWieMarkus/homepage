@@ -2,7 +2,7 @@ import { smoothstep } from "../story/progress";
 import { Vector3 } from "three";
 import { bikeToWorld, M } from "./chapters/bike/rig";
 import { COLS } from "./chapters/cloud/cortex";
-import { aboveHall, GLOBE_CENTRE, hallWorld } from "./chapters/cloud/earth";
+import { geoDirection, geoWorld, GLOBE_CENTRE, hallWorld } from "./chapters/cloud/earth";
 import { cablePose, SHAFT } from "./chapters/cloud/fibre";
 import { colX, HATCH } from "./chapters/cloud/hall";
 import { T } from "./chapters/cloud/timing";
@@ -91,9 +91,12 @@ const vec = (v: Vector3): Vec3 => [v.x, v.y, v.z];
 const CENTRE = vec(GLOBE_CENTRE);
 const HALL = vec(hallWorld(0, 0, 0));
 
-/** Camera in orbit: direction from the globe centre, distance in globe radii. */
-function orbit(dir: Vec3, radii: number): Vec3 {
-  const d = new Vector3(...dir).normalize().multiplyScalar(radii * RADIUS * M);
+/** World-space key h metres above a latitude/longitude. */
+const geo = (lat: number, lon: number, h = 0): Vec3 => vec(geoWorld(lat, lon, h));
+
+/** Camera in orbit above a latitude/longitude, distance from the centre in globe radii. */
+function orbitAbove(lat: number, lon: number, radii: number): Vec3 {
+  const d = geoDirection(lat, lon).multiplyScalar(radii * RADIUS * M);
   return vec(d.add(GLOBE_CENTRE));
 }
 
@@ -169,9 +172,13 @@ export const rail: CameraKey[] = [
   // (from the side every rack faces, so each server that slides out is in sight)
   { at: 3.34, position: vec(hallWorld(-5.5, 6.2, 12.5)), target: vec(hallWorld(-1.2, -1.6, -1.8)), fov: 45 },
   { at: 3.55, position: vec(hallWorld(-5, 6.6, 13.2)), target: vec(hallWorld(-1.2, -1.6, -1.8)), fov: 45 },
-  // …then all the way out: the land becomes the globe, every region linked
-  { at: 3.63, position: vec(aboveHall(-600, 3500, 2800)), target: HALL, fov: 45 },
-  { at: 3.73, position: orbit([0.05, 1, 0.6], 1.9), target: CENTRE, fov: 40 },
-  { at: 3.86, position: orbit([0.05, 1, 0.42], 3.7), target: CENTRE, fov: 40 },
-  { at: 4, position: orbit([-0.5, 1, 0.5], 4.1), target: CENTRE, fov: 40 },
+  // …then straight up out of the hall: Walldorf from above…
+  { at: 3.6, position: vec(hallWorld(-6, 140, 60)), target: HALL, fov: 45 },
+  { at: 3.645, position: geo(48.75, 8.64, 2600), target: geo(49.3, 8.64), fov: 45 },
+  // …Germany, with its three regions (seen from the south, north up)…
+  { at: 3.7, position: geo(46.9, 10.3, 11500), target: geo(51.0, 10.3), fov: 45 },
+  { at: 3.75, position: geo(46.4, 10.3, 13500), target: geo(51.0, 10.3), fov: 45 },
+  // …and out until it is the whole globe, every region linked; then it turns
+  { at: 3.86, position: orbitAbove(36, 12, 2.4), target: CENTRE, fov: 40 },
+  { at: 4, position: orbitAbove(28, 4, 3.6), target: CENTRE, fov: 40 },
 ];

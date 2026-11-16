@@ -17,7 +17,6 @@ import {
   Vector3,
 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { smoothstep } from "../../../story/progress";
 import { palette } from "../../palette";
 import { M } from "../bike/rig";
 import { GLOBE_CENTRE } from "../cloud/earth";
@@ -33,6 +32,8 @@ const COLOURS: Record<FieldKind, string[]> = {
 const HEDGE = "#0f1d16";
 const TEXTURE = 2048;
 const SEGMENTS = 170;
+/** Above this altitude (m) the countryside is hidden. */
+export const LANDSCAPE_CEILING = 5000;
 
 const u = (x: number) => (x - TERRAIN.x0) / (TERRAIN.x1 - TERRAIN.x0);
 const v = (z: number) => (z - TERRAIN.z0) / (TERRAIN.z1 - TERRAIN.z0);
@@ -206,8 +207,8 @@ function disposeLandscape(l: LandscapeObjects) {
 
 /**
  * The countryside around the wind farm: rolling hills, a patchwork of fields
- * with drill rows and hedgerows, woods and single trees. From orbit it would
- * only be a smudge on the globe, so it goes away with altitude.
+ * with drill rows and hedgerows, woods and single trees. It goes away with
+ * altitude, before the globe's real geography takes over.
  */
 export function Landscape() {
   const [land] = useState(createLandscape);
@@ -217,7 +218,8 @@ export function Landscape() {
   useFrame(({ camera }) => {
     if (!group.current) return;
     const altitude = camera.position.distanceTo(GLOBE_CENTRE) / M - RADIUS;
-    group.current.visible = smoothstep(8000, 20000, altitude) < 1;
+    // (on this small globe the farm sits ~9° east of Hamburg: from high up it would float over the Baltic)
+    group.current.visible = altitude < LANDSCAPE_CEILING;
   });
 
   return (
