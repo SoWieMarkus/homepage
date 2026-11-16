@@ -59,6 +59,16 @@ export function sampleRail(keys: readonly CameraKey[], p: number, snap = false):
 }
 
 /**
+ * Portrait screens see far less sideways at the same vertical FOV. Widen it
+ * (up to a limit) so a phone frames roughly what a square screen would.
+ */
+export function portraitFov(fov: number, aspect: number): number {
+  const widen = Math.min(1.9, Math.max(1, 0.85 / aspect));
+  if (widen === 1) return fov;
+  return (Math.atan(Math.tan((fov * Math.PI) / 360) * widen) * 360) / Math.PI;
+}
+
+/**
  * World-space key from land coordinates: (x, z) in metres from the
  * cyclist's street along the curved ground, h metres above it.
  */

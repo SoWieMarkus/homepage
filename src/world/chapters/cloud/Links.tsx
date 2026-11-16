@@ -110,6 +110,10 @@ function animate(scene: LinkScene, p: number, time: number) {
 /** Arcs and packets between all regions. Lives in land space. */
 export function Links() {
   const [scene] = useState(createLinks);
-  useFrame(({ clock }) => animate(scene, storyNow().progress, clock.elapsedTime));
+  useFrame(({ clock }) => {
+    const { progress, reducedMotion } = storyNow();
+    // with reduced motion the packets stay put along their arcs
+    animate(scene, progress, reducedMotion ? 0 : clock.elapsedTime);
+  });
   return <primitive object={scene.group} />;
 }

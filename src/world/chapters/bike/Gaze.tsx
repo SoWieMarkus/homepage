@@ -105,8 +105,9 @@ export function GazeHead() {
   useFrame(({ clock, camera }) => {
     const h = head.current;
     if (!h) return;
-    const p = storyNow().progress;
-    const t = clock.elapsedTime;
+    const { progress: p, reducedMotion } = storyNow();
+    // with reduced motion the head holds still (looking at the phone in the lab)
+    const t = reducedMotion ? 0 : clock.elapsedTime;
     const now = performance.now() / 1000;
     const lab = labPresence(p);
     const c = control.current;
@@ -115,7 +116,7 @@ export function GazeHead() {
     if (!c.dragging && now > c.until) {
       if (lab > 0.5) {
         // nod between road and phone so the ray keeps finding the phone
-        c.pitch = (PITCH_PHONE + PITCH_ROAD) / 2 + Math.sin(t * 0.7) * 0.55;
+        c.pitch = reducedMotion ? PITCH_PHONE : (PITCH_PHONE + PITCH_ROAD) / 2 + Math.sin(t * 0.7) * 0.55;
         c.yaw *= 0.9;
       } else {
         // riding: eyes on the road, a glance at the phone every few seconds

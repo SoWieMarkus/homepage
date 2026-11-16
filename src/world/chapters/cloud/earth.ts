@@ -1,5 +1,5 @@
 import { Quaternion, Vector3 } from "three";
-import { M, phase } from "../bike/rig";
+import { M } from "../bike/rig";
 import { landPoint, landUpright, RADIUS, worldAt } from "../wind/geo";
 import { BIKE_REST } from "../bike/rig";
 
@@ -108,29 +108,7 @@ export const hallPlacement = () => ({
 /** Point above Walldorf, h metres high, offset (dx, dz) in land metres. */
 export const aboveHall = (dx: number, h: number, dz: number) => worldAt(WX + dx, WZ + dz, h, tmp).clone();
 
-// --- timing ---------------------------------------------------------------------
-
-/**
- * Progress windows for chapter 4 (spans 3..4): fly from the wind farm to the
- * data hall at Walldorf, play with Cortex, then pull out to the globe with
- * all regions linked up as the finale (and the backdrop of the CV).
- */
-export const T = {
-  /** the hall and the Cortex console */
-  hall: [3.22, 3.3],
-  /** leaving the hall */
-  leave: [3.56, 3.62],
-  /** regions and labels appear as the camera reaches orbit */
-  globe: [3.66, 3.78],
-  /** arcs draw themselves between the regions */
-  links: [3.74, 3.94],
-} as const;
-
-/** 0..1 presence of the globe annotations (markers, labels). */
-export const globePresence = (p: number) => phase(T.globe, p);
-
-/** 0..1 presence of the hall interaction. */
-export const hallPresence = (p: number) => phase(T.hall, p) * (1 - phase(T.leave, p));
+export { globePresence, hallPresence, T } from "./timing";
 
 // --- links between regions ------------------------------------------------------------
 

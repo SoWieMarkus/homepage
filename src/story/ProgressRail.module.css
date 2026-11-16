@@ -5,6 +5,14 @@
   z-index: 15;
   height: min(52svh, 420px);
   transform: translateY(-50%);
+  transition:
+    opacity 0.3s var(--ease),
+    visibility 0.3s;
+}
+
+.away {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .track {

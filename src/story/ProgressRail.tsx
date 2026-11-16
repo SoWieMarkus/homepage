@@ -26,10 +26,16 @@ export function ProgressRail({ story }: { story: RefObject<HTMLElement | null> }
     }
   };
 
+  // the CV has its own navigation; get out of its way once it fills the screen
+  const away = landing > 0.85;
   const marks = [...chapters.map((c) => c.year), t(cvLabel)];
 
   return (
-    <nav className={styles.rail} aria-label="Timeline">
+    <nav
+      className={`${styles.rail} ${away ? styles.away : ""}`}
+      aria-label="Timeline"
+      aria-hidden={away || undefined}
+    >
       <div className={styles.track} aria-hidden="true">
         <div className={styles.fill} style={{ "--fill": fill } as CSSProperties} />
       </div>
@@ -41,6 +47,7 @@ export function ProgressRail({ story }: { story: RefObject<HTMLElement | null> }
               className={`mono ${styles.mark} ${i === active ? styles.active : ""} ${i <= active ? styles.passed : ""}`}
               aria-current={i === active ? "step" : undefined}
               onClick={() => go(i)}
+              tabIndex={away ? -1 : undefined}
             >
               {label}
             </button>

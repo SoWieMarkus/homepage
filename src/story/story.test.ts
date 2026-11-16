@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rail, sampleRail, type CameraKey } from "../world/cameraRail";
+import { portraitFov, rail, sampleRail, type CameraKey } from "../world/cameraRail";
 import { chapterReveal, panelOpacity, storyProgress, TRANSITION } from "./progress";
 
 // 4 chapters of 1000px each, story starts at 800px, viewport 1000px
@@ -88,5 +88,19 @@ describe("sampleRail", () => {
     expect(ats).toEqual(ats.toSorted((a, b) => a - b));
     expect(ats[0]).toBe(0);
     expect(ats.at(-1)).toBe(4);
+  });
+});
+
+describe("portraitFov", () => {
+  it("leaves landscape and square screens alone", () => {
+    expect(portraitFov(40, 16 / 9)).toBe(40);
+    expect(portraitFov(40, 1)).toBe(40);
+  });
+
+  it("widens on phones, but only up to a limit", () => {
+    const phone = portraitFov(40, 375 / 812);
+    expect(phone).toBeGreaterThan(60);
+    expect(phone).toBeLessThan(80);
+    expect(portraitFov(40, 0.1)).toBeCloseTo(portraitFov(40, 0.3), 5);
   });
 });

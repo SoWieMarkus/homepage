@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { chapters } from "../content/story";
 import { useLang } from "../i18n/LangContext";
 import { hasWebGL } from "./environment";
+import { hallPresence } from "../world/chapters/cloud/timing";
 import { panelOpacity } from "./progress";
 import { ProgressRail } from "./ProgressRail";
 import { useStory } from "./store";
@@ -20,10 +21,13 @@ export function Story() {
 
   // fade panels from the store without re-rendering on every scroll event
   useEffect(() => {
+    const narrow = window.matchMedia("(max-width: 767px)");
     const apply = (p: number) =>
       panels.current.forEach((el, i) => {
         if (!el) return;
-        const o = panelOpacity(p, i, chapters.length);
+        // phones have no room for both: the Cortex console takes over in the hall
+        const hall = narrow.matches ? hallPresence(p) : 0;
+        const o = panelOpacity(p, i, chapters.length) * (1 - hall);
         el.style.opacity = String(o);
         el.style.visibility = o > 0.01 ? "visible" : "hidden";
       });

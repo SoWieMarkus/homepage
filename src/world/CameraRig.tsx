@@ -2,10 +2,15 @@ import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { type Fog, type FogExp2, type PerspectiveCamera, Vector3 } from "three";
 import { storyNow } from "../story/store";
-import { rail, sampleRail } from "./cameraRail";
+import { portraitFov, rail, sampleRail } from "./cameraRail";
+import { hallPresence } from "./chapters/cloud/timing";
 
 /** Fraction of the screen width the scene moves right on desktop. */
 const SCENE_SHIFT = 0.13;
+/** Fraction of the screen height the scene moves up on phones (panel below)… */
+const SCENE_LIFT = 0.14;
+/** …or down, in the data hall, where the Cortex console sits on top instead. */
+const HALL_DROP = -0.12;
 
 /**
  * Distance fog that scales with how far the camera is from what it looks at.
@@ -42,19 +47,28 @@ export function CameraRig() {
     // keep depth precision across a scale range of ~1 to ~10⁵ units
     const distance = camera.position.distanceTo(target.current);
     scaleFog(state.scene.fog, distance);
-    const fov = camera.fov + (pose.fov - camera.fov) * k;
-    const near = distance / 200;
-    const far = distance * 40;
-    // on wide screens the text column sits left, so shift the scene right
     const { width, height } = state.size;
     const aspect = width / height;
-    const shift = width >= 768 ? SCENE_SHIFT : 0;
+    const fov = camera.fov + (portraitFov(pose.fov, aspect) - camera.fov) * k;
+    const near = distance / 200;
+    const far = distance * 40;
+    // on wide screens the text column sits left, so shift the scene right;
+    // on phones the text sits at the bottom, so lift the scene
+    const wide = width >= 768;
+    const shift = wide ? SCENE_SHIFT : 0;
+    const hall = hallPresence(progress);
+    const lift = wide ? 0 : Math.round(height * (SCENE_LIFT + (HALL_DROP - SCENE_LIFT) * hall));
+    const view = camera.view?.enabled ? camera.view : null;
     const filmOffset = -shift * 2 * camera.filmGauge * Math.tan((fov * Math.PI) / 360) * Math.max(aspect, 1);
     if (
       Math.abs(camera.fov - fov) > 1e-3 ||
       Math.abs(camera.near - near) > near * 0.05 ||
-      Math.abs(camera.filmOffset - filmOffset) > 1e-3
+      Math.abs(camera.filmOffset - filmOffset) > 1e-3 ||
+      (view?.offsetY ?? 0) !== lift ||
+      (view !== null && (view.fullWidth !== width || view.fullHeight !== height))
     ) {
+      if (lift > 0) camera.setViewOffset(width, height, 0, lift, width, height);
+      else camera.clearViewOffset();
       camera.fov = fov;
       camera.near = near;
       camera.far = far;

@@ -5,7 +5,7 @@
   --bg-sunken: #08131a;
   --ink: #dce7ed;
   --ink-dim: #8ea6b4;
-  --ink-faint: #5d7686;
+  --ink-faint: #6f8a9a; /* ≥ 4.5:1 on --bg */
   --line: rgb(150 186 207 / 0.16);
   --line-strong: rgb(150 186 207 / 0.34);
   --accent: #ff9d3a;

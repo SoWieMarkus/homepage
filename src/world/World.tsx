@@ -29,8 +29,10 @@ export default function World() {
 
   return (
     <WebGLBoundary>
-      <div ref={container} className={styles.world} aria-hidden="true">
+      <div ref={container} className={styles.world}>
+        {/* the scene is decoration for the story text; only the console is real UI */}
         <Canvas
+          aria-hidden="true"
           dpr={quality === "low" ? [1, 1.5] : [1, 2]}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           camera={{ fov: 40, near: 0.01, far: 100, position: [0, 0.2, 1.4] }}
@@ -46,8 +48,10 @@ export default function World() {
           <TurbinePanelProjector />
           <CloudChapter />
         </Canvas>
-        <LabelLayer />
-        <TurbinePanel />
+        <div aria-hidden="true">
+          <LabelLayer />
+          <TurbinePanel />
+        </div>
         <CortexConsole />
       </div>
     </WebGLBoundary>

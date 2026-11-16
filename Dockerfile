@@ -4,6 +4,8 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 ARG BUILD_REV=local
+ARG SITE_URL=
+ENV SITE_URL=${SITE_URL}
 ENV BUILD_REV=${BUILD_REV}
 RUN npm run build
 
