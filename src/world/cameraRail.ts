@@ -72,6 +72,7 @@ const park = (x: number, h: number, z: number) => land(PARK.x + x, h, PARK.z + z
 
 const vec = (v: Vector3): Vec3 => [v.x, v.y, v.z];
 const CENTRE = vec(GLOBE_CENTRE);
+const HALL = vec(hallWorld(0, 0, 0));
 
 /** Camera in orbit: direction from the globe centre, distance in globe radii. */
 function orbit(dir: Vec3, radii: number): Vec3 {
@@ -115,18 +116,18 @@ export const rail: CameraKey[] = [
   { at: 2.62, position: park(-1150, 380, 1050), target: park(0, 70, 0), fov: 45 },
   { at: 2.85, position: park(-550, 300, 1250), target: park(100, 80, 0), fov: 45 },
   { at: 3, position: park(150, 420, 1350), target: park(100, 80, 0), fov: 45 },
-  // cloud: keep climbing until the land becomes the globe…
-  { at: 3.12, position: park(-4000, 14000, 9000), target: park(0, 0, 0), fov: 45 },
-  { at: 3.26, position: orbit([0.05, 1, 0.42], 3.3), target: CENTRE, fov: 40 },
-  // …drift west a little to show the regions across the Atlantic…
-  { at: 3.42, position: orbit([-0.65, 1, 0.5], 3.1), target: CENTRE, fov: 40 },
-  // …and dive towards Walldorf, straight into the data hall
-  { at: 3.52, position: orbit([0.05, 1, 0.55], 1.9), target: vec(hallWorld(0, 0, 0)), fov: 40 },
-  { at: 3.6, position: vec(aboveHall(-2500, 9000, 7000)), target: vec(hallWorld(0, 0, 0)), fov: 40 },
-  { at: 3.67, position: vec(hallWorld(-60, 180, 140)), target: vec(hallWorld(0, 0, 0)), fov: 45 },
-  // standing in the cold aisle between the racks
-  { at: 3.75, position: vec(hallWorld(-23, 1.7, 0)), target: vec(hallWorld(8, 1.1, 0)), fov: 60 },
-  // overview for the Cortex demo
-  { at: 3.86, position: vec(hallWorld(-24, 19, 22)), target: vec(hallWorld(7, -3, 9)), fov: 45 },
-  { at: 4, position: vec(hallWorld(-19, 21, 25)), target: vec(hallWorld(7, -3, 9)), fov: 45 },
+  // cloud: from the wind farm across the land to the data hall at Walldorf…
+  { at: 3.08, position: land(2800, 2600, -200), target: HALL, fov: 45 },
+  { at: 3.15, position: vec(aboveHall(-900, 1600, 1300)), target: HALL, fov: 45 },
+  { at: 3.21, position: vec(hallWorld(-60, 180, 140)), target: HALL, fov: 45 },
+  // …standing in the cold aisle between the racks…
+  { at: 3.28, position: vec(hallWorld(-23, 1.7, 0)), target: vec(hallWorld(8, 1.1, 0)), fov: 60 },
+  // …overview for the Cortex demo (held while you play)…
+  { at: 3.35, position: vec(hallWorld(-20, 24, 24)), target: vec(hallWorld(2, -9, 5)), fov: 45 },
+  { at: 3.55, position: vec(hallWorld(-16, 26, 27)), target: vec(hallWorld(2, -9, 5)), fov: 45 },
+  // …then all the way out: the land becomes the globe, every region linked
+  { at: 3.63, position: vec(aboveHall(-600, 3500, 2800)), target: HALL, fov: 45 },
+  { at: 3.73, position: orbit([0.05, 1, 0.6], 1.9), target: CENTRE, fov: 40 },
+  { at: 3.86, position: orbit([0.05, 1, 0.42], 3.7), target: CENTRE, fov: 40 },
+  { at: 4, position: orbit([-0.5, 1, 0.5], 4.1), target: CENTRE, fov: 40 },
 ];

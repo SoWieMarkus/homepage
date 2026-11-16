@@ -1,6 +1,42 @@
 import { describe, expect, it } from "vitest";
 import { RADIUS } from "../wind/geo";
-import { geoDirection, geoToLand, HAMBURG, REGIONS, WALLDORF } from "./earth";
+import { Vector3 } from "three";
+import { arcPoints, geoDirection, geoToLand, HAMBURG, regionLinks, REGIONS, WALLDORF } from "./earth";
+
+const height = (p: Vector3) => p.distanceTo(new Vector3(0, -RADIUS, 0)) - RADIUS;
+const peak = (a: number, b: number) => Math.max(...arcPoints(REGIONS[a]!, REGIONS[b]!).map(height));
+
+describe("region links", () => {
+  const links = regionLinks();
+
+  it("links every region without duplicates or self-links", () => {
+    const keys = links.map(([a, b]) => `${a}:${b}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(links.every(([a, b]) => a !== b)).toBe(true);
+    const linked = new Set(links.flat());
+    expect(linked.size).toBe(REGIONS.length);
+  });
+
+  it("connects Walldorf to every continent", () => {
+    const fromWalldorf = links.filter(([a]) => a === 0).length;
+    expect(fromWalldorf).toBeGreaterThanOrEqual(6);
+  });
+
+  it("bows long arcs higher than short ones", () => {
+    const walldorfFrankfurt = peak(0, 1);
+    const walldorfSydney = peak(
+      0,
+      REGIONS.findIndex((r) => r.name === "Sydney"),
+    );
+    expect(walldorfSydney).toBeGreaterThan(walldorfFrankfurt * 10);
+  });
+
+  it("starts and ends on the surface at the regions", () => {
+    const pts = arcPoints(REGIONS[0]!, REGIONS[5]!);
+    expect(height(pts[0]!)).toBeCloseTo(200, 3);
+    expect(height(pts.at(-1)!)).toBeCloseTo(200, 3);
+  });
+});
 
 const perCountry = (names: string[]) => REGIONS.filter((r) => names.includes(r.name)).length;
 

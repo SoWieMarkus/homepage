@@ -110,18 +110,74 @@ export const aboveHall = (dx: number, h: number, dz: number) => worldAt(WX + dx,
 
 // --- timing ---------------------------------------------------------------------
 
-/** Progress windows for chapter 4 (spans 3..4). */
+/**
+ * Progress windows for chapter 4 (spans 3..4): fly from the wind farm to the
+ * data hall at Walldorf, play with Cortex, then pull out to the globe with
+ * all regions linked up as the finale (and the backdrop of the CV).
+ */
 export const T = {
-  /** coastlines/regions appear as the camera leaves the surface */
-  globe: [3.08, 3.22],
-  /** dive towards Walldorf, regions fade */
-  dive: [3.5, 3.66],
   /** the hall and the Cortex console */
-  hall: [3.66, 3.78],
+  hall: [3.22, 3.3],
+  /** leaving the hall */
+  leave: [3.56, 3.62],
+  /** regions and labels appear as the camera reaches orbit */
+  globe: [3.66, 3.78],
+  /** arcs draw themselves between the regions */
+  links: [3.74, 3.94],
 } as const;
 
-/** 0..1 presence of the globe annotations (markers, coastlines, labels). */
-export const globePresence = (p: number) => phase(T.globe, p) * (1 - phase(T.dive, p));
+/** 0..1 presence of the globe annotations (markers, labels). */
+export const globePresence = (p: number) => phase(T.globe, p);
 
 /** 0..1 presence of the hall interaction. */
-export const hallPresence = (p: number) => phase(T.hall, p);
+export const hallPresence = (p: number) => phase(T.hall, p) * (1 - phase(T.leave, p));
+
+// --- links between regions ------------------------------------------------------------
+
+/**
+ * Which regions get an arc: every region to its two nearest neighbours, plus
+ * long-haul links from Walldorf to each continent.
+ */
+const linkKey = (a: number, b: number) => (a < b ? `${a}:${b}` : `${b}:${a}`);
+
+export function regionLinks(): [number, number][] {
+  const dirs = REGIONS.map((r) => geoDirection(r.lat, r.lon));
+  const links = new Map<string, [number, number]>();
+  dirs.forEach((d, i) => {
+    const nearest = dirs
+      .map((o, j) => ({ j, angle: d.angleTo(o) }))
+      .filter((x) => x.j !== i)
+      .toSorted((a, b) => a.angle - b.angle)
+      .slice(0, 2);
+    for (const { j } of nearest) links.set(linkKey(i, j), [Math.min(i, j), Math.max(i, j)]);
+  });
+  for (const name of ["Virginia", "São Paulo", "Tokyo", "Sydney", "Dubai", "California"]) {
+    const j = REGIONS.findIndex((r) => r.name === name);
+    if (j > 0) links.set(linkKey(0, j), [0, j]);
+  }
+  return [...links.values()];
+}
+
+/**
+ * Points of a great-circle arc between two regions, bowed outwards: the
+ * longer the link, the higher the arc (land space, metres).
+ */
+export function arcPoints(a: Region, b: Region, segments = 64): Vector3[] {
+  const da = geoDirection(a.lat, a.lon);
+  const db = geoDirection(b.lat, b.lon);
+  const angle = da.angleTo(db);
+  const lift = RADIUS * angle * 0.22;
+  const out: Vector3[] = [];
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    // slerp between the two directions
+    const s = Math.sin(angle);
+    const wa = s < 1e-9 ? 1 - t : Math.sin((1 - t) * angle) / s;
+    const wb = s < 1e-9 ? t : Math.sin(t * angle) / s;
+    const dir = da.clone().multiplyScalar(wa).addScaledVector(db, wb).normalize();
+    const p = dir.multiplyScalar(RADIUS + 200 + lift * Math.sin(Math.PI * t));
+    p.y -= RADIUS;
+    out.push(p);
+  }
+  return out;
+}

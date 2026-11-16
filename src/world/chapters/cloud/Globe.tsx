@@ -106,7 +106,7 @@ export function Globe() {
   const lineMats = useRef<LineBasicMaterial[]>([]);
   const pointMats = useRef<PointsMaterial[]>([]);
   const walldorf = useMemo(() => tuple(geoPoint(WALLDORF.lat, WALLDORF.lon, 400)), []);
-  const top = useMemo(() => tuple(geoPoint(62, -25, 4000)), []);
+  const top = useMemo(() => tuple(geoPoint(22, -42, 4000)), []);
 
   useFrame(({ camera }) => {
     const altitude = camera.position.distanceTo(GLOBE_CENTRE) / M - RADIUS;
