@@ -1,53 +1,42 @@
 # Homepage
 
-A personal homepage showcasing my projects and professional experience. Built with [Angular](https://angular.dev/) and designed to be easily customizable through JSON configuration files. The site features a multi-language CV system, project portfolio, and responsive design. You can checkout my website at [https://sowiemark.us](https://sowiemark.us).
+My personal homepage at [sowiemark.us](https://sowiemark.us): a scroll-driven story through my career, rendered with Three.js, followed by a classic CV with projects and the tech behind them.
 
-## Features
+Built with React, TypeScript, Vite and [React Three Fiber](https://r3f.docs.pmnd.rs/).
 
-- Configure your profile, work experience, education, and skills through JSON files
-- Built-in internationalization with easy-to-manage translation files
-- Showcase your projects with descriptions, images, and tech stacks
-
-Check out the [Configuration Guide](docs/config.md) to learn how to set up your own CV and content.
-
-## Quick Start
-
-### Development
-
-Start a local development server:
+## Development
 
 ```bash
 npm install
-ng serve
+npm run dev
 ```
 
-Open [http://localhost:4200/](http://localhost:4200/) to view the site. Changes to source files will automatically reload the page.
+| Script              | What it does                                   |
+| ------------------- | ---------------------------------------------- |
+| `npm run dev`       | Dev server with hot reload                     |
+| `npm run build`     | Typecheck and production build into `dist/`    |
+| `npm run preview`   | Serve the production build locally             |
+| `npm run fmt`       | Format everything with oxfmt                   |
+| `npm run fmt:check` | Check formatting (CI)                          |
+| `npm run lint`      | Lint with oxlint                               |
+| `npm run typecheck` | `tsc` without emitting                         |
+| `npm test`          | Unit tests with Vitest (data integrity, utils) |
 
-### Production Build
+## Content
 
-Build optimized production assets:
+All texts live in typed modules under `src/content/`, in German and English:
+
+- `cv.ts`: profile, work, education, projects
+- `skills.ts`: technologies with icon and category
+- `ui.ts`: interface strings
+
+Images and icons are served from `public/`. The content tests check that every referenced skill and asset exists.
+
+## Deployment
+
+Every push to `main` builds a Docker image (nginx serving the static build on port 2025) and publishes it to the GitHub Container Registry:
 
 ```bash
-ng build
+docker pull ghcr.io/sowiemarkus/homepage:latest
+docker run -p 2025:2025 ghcr.io/sowiemarkus/homepage:latest
 ```
-
-Build artifacts are stored in the `dist/` directory.
-
-## Docker Deployment
-
-Run the application in a containerized environment with Nginx:
-
-```bash
-# Build the image
-docker build -t homepage .
-
-# Run the container
-docker run -p 8080:80 homepage
-```
-
-Visit [http://localhost:8080/](http://localhost:8080/) to see your deployed site.
-
-## Resources
-
-- [Angular CLI Documentation](https://angular.dev/tools/cli)
-- [Angular Documentation](https://angular.io/docs)

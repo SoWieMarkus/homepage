@@ -1,0 +1,78 @@
+import { describe, expect, it } from "vitest";
+import { rail, sampleRail, type CameraKey } from "../world/cameraRail";
+import { chapterReveal, storyProgress, TRANSITION } from "./progress";
+
+describe("storyProgress", () => {
+  // 4 chapters of 1000px each, story starts at 800px, viewport 1000px
+  const at = (scrollY: number) => storyProgress(scrollY, 800, 4000, 1000, 4);
+
+  it("starts a chapter when its section reaches the viewport center", () => {
+    expect(at(300)).toBe(0);
+    expect(at(1300)).toBe(1);
+    expect(at(1800)).toBe(1.5);
+  });
+
+  it("clamps to [0, count]", () => {
+    expect(at(0)).toBe(0);
+    expect(at(99_999)).toBe(4);
+  });
+});
+
+describe("chapterReveal", () => {
+  it("shows the first chapter from the start", () => {
+    expect(chapterReveal(0, 0, 4)).toEqual({ value: 1, exiting: false });
+  });
+
+  it("builds a chapter around its start boundary", () => {
+    expect(chapterReveal(1 - TRANSITION, 1, 4).value).toBe(0);
+    expect(chapterReveal(1, 1, 4).value).toBeCloseTo(0.5);
+    expect(chapterReveal(1 + TRANSITION, 1, 4).value).toBe(1);
+  });
+
+  it("dismantles a chapter around its end boundary", () => {
+    const r = chapterReveal(2, 1, 4);
+    expect(r.exiting).toBe(true);
+    expect(r.value).toBeCloseTo(0.5);
+    expect(chapterReveal(2 + TRANSITION, 1, 4).value).toBe(0);
+  });
+
+  it("keeps the last chapter as backdrop", () => {
+    expect(chapterReveal(4, 3, 4).value).toBe(1);
+  });
+
+  it("swaps instantly with reduced motion", () => {
+    expect(chapterReveal(0.99, 1, 4, true).value).toBe(0);
+    expect(chapterReveal(1.01, 1, 4, true).value).toBe(1);
+  });
+});
+
+describe("sampleRail", () => {
+  const keys: CameraKey[] = [
+    { at: 0, position: [0, 0, 0], target: [0, 0, 0], fov: 40 },
+    { at: 1, position: [10, 0, 0], target: [0, 10, 0], fov: 60 },
+  ];
+
+  it("hits keys exactly and clamps outside", () => {
+    expect(sampleRail(keys, -1).position).toEqual([0, 0, 0]);
+    expect(sampleRail(keys, 1).position).toEqual([10, 0, 0]);
+    expect(sampleRail(keys, 5).fov).toBe(60);
+  });
+
+  it("eases between keys", () => {
+    const mid = sampleRail(keys, 0.5);
+    expect(mid.position[0]).toBeCloseTo(5);
+    expect(sampleRail(keys, 0.1).position[0]).toBeLessThan(1);
+  });
+
+  it("snaps with reduced motion", () => {
+    expect(sampleRail(keys, 0.3, true).position).toEqual([0, 0, 0]);
+    expect(sampleRail(keys, 0.7, true).position).toEqual([10, 0, 0]);
+  });
+
+  it("has a sorted rail covering the whole story", () => {
+    const ats = rail.map((k) => k.at);
+    expect(ats).toEqual(ats.toSorted((a, b) => a - b));
+    expect(ats[0]).toBe(0);
+    expect(ats.at(-1)).toBe(4);
+  });
+});

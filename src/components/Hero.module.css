@@ -1,0 +1,43 @@
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100svh;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 96px var(--gutter) 64px;
+}
+
+.coords {
+  color: var(--ink-faint);
+}
+
+.name {
+  font-size: clamp(2.75rem, 9vw, 6rem);
+}
+
+.role {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+.tagline {
+  max-width: 34rem;
+  color: var(--ink-dim);
+  font-size: 1.125rem;
+}
+
+.hint {
+  align-self: flex-start;
+  margin-top: 32px;
+  color: var(--ink-dim);
+  text-decoration: none;
+}
+
+.hint:hover {
+  color: var(--accent);
+}

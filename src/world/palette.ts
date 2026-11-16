@@ -1,0 +1,15 @@
+import { Color } from "three";
+
+/** 3D counterparts of the CSS tokens in styles/tokens.css. */
+export const palette = {
+  background: "#0b1821",
+  /** solid surfaces: pale blueprint paper, lit */
+  surface: "#c9d8e0",
+  surfaceDark: "#5f7a8a",
+  /** wireframe twin lines */
+  wire: "#8fc1dc",
+  grid: "#2a4556",
+  gridMajor: "#3b5f74",
+  accent: "#ff9d3a",
+  accentColor: new Color("#ff9d3a"),
+} as const;

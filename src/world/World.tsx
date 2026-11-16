@@ -1,0 +1,55 @@
+import { Canvas } from "@react-three/fiber";
+import { Component, type ReactNode, useEffect, useRef } from "react";
+import { useStory } from "../story/store";
+import { CameraRig } from "./CameraRig";
+import { BikePlaceholder, GlobePlaceholder, PhonePlaceholder, WindPlaceholder } from "./chapters/Placeholders";
+import { palette } from "./palette";
+import styles from "./World.module.css";
+
+/** The one continuous 3D world behind the story. Lazy-loaded (three.js is big). */
+export default function World() {
+  const quality = useStory((s) => s.quality);
+  const container = useRef<HTMLDivElement>(null);
+
+  // dim the world into a backdrop as the CV scrolls in, without re-rendering
+  useEffect(
+    () =>
+      useStory.subscribe((s) => {
+        if (container.current) container.current.style.opacity = String(1 - 0.85 * s.landing);
+      }),
+    [],
+  );
+
+  return (
+    <WebGLBoundary>
+      <div ref={container} className={styles.world} aria-hidden="true">
+        <Canvas
+          dpr={quality === "low" ? [1, 1.5] : [1, 2]}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          camera={{ fov: 40, near: 0.01, far: 100, position: [0, 0.2, 1.4] }}
+        >
+          <CameraRig />
+          <hemisphereLight args={[palette.surface, palette.background, 1.4]} />
+          <directionalLight position={[3, 5, 4]} intensity={1.6} />
+          <PhonePlaceholder />
+          <BikePlaceholder />
+          <WindPlaceholder />
+          <GlobePlaceholder />
+        </Canvas>
+      </div>
+    </WebGLBoundary>
+  );
+}
+
+/** If WebGL fails, drop the world silently; the story text and CV still work. */
+class WebGLBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}

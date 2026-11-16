@@ -1,0 +1,55 @@
+import { lazy, Suspense, useRef, useState } from "react";
+import { chapters } from "../content/story";
+import { useLang } from "../i18n/LangContext";
+import { hasWebGL } from "./environment";
+import { ProgressRail } from "./ProgressRail";
+import styles from "./Story.module.css";
+import { useStoryScroll } from "./useStoryScroll";
+
+const World = lazy(() => import("../world/World"));
+
+/** The scroll-driven story: chapter texts on the left, the 3D world behind. */
+export function Story() {
+  const { t } = useLang();
+  const story = useRef<HTMLDivElement>(null);
+  const [webgl] = useState(hasWebGL);
+  useStoryScroll(story, "cv");
+
+  return (
+    <>
+      {webgl && (
+        <Suspense fallback={null}>
+          <World />
+        </Suspense>
+      )}
+      <ProgressRail story={story} />
+      <div ref={story} className={styles.story} id="story">
+        {chapters.map((chapter, i) => (
+          <section key={chapter.id} className={styles.chapter} aria-labelledby={`chapter-${chapter.id}`}>
+            <div className={styles.panel}>
+              <p className={`mono ${styles.kicker}`}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <span>{chapter.year}</span>
+              </p>
+              <h2 id={`chapter-${chapter.id}`} className={styles.title}>
+                {t(chapter.title)}
+              </h2>
+              <p className={styles.text}>{t(chapter.text)}</p>
+              {chapter.links.length > 0 && (
+                <ul className={`mono ${styles.links}`}>
+                  {chapter.links.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href} target="_blank" rel="noreferrer">
+                        {link.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}
