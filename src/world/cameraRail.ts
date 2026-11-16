@@ -60,8 +60,11 @@ export function sampleRail(keys: readonly CameraKey[], p: number, snap = false):
  *   android  ~1 unit  · thesis ~4 units · twins ~40 units · cloud ~120 units
  */
 export const rail: CameraKey[] = [
-  { at: 0, position: [0, 0.2, 1.4], target: [0, 0.1, 0], fov: 40 },
-  { at: 0.75, position: [1.2, 0.8, 2.6], target: [0, 0.3, 0], fov: 40 },
+  // android: start inside the display, pull back until the apps are readable
+  // (camera sits left of the phone so the display clears the hero text)
+  { at: 0, position: [-0.17, 0.235, 0.62], target: [-0.17, 0.235, 0], fov: 40 },
+  { at: 0.42, position: [0, 0.02, 2.05], target: [0, -0.02, 0], fov: 40 },
+  { at: 0.75, position: [0.42, 0.12, 2.1], target: [0, -0.02, 0], fov: 40 },
   { at: 1.15, position: [3, 2, 6.5], target: [0, 1, 0], fov: 42 },
   { at: 1.8, position: [-4, 2.6, 7], target: [0, 1.2, 0], fov: 42 },
   { at: 2.15, position: [30, 22, 60], target: [0, 6, 0], fov: 45 },

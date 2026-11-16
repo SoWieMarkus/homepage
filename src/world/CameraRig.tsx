@@ -4,6 +4,9 @@ import { type PerspectiveCamera, Vector3 } from "three";
 import { storyNow } from "../story/store";
 import { rail, sampleRail } from "./cameraRail";
 
+/** Fraction of the screen width the scene moves right on desktop. */
+const SCENE_SHIFT = 0.13;
+
 /** Drives the camera along the rail from the scroll progress, with damping. */
 export function CameraRig() {
   const target = useRef(new Vector3());
@@ -30,10 +33,20 @@ export function CameraRig() {
     const fov = camera.fov + (pose.fov - camera.fov) * k;
     const near = distance / 200;
     const far = distance * 40;
-    if (Math.abs(camera.fov - fov) > 1e-3 || Math.abs(camera.near - near) > near * 0.05) {
+    // on wide screens the text column sits left, so shift the scene right
+    const { width, height } = state.size;
+    const aspect = width / height;
+    const shift = width >= 768 ? SCENE_SHIFT : 0;
+    const filmOffset = -shift * 2 * camera.filmGauge * Math.tan((fov * Math.PI) / 360) * Math.max(aspect, 1);
+    if (
+      Math.abs(camera.fov - fov) > 1e-3 ||
+      Math.abs(camera.near - near) > near * 0.05 ||
+      Math.abs(camera.filmOffset - filmOffset) > 1e-3
+    ) {
       camera.fov = fov;
       camera.near = near;
       camera.far = far;
+      camera.filmOffset = filmOffset;
       camera.updateProjectionMatrix();
     }
   });

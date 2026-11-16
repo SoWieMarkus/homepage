@@ -1,4 +1,3 @@
-import { RoundedBox } from "@react-three/drei";
 import { Dimension } from "../annotations/Dimension";
 import { Label } from "../annotations/Label";
 import { palette } from "../palette";
@@ -6,36 +5,9 @@ import { Twin } from "../scan/Twin";
 import { useChapterReveal } from "./useChapterReveal";
 
 // Stage 2 stand-ins at the scale of the real scenes, to tune camera and scan.
-// Each chapter replaces its placeholder with the real scene in stages 3-6.
+// Each chapter replaces its placeholder with the real scene in stages 4-6.
 
 const Surface = () => <meshStandardMaterial color={palette.surface} roughness={0.75} metalness={0.05} />;
-
-export function PhonePlaceholder() {
-  const reveal = useChapterReveal(0);
-  return (
-    <group>
-      <Twin reveal={reveal}>
-        <RoundedBox args={[0.5, 1, 0.06]} radius={0.05} smoothness={3}>
-          <Surface />
-        </RoundedBox>
-        <mesh position={[0, 0, 0.031]}>
-          <planeGeometry args={[0.44, 0.9]} />
-          <meshStandardMaterial color={palette.background} roughness={0.3} />
-        </mesh>
-      </Twin>
-      <Dimension
-        from={[-0.25, -0.58, 0]}
-        to={[0.25, -0.58, 0]}
-        tick={[0, 1, 0]}
-        label="71 mm"
-        reveal={reveal}
-      />
-      <Label position={[0.3, 0.4, 0]} reveal={reveal}>
-        x 0.000 · y 0.000 · z 0.000
-      </Label>
-    </group>
-  );
-}
 
 export function BikePlaceholder() {
   const reveal = useChapterReveal(1);

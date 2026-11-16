@@ -3,12 +3,8 @@ import { Component, type ReactNode, useEffect, useRef } from "react";
 import { useStory } from "../story/store";
 import { LabelLayer, LabelProjector } from "./annotations/Label";
 import { CameraRig } from "./CameraRig";
-import {
-  BikePlaceholder,
-  GlobePlaceholder,
-  PhonePlaceholder,
-  WindPlaceholder,
-} from "./chapters/Placeholders";
+import { BikePlaceholder, GlobePlaceholder, WindPlaceholder } from "./chapters/Placeholders";
+import { PhoneChapter } from "./chapters/phone/PhoneChapter";
 import { palette } from "./palette";
 import styles from "./World.module.css";
 
@@ -18,13 +14,14 @@ export default function World() {
   const container = useRef<HTMLDivElement>(null);
 
   // dim the world into a backdrop as the CV scrolls in, without re-rendering
-  useEffect(
-    () =>
-      useStory.subscribe((s) => {
-        if (container.current) container.current.style.opacity = String(1 - 0.85 * s.landing);
-      }),
-    [],
-  );
+  useEffect(() => {
+    const dim = (landing: number) => {
+      if (container.current) container.current.style.opacity = String(1 - 0.85 * landing);
+    };
+    // this component loads lazily, so apply the state it may have missed
+    dim(useStory.getState().landing);
+    return useStory.subscribe((s) => dim(s.landing));
+  }, []);
 
   return (
     <WebGLBoundary>
@@ -38,7 +35,7 @@ export default function World() {
           <LabelProjector />
           <hemisphereLight args={[palette.surface, palette.background, 1.4]} />
           <directionalLight position={[3, 5, 4]} intensity={1.6} />
-          <PhonePlaceholder />
+          <PhoneChapter />
           <BikePlaceholder />
           <WindPlaceholder />
           <GlobePlaceholder />
