@@ -2,29 +2,30 @@ import Lenis from "lenis";
 import { type RefObject, useEffect } from "react";
 import { chapterWeights } from "../content/story";
 import { detectQuality, reducedMotionQuery } from "./environment";
-import { clamp01, storyOffset, storyProgress } from "./progress";
+import { clamp01, storyProgress } from "./progress";
+import { startStepper } from "./stepper";
 import { storyNow } from "./store";
 
-let lenis: Lenis | null = null;
-
-/** Scroll to a document position, smoothly unless the user prefers reduced motion. */
-export function scrollToY(y: number) {
-  if (lenis) lenis.scrollTo(y, { duration: 1.6 });
-  else window.scrollTo({ top: y });
-}
-
 /**
- * Smooth scrolling (Lenis) plus the scroll → story progress mapping.
- * `story` wraps the chapter sections, `cv` is where the story lands.
+ * Smooth scrolling (Lenis), checkpoint stepping and the scroll → story
+ * progress mapping. `story` wraps the chapter sections, `cv` is where the
+ * story lands.
  */
 export function useStoryScroll(story: RefObject<HTMLElement | null>, cvId: string) {
   useEffect(() => {
     const { setScroll, setEnvironment } = storyNow();
     const query = reducedMotionQuery();
+    let lenis: Lenis | null = null;
+    let stopStepper = () => {};
 
     const setup = () => {
+      stopStepper();
       lenis?.destroy();
-      lenis = query.matches ? null : new Lenis({ autoRaf: true, anchors: { offset: -56 } });
+      // "both": Shift + wheel arrives as deltaX on Windows and still scrolls freely
+      lenis = query.matches
+        ? null
+        : new Lenis({ autoRaf: true, anchors: { offset: -56 }, gestureOrientation: "both" });
+      stopStepper = startStepper({ story: () => story.current, cvId, lenis });
       setEnvironment(query.matches, detectQuality());
     };
 
@@ -47,19 +48,8 @@ export function useStoryScroll(story: RefObject<HTMLElement | null>, cvId: strin
       query.removeEventListener("change", setup);
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      stopStepper();
       lenis?.destroy();
-      lenis = null;
     };
   }, [story, cvId]);
-}
-
-/** Document Y at which chapter `index` sits nicely in view. */
-export function chapterScrollY(story: HTMLElement, index: number): number {
-  const rect = story.getBoundingClientRect();
-  return (
-    rect.top +
-    window.scrollY +
-    storyOffset(index + 0.3, chapterWeights) * rect.height -
-    window.innerHeight / 2
-  );
 }
