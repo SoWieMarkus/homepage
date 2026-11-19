@@ -42,7 +42,7 @@ export function Story() {
           <World />
         </Suspense>
       )}
-      <ProgressRail story={story} />
+      <ProgressRail />
       <div ref={story} className={styles.story} id="story">
         {chapters.map((chapter, i) => (
           <section
