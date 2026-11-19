@@ -24,7 +24,9 @@ describe("wind farm → data hall", () => {
     const hall = hallPoint(0, 0, 0);
     for (let i = 0; i < count; i += 11) {
       const from = at(data.source, i);
-      expect(Math.min(...sites.map((s) => s.distanceTo(from)))).toBeLessThan(TURBINE.hub + TURBINE.rotor + 10);
+      expect(Math.min(...sites.map((s) => s.distanceTo(from)))).toBeLessThan(
+        TURBINE.hub + TURBINE.rotor + 10,
+      );
       expect(at(data.dest, i).distanceTo(hall)).toBeLessThan(Math.hypot(HALL.width, HALL.depth) / 2);
     }
   });
