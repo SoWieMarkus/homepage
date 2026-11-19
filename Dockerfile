@@ -1,7 +1,7 @@
 FROM node:26.13.1-alpine AS build
 WORKDIR /homepage
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --ignore-scripts
 COPY . .
 ARG BUILD_REV=local
 ARG SITE_URL=

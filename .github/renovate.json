@@ -1,6 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "group:allNonMajor"],
+  "extends": [
+    "config:recommended",
+    "group:allNonMajor",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests"
+  ],
   "assignees": ["SoWieMarkus"],
   "schedule": ["before 8am on friday"],
   "semanticCommits": "disabled",
@@ -10,6 +15,11 @@
   "automergeType": "pr",
   "automergeStrategy": "squash",
   "platformAutomerge": true,
+  "minimumReleaseAge": "30 days",
+  "internalChecksFilter": "strict",
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": null
+  },
   "packageRules": [
     {
       "description": "three and its React bindings move together; @types/three tracks three's version",
