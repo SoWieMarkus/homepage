@@ -1,25 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "group:allNonMajor",
-    "helpers:pinGitHubActionDigests",
-    "docker:pinDigests"
-  ],
-  "assignees": ["SoWieMarkus"],
-  "schedule": ["before 8am on friday"],
-  "semanticCommits": "disabled",
-  "commitMessageAction": "Renovate: Update",
-  "rangeStrategy": "bump",
-  "automerge": true,
-  "automergeType": "pr",
-  "automergeStrategy": "squash",
-  "platformAutomerge": true,
-  "minimumReleaseAge": "30 days",
-  "internalChecksFilter": "strict",
-  "vulnerabilityAlerts": {
-    "minimumReleaseAge": null
-  },
+  "extends": ["github>SoWieMarkus/SoWieMarkus//renovate/default"],
   "packageRules": [
     {
       "description": "three and its React bindings move together; @types/three tracks three's version",
