@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 3.5 41 41" fill="none" stroke-linejoin="round">
+  <!-- battery container seen from the front, its modules lit by state -->
+  <rect x="6" y="11" width="33" height="26" rx="3" stroke="#cfe3ea" stroke-width="2.5"/>
+  <rect x="39" y="19" width="4" height="10" rx="1.5" fill="#cfe3ea"/>
+  <rect x="10" y="15" width="7" height="8" rx="1" fill="#5ee39a"/>
+  <rect x="19" y="15" width="7" height="8" rx="1" fill="#5ee39a"/>
+  <rect x="28" y="15" width="7" height="8" rx="1" fill="#ffb648"/>
+  <rect x="10" y="25" width="7" height="8" rx="1" fill="#5ee39a"/>
+  <rect x="19" y="25" width="7" height="8" rx="1" fill="#ff5a48"/>
+  <rect x="28" y="25" width="7" height="8" rx="1" fill="#5ee39a"/>
+</svg>

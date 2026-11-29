@@ -3,7 +3,7 @@
 .hero {
   position: relative;
   z-index: 1;
-  /* one screen: a small scroll already starts the ride (director FIRST_EXIT) */
+  /* one screen; scrolling on starts the phone's flight to the bike */
   min-height: 100svh;
   max-width: var(--content);
   margin: 0 auto;
@@ -20,18 +20,6 @@
   max-width: min(34rem, 50%);
   padding: 96px 0 64px;
   pointer-events: auto;
-}
-
-.text {
-  transition:
-    opacity 0.45s var(--ease),
-    transform 0.6s var(--ease);
-}
-
-.text[data-away] {
-  opacity: 0;
-  transform: translateY(-24px);
-  pointer-events: none;
 }
 
 .head {
@@ -58,6 +46,22 @@
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+.tagline {
+  max-width: 30rem;
+  color: var(--ink-dim);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 30rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .links {
@@ -105,18 +109,6 @@
   }
 
   .text {
-    transition:
-      opacity 0.45s var(--ease),
-      transform 0.6s var(--ease);
-  }
-
-  .text[data-away] {
-    opacity: 0;
-    transform: translateY(-24px);
-    pointer-events: none;
-  }
-
-  .text {
     align-items: center;
     text-align: center;
   }
@@ -139,6 +131,15 @@
   .role {
     font-size: 0.85rem;
     text-wrap: balance;
+  }
+
+  .tagline {
+    font-size: 0.875rem;
+    text-wrap: balance;
+  }
+
+  .skills {
+    justify-content: center;
   }
 
   .links {

@@ -1,3 +1,4 @@
+import type { SkillId } from "./skills";
 import type { EducationEntry, Localized, Project, WorkEntry } from "./types";
 
 // Drafted texts: Markus reviews and corrects them before launch.
@@ -9,6 +10,22 @@ export const profile = {
   name: "Markus Wieland",
   picture: "/images/profile-picture.jpeg",
   role: "Cloud Native Developer @ SAP Cloud Infrastructure",
+  tagline: {
+    de: "Ich baue am liebsten Dinge, die Leute wirklich benutzen. Angefangen hat das mit Android-Apps, die ich mir selbst beigebracht habe, heute ist es Cloud-Infrastruktur bei SAP.",
+    en: "I like building things people actually use. It started with Android apps I taught myself to write, and today it is cloud infrastructure at SAP.",
+  } satisfies Localized,
+  /** The handful of skills shown on the opening screen. */
+  skills: [
+    "kubernetes",
+    "go",
+    "kotlin",
+    "android-studio",
+    "react",
+    "java",
+    "python",
+    "openstack",
+    "typescript",
+  ] satisfies SkillId[],
   socials: {
     email: "markus.u.wieland@gmail.com",
     github: "https://github.com/SoWieMarkus",
@@ -19,14 +36,14 @@ export const profile = {
 export const work: WorkEntry[] = [
   {
     id: "sap",
-    role: { de: "Software Engineer", en: "Software Engineer" },
+    role: { de: "Cloud Native Developer", en: "Cloud Native Developer" },
     company: "SAP Cloud Infrastructure",
     location: berlin,
     start: "2025-05",
     skills: ["go", "kubernetes", "openstack", "docker", "postgresql"],
     description: {
-      de: "Mitarbeit an der Referenzarchitektur für eine souveräne europäische Cloud. Im Team von Cortex, dem Scheduler, der anhand von Metriken und harten Bedingungen entscheidet, wo im Rechenzentrum VMs und Storage landen. Mein Schwerpunkt: Usage Reporting mit Prometheus-Metriken und Perses-Dashboards.",
-      en: "Working on the reference architecture for a sovereign European cloud. Part of the team behind Cortex, the scheduler that decides where VMs and storage land in a data center based on metrics and hard constraints. My focus: usage reporting with Prometheus metrics and Perses dashboards.",
+      de: "Entwicklung an Cortex, einem Scheduling-Service für eine souveräne europäische Open-Source-Cloud (EU-Projekt), der entscheidet, wo VMs im Rechenzentrum landen, umgesetzt mit Kubernetes-Operatoren. Dazu eine Lösung, die die Auslastung der Rechenzentren sichtbar macht, mit Dashboards im Open-Source-Tool Perses, zu dem ich auch beitrage.",
+      en: "Working on Cortex, a scheduling service for a sovereign European open-source cloud (an EU project) that decides where VMs land in the data center, built with Kubernetes operators. Plus a solution that shows how busy the data centers are, with dashboards in the open-source tool Perses, which I also contribute to.",
     },
   },
   {
@@ -48,8 +65,8 @@ export const work: WorkEntry[] = [
       "playwright",
     ],
     description: {
-      de: "Digitale Zwillinge für Windparks, Solaranlagen und Batteriespeicher im Browser, gebaut mit Three.js. Dazu Backends, Datenmodelle und ein Electron-Tool für automatisierte Tests.",
-      en: "Browser-based digital twins of wind farms, solar plants and battery storage, built with Three.js. Plus backends, data models and an Electron tool for automated testing.",
+      de: "Als Lead maßgeblich an Planung und Umsetzung digitaler Zwillinge für Wind- und Solarparks und Batteriespeicher beteiligt, vom Backend bis zur 3D-Ansicht mit Three.js. Daneben ein Electron-Tool für automatisierte Tests.",
+      en: "As lead, played a key part in planning and building digital twins of wind and solar parks and battery storage, from the backend to the 3D view in Three.js. On the side, an Electron tool for automated testing.",
     },
   },
   {
@@ -61,8 +78,8 @@ export const work: WorkEntry[] = [
     end: "2023-09",
     skills: ["flutter", "dart", "python", "docker"],
     description: {
-      de: "Entwicklung an der PrioBike-App, die Radfahrenden in Hamburg Ampelphasen und Geschwindigkeitsempfehlungen anzeigt.",
-      en: "Worked on the PrioBike app, which shows cyclists in Hamburg upcoming traffic light phases and speed recommendations.",
+      de: "Mitentwicklung der PrioBike-App für Radfahrende in Hamburg, unter anderem die Vorberechnung von Kartendaten.",
+      en: "Helped develop the PrioBike app for cyclists in Hamburg, including precomputing its map data.",
     },
   },
   {
@@ -74,8 +91,8 @@ export const work: WorkEntry[] = [
     end: "2023-12",
     skills: ["angular", "typescript", "nodejs", "threejs", "d3", "php"],
     description: {
-      de: "Von Anfang an dabei, als sich die Firma aus dem Fraunhofer-Umfeld ausgegründet hat. Web-Visualisierungen für Messdaten mit D3.js und erste 3D-Ansichten mit Three.js.",
-      en: "Joined as the company spun off from Fraunhofer. Web visualizations for measurement data with D3.js and first 3D views with Three.js.",
+      de: "Visualisierungen für Messdaten jeglicher Art im Browser, mit D3.js und später Three.js. else42 ist aus dem Fraunhofer-Umfeld entstanden.",
+      en: "Browser visualizations for all kinds of measurement data, with D3.js and later Three.js. else42 grew out of the Fraunhofer environment.",
     },
   },
   {
@@ -87,8 +104,8 @@ export const work: WorkEntry[] = [
     end: "2021-03",
     skills: ["java", "php", "selenium", "mysql"],
     description: {
-      de: "Tools zur Erfassung und Visualisierung von Messdaten, dazu Testautomatisierung mit Selenium.",
-      en: "Tools for collecting and visualizing measurement data, plus test automation with Selenium.",
+      de: "Interne Tools zur Messdatenverarbeitung getestet, dokumentiert und erweitert.",
+      en: "Tested, documented and extended internal tools for processing measurement data.",
     },
   },
 ];
@@ -134,8 +151,8 @@ export const projects: Project[] = [
     skills: ["go", "kubernetes", "openstack", "postgresql", "docker"],
     chapter: "cloud",
     description: {
-      de: "Scheduler für die souveräne Cloud: platziert VMs und Storage anhand von Live-Metriken, harten Bedingungen und Reservierungen.",
-      en: "Scheduler for the sovereign cloud: places VMs and storage based on live metrics, hard constraints and reservations.",
+      de: "Scheduler für Cloud-Infrastruktur. Er entscheidet anhand des aktuellen Zustands im Rechenzentrum, wo VMs und Reservierungen landen. Open Source, Teil von CobaltCore und der Apeiro Reference Architecture.",
+      en: "A scheduler for cloud infrastructure. It decides where VMs and reservations land, based on the current state of the data center. Open source, part of CobaltCore and the Apeiro Reference Architecture.",
     },
   },
   {
@@ -144,13 +161,14 @@ export const projects: Project[] = [
     kind: { de: "Kundenprojekt", en: "Client project" },
     start: "2025-03",
     end: "2025-04",
-    thumbnail: "/images/batteryvision3d.jpeg",
+    thumbnail: "/images/batteryvision3d.svg",
+    screenshots: ["/images/batteryvision3d.jpeg"],
     url: "https://www.linkedin.com/posts/else42-gmbh_accure-datavisualization-batteryanalytics-activity-7328739288773193728-L9yQ",
     skills: ["threejs", "react", "typescript"],
     chapter: "twins",
     description: {
-      de: "3D-Zwilling eines Batteriespeichers, der Zustandsdaten einzelner Module direkt am Modell zeigt.",
-      en: "3D twin of a battery storage system that shows the state of individual modules right on the model.",
+      de: "Ein Batteriespeicher als 3D-Modell im Browser. Die Messdaten jedes Moduls hängen direkt am Modell, so sieht man auf einen Blick, wo etwas nicht stimmt.",
+      en: "A battery storage system as a 3D model in the browser. Each module's measurements sit right on the model, so you can see at a glance where something is off.",
     },
   },
   {
@@ -159,26 +177,14 @@ export const projects: Project[] = [
     kind: { de: "Kundenprojekt", en: "Client project" },
     start: "2023-10",
     end: "2024-12",
-    thumbnail: "/images/windsight3d.jpg",
+    thumbnail: "/images/windsight3d.svg",
     url: "https://www.linkedin.com/posts/iqony-solutions_windpark-effizienz-transparenz-activity-7244620396954550272-hlL1",
+    screenshots: ["/images/screenshots/windsight3d.gif"],
     skills: ["threejs", "angular", "typescript", "postgresql", "nodejs", "express"],
     chapter: "twins",
     description: {
-      de: "Digitaler Zwilling ganzer Windparks: Turbinen, Gelände und Betriebsdaten in einer 3D-Ansicht im Browser.",
-      en: "Digital twin of entire wind farms: turbines, terrain and operating data in one 3D view in the browser.",
-    },
-  },
-  {
-    id: "testweasel",
-    title: "TestWeasel",
-    kind: { de: "Internes Tool", en: "Internal tool" },
-    start: "2024-11",
-    end: "2025-04",
-    thumbnail: "/images/testweasel.png",
-    skills: ["electron", "angular", "typescript", "nodejs"],
-    description: {
-      de: "Desktop-App, mit der man Testfälle für Weboberflächen aufnimmt, verwaltet und automatisiert abspielt.",
-      en: "Desktop app for recording, managing and replaying test cases for web interfaces.",
+      de: "Windparks als digitaler Zwilling: Turbinen, Gelände und Betriebsdaten in einer 3D-Ansicht im Browser. Ich war als Lead an Planung und Umsetzung beteiligt.",
+      en: "Wind farms as a digital twin: turbines, terrain and operating data in one 3D view in the browser. I was involved in planning and building it as lead.",
     },
   },
   {
@@ -189,23 +195,30 @@ export const projects: Project[] = [
     thumbnail: "/images/wheelgpt.jpeg",
     repository: "https://github.com/SoWieMarkus/wheelgpt",
     url: "https://wheelgpt.dev",
-    skills: ["typescript", "nodejs", "express", "prisma", "sqlite", "angular"],
+    screenshots: ["/images/screenshots/wheelgpt-1.webp"],
+    skills: ["go", "react", "typescript", "sqlite"],
     description: {
-      de: "Twitch-Bot für Trackmania-Streams mit Web-Dashboard für Streamer.",
-      en: "Twitch bot for Trackmania streams with a web dashboard for streamers.",
+      de: "Ein Twitch-Bot für Trackmania, ursprünglich für den Streamer GranaDyy gebaut und heute bei rund 30 Streamern im Einsatz. Zuschauer raten die nächste Bestzeit, ein Openplanet-Plugin liefert die Spieldaten live, und jeder Kanal hat ein eigenes Leaderboard.",
+      en: "A Twitch bot for Trackmania, originally built for the streamer GranaDyy and now used by around 30 streamers. Viewers guess the next personal best, an Openplanet plugin sends the game data live, and every channel gets its own leaderboard.",
     },
   },
   {
     id: "schmubble",
     title: "Schmubble",
     kind: { de: "Side Project", en: "Side project" },
-    start: "2024-01",
-    thumbnail: "/default.jpg",
-    skills: ["typescript"],
-    draft: true, // TODO(markus): repo link, dates and stack
+    start: "2024-12",
+    thumbnail: "/images/schmubble.svg",
+    screenshots: [
+      "/images/screenshots/schmubble-game.webp",
+      "/images/screenshots/schmubble-levels.webp",
+      "/images/screenshots/schmubble-daily.webp",
+    ],
+    skills: ["go", "kotlin", "react", "typescript", "threejs", "android-studio"],
+    repository: "https://github.com/SoWieMarkus/schmubble",
+    url: "https://schmubble.sowiemark.us",
     description: {
-      de: "Ein Scrabble-Klon für den Browser.",
-      en: "A Scrabble clone for the browser.",
+      de: "Ein Wortspiel für 2 bis 4 Leute, mit Freunden und Bots, asynchron im Browser und als Multiplatform-App für Android und iOS. Dazu Einzelspieler-Level, eine tägliche Challenge und freischaltbare Spielstein-Skins.",
+      en: "A word game for 2 to 4 players, with friends and bots, played asynchronously in the browser and as a multiplatform app for Android and iOS. Plus single-player levels, a daily challenge and unlockable tile skins.",
     },
   },
   {
@@ -216,11 +229,12 @@ export const projects: Project[] = [
     end: "2023-12",
     thumbnail: "/icons/tud.svg",
     repository: "https://github.com/SoWieMarkus/diploma-thesis",
-    skills: ["python", "pytorch", "tensorflow", "threejs", "angular", "typescript"],
+    screenshots: ["/images/screenshots/thesis-viewer.webp", "/images/screenshots/thesis-labeling.webp"],
+    skills: ["python", "pytorch", "react", "threejs", "typescript"],
     chapter: "thesis",
     description: {
-      de: "Schaut die Person aufs Handy am Lenker? Face Landmarks und Gaze Estimation, ausgewertet in einer 3D-Szene.",
-      en: "Is the rider looking at the phone on the handlebar? Face landmarks and gaze estimation, evaluated in a 3D scene.",
+      de: "Erkennt über die Frontkamera eines Smartphones am Lenker, wann Radfahrende aufs Display schauen, mit Face Landmarks, Kopfhaltung und Gaze Estimation. Dazu Viewer und Labeling-Tool im Browser.",
+      en: "Uses the front camera of a handlebar-mounted smartphone to detect when cyclists look at the display, with face landmarks, head pose and gaze estimation. Plus a viewer and labeling tool in the browser.",
     },
   },
   {
@@ -230,13 +244,14 @@ export const projects: Project[] = [
     start: "2022-04",
     end: "2023-11",
     thumbnail: "/images/priobike.png",
+    screenshots: ["/images/priobike-ride.webp"],
     repository: "https://github.com/priobike",
     url: "https://verkehrslage.vkw.tu-dresden.de/de/forschung-1/projekt-priobike-hh-nachhaltigkeit-und-digitalisierung-des-radverkehrs",
     skills: ["flutter", "dart", "python", "docker"],
     chapter: "thesis",
     description: {
-      de: "App für den Radverkehr in Hamburg: Ampelprognosen und Geschwindigkeitsempfehlungen für die grüne Welle.",
-      en: "App for cycling in Hamburg: traffic light predictions and speed advice to catch the green wave.",
+      de: "App für Radfahrende in Hamburg. Sie sagt voraus, wann die nächste Ampel grün wird, und empfiehlt das passende Tempo. Ich habe an der App mitentwickelt und unter anderem Kartendaten vorberechnet.",
+      en: "An app for cyclists in Hamburg. It predicts when the next light turns green and suggests the speed to catch it. I helped develop the app and, among other things, precomputed its map data.",
     },
   },
   {
@@ -246,11 +261,12 @@ export const projects: Project[] = [
     start: "2022-01",
     thumbnail: "/images/pushy-island.png",
     repository: "https://github.com/SoWieMarkus/pushy-island-android",
-    skills: ["android-studio", "java"],
+    screenshots: ["/images/screenshots/pushy-logic_gates.webp"],
+    skills: ["kotlin", "android-studio", "react", "typescript"],
     chapter: "android",
     description: {
-      de: "Puzzle-Spiel, bei dem man Blöcke über eine Insel schiebt. Spiellogik komplett selbst gebaut.",
-      en: "Puzzle game about pushing blocks across an island. Game logic built from scratch.",
+      de: "Ein Android-Remake des Lernwerkstatt-Klassikers mit allen Original-Levels und neuen Logik-Rätseln aus Hebeln, Gattern und Lampen. Dazu ein Level-Editor, dessen Level man als Code teilen kann.",
+      en: "An Android remake of the Lernwerkstatt classic with all the original levels and new logic puzzles made of levers, gates and lamps. Plus a level editor whose levels you can share as a code.",
     },
   },
   {
@@ -261,11 +277,13 @@ export const projects: Project[] = [
     end: "2024-09",
     thumbnail: "/images/cotd.png",
     repository: "https://github.com/SoWieMarkus/trackmania-cotd-app",
+    url: "https://play.google.com/store/apps/details?id=markus.wieland.unofficalcupoftheleaderboard",
+    screenshots: ["/images/screenshots/cotd-1.webp", "/images/screenshots/cotd-2.webp"],
     skills: ["android-studio", "java"],
     chapter: "android",
     description: {
-      de: "Ergebnisse und Ranglisten des täglichen Trackmania „Cup of the Day“ auf dem Handy.",
-      en: "Results and leaderboards of Trackmania's daily Cup of the Day on your phone.",
+      de: "Ranglisten und Statistiken zum täglichen Cup of the Day in Trackmania als App. Inzwischen eingestellt, weil trackmania.io das heute zentral anbietet.",
+      en: "Leaderboards and stats for Trackmania's daily Cup of the Day as an app. Now discontinued, since trackmania.io offers this centrally today.",
     },
   },
   {
@@ -276,11 +294,16 @@ export const projects: Project[] = [
     thumbnail: "/images/dvb.png",
     repository: "https://github.com/SoWieMarkus/dvb-fahrplan",
     url: "https://play.google.com/store/apps/details?id=markus.wieland.dvbfahrplan",
-    skills: ["android-studio", "java"],
+    screenshots: [
+      "/images/screenshots/dvb-2-departures.webp",
+      "/images/screenshots/dvb-3-connections.webp",
+      "/images/screenshots/dvb-5-trip.webp",
+    ],
+    skills: ["kotlin", "android-studio"],
     chapter: "android",
     description: {
-      de: "Abfahrtsmonitor für Busse und Bahnen in Dresden.",
-      en: "Departure board for buses and trams in Dresden.",
+      de: "Live-Abfahrten und Verbindungen für Busse, Bahnen und Fähren in Dresden und im ganzen VVO. Über 10.000 Downloads im Play Store.",
+      en: "Live departures and connections for buses, trams, trains and ferries in Dresden and the whole VVO area. Over 10,000 downloads on the Play Store.",
     },
   },
 ];

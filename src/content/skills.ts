@@ -11,6 +11,7 @@ export const skills = {
   typescript: s("TypeScript", "typescript", "language"),
   javascript: s("JavaScript", "javascript", "language"),
   go: s("Go", "go", "language"),
+  kotlin: s("Kotlin", "kotlin", "language"),
   python: s("Python", "python", "language"),
   dart: s("Dart", "dart", "language"),
   php: s("PHP", "php", "language"),
@@ -55,13 +56,3 @@ export const skills = {
 export type SkillId = keyof typeof skills;
 
 export const isSkillId = (id: string): id is SkillId => id in skills;
-
-export const categoryOrder: SkillCategory[] = [
-  "language",
-  "frontend",
-  "backend",
-  "data",
-  "infra",
-  "mobile",
-  "testing",
-];

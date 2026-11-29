@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.5 2 42 42" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- wind turbine: tapered tower, three blades, a gust of wind -->
+  <path d="M22.6 20 L21 44 H27 L25.4 20 Z" fill="#cfe3ea"/>
+  <g fill="#cfe3ea">
+    <path d="M24 18 C22.6 13 22.8 7 24 3 C25.2 7 25.4 13 24 18 Z"/>
+    <path d="M24 18 C22.6 13 22.8 7 24 3 C25.2 7 25.4 13 24 18 Z" transform="rotate(120 24 18)"/>
+    <path d="M24 18 C22.6 13 22.8 7 24 3 C25.2 7 25.4 13 24 18 Z" transform="rotate(240 24 18)"/>
+  </g>
+  <circle cx="24" cy="18" r="2.4" fill="#0f1a20" stroke="#cfe3ea" stroke-width="1.6"/>
+  <path d="M33 30 h9 M35 35 h7 M31 40 h8" stroke="#5ec8e3" stroke-width="2.2"/>
+</svg>
