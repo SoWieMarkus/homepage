@@ -17,3 +17,8 @@ export function byRecency<T extends { start: string; end?: string }>(a: T, b: T)
   const endB = b.end ?? "9999";
   return endB.localeCompare(endA) || b.start.localeCompare(a.start);
 }
+
+/** Newest start first. */
+export function byStart<T extends { start: string }>(a: T, b: T): number {
+  return b.start.localeCompare(a.start);
+}

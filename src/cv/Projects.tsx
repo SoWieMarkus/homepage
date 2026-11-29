@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { SectionTitle } from "../components/SectionTitle";
 import { visibleProjects } from "../content/cv";
-import { byRecency, formatRange } from "../content/dates";
+import { byStart, formatRange } from "../content/dates";
 import { ui } from "../content/ui";
 import { useLang } from "../i18n/LangContext";
 import styles from "./Projects.module.css";
@@ -9,7 +9,7 @@ import { TechChip } from "./TechChip";
 
 export function Projects() {
   const { t, lang } = useLang();
-  const projects = useMemo(() => visibleProjects.toSorted(byRecency), []);
+  const projects = useMemo(() => visibleProjects.toSorted(byStart), []);
 
   return (
     <section className={styles.section} aria-labelledby="projects">
