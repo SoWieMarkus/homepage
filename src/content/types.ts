@@ -21,7 +21,10 @@ export interface Project {
   description: Localized;
   start: string;
   end?: string;
+  /** Small square icon next to the title. */
   thumbnail: string;
+  /** Optional screenshots, shown as a small strip under the description. */
+  screenshots?: string[];
   repository?: string;
   url?: string;
   skills: string[];

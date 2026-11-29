@@ -13,21 +13,8 @@ export const ui = {
   education: { de: "Ausbildung", en: "Education" },
   projects: { de: "Projekte", en: "Projects" },
   stack: { de: "Technologien", en: "Technologies" },
-  stackHint: {
-    de: "Klick auf eine Technologie hebt die passenden Projekte hervor.",
-    en: "Click a technology to highlight the projects that use it.",
-  },
-  clearFilter: { de: "Auswahl aufheben", en: "Clear selection" },
   today: { de: "heute", en: "today" },
   code: { de: "Code", en: "Code" },
   visit: { de: "Ansehen", en: "Visit" },
-  category: {
-    language: { de: "Sprachen", en: "Languages" },
-    frontend: { de: "Frontend & 3D", en: "Frontend & 3D" },
-    backend: { de: "Backend", en: "Backend" },
-    data: { de: "Daten & ML", en: "Data & ML" },
-    infra: { de: "Infrastruktur", en: "Infrastructure" },
-    mobile: { de: "Mobile", en: "Mobile" },
-    testing: { de: "Testing", en: "Testing" },
-  },
+  screenshot: { de: "Screenshot", en: "Screenshot" },
 } satisfies Record<string, Localized | Record<string, Localized>>;

@@ -2,67 +2,6 @@
   padding-block: 96px;
 }
 
-.stack {
-  margin-bottom: 48px;
-  padding: 20px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg-raised);
-}
-
-.stackHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 16px;
-  margin-bottom: 16px;
-}
-
-.stackHead h3 {
-  color: var(--accent);
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
-.hint {
-  flex: 1;
-  color: var(--ink-faint);
-  font-size: 0.875rem;
-}
-
-.clear {
-  padding: 2px 8px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: none;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.groups {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-}
-
-.group {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: 12px;
-  align-items: start;
-}
-
-.group dt {
-  padding-top: 4px;
-  color: var(--ink-faint);
-}
-
-.group dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
@@ -78,9 +17,6 @@
   flex-direction: column;
   border: 1px solid var(--line-strong);
   background: var(--bg-raised);
-  transition:
-    opacity 0.25s var(--ease),
-    border-color 0.25s var(--ease);
 }
 
 /* drafting corner marks */
@@ -107,36 +43,63 @@
   border-width: 0 1px 1px 0;
 }
 
-.match {
-  border-color: var(--accent);
+/* a small icon beside the title, not a picture of the project */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.match::before,
-.match::after {
-  border-color: var(--accent);
+.headText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-.dim {
-  opacity: 0.32;
-}
-
-.thumb {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
+.icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--bg-sunken);
-}
-
-.thumb img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  filter: saturate(0.85);
 }
 
-.thumb img.contain {
+.icon.contain {
   object-fit: contain;
-  padding: 24px;
+  padding: 6px;
+}
+
+/* optional screenshots: a small strip, full size in a new tab */
+.shots {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.shots a {
+  display: block;
+}
+
+.shots img {
+  display: block;
+  height: 72px;
+  width: auto;
+  max-width: 160px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  object-fit: cover;
+  transition: border-color 0.2s var(--ease);
+}
+
+.shots a:hover img {
+  border-color: var(--accent);
 }
 
 .cardBody {
@@ -156,7 +119,7 @@
 }
 
 .title {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
 }
 
 .text {
@@ -187,11 +150,4 @@
 
 .links a:hover {
   text-decoration: underline;
-}
-
-@media (max-width: 640px) {
-  .group {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
 }

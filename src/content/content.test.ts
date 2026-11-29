@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import { byRecency, formatMonth, formatRange } from "./dates";
 import { education, profile, projects, work } from "./cv";
 import { isSkillId, skills } from "./skills";
-import { groupStack } from "../cv/stack";
 
 const publicDir = join(import.meta.dirname, "../../public");
 const asset = (path: string) => existsSync(join(publicDir, path));
@@ -19,7 +18,7 @@ describe("content", () => {
   it("references existing assets", () => {
     const paths = [
       profile.picture,
-      ...projects.map((p) => p.thumbnail),
+      ...projects.flatMap((p) => [p.thumbnail, ...(p.screenshots ?? [])]),
       ...Object.values(skills).map((s) => s.icon),
     ];
     expect(paths.filter((p) => !asset(p))).toEqual([]);
@@ -52,19 +51,5 @@ describe("dates", () => {
       { id: "mid", start: "2021-01", end: "2023-12" },
     ].toSorted(byRecency);
     expect(sorted.map((e) => e.id)).toEqual(["now", "mid", "old"]);
-  });
-});
-
-describe("groupStack", () => {
-  it("counts skill usage per category", () => {
-    const groups = groupStack(projects);
-    for (const group of groups) {
-      expect(group.items.length).toBeGreaterThan(0);
-      const counts = group.items.map((i) => i.count);
-      expect(counts).toEqual(counts.toSorted((a, b) => b - a));
-      expect(group.items.every((i) => skills[i.id].category === group.category)).toBe(true);
-    }
-    const java = groups.flatMap((g) => g.items).find((i) => i.id === "java");
-    expect(java?.count).toBe(projects.filter((p) => p.skills.includes("java")).length);
   });
 });
