@@ -72,7 +72,10 @@ function camera({ narrow }: View): CameraPose {
   const { s, zoom } = cloudNow();
   const a = smoothstep(0, 0.42, zoom);
   const b = smoothstep(0.42, 1, zoom);
-  const hallDir = HALL.dir.clone().applyAxisAngle(UP, -0.3 + (0.35 * Math.min(s, 13)) / 13);
+  // the drift turns back while the camera is far out (hall direction has no weight there),
+  // so the descent ends where the next round starts and the loop is seamless
+  const drift = (Math.min(s, 13) / 13) * (1 - smoothstep(17, 27, s));
+  const hallDir = HALL.dir.clone().applyAxisAngle(UP, -0.3 + 0.35 * drift);
   dir.copy(hallDir).lerp(GERMANY.dir, a).lerp(EARTH.dir, b).normalize();
   target.copy(HALL.target).lerp(GERMANY.target, a).lerp(EARTH.target, b);
   const d = (shot: Shot) => Math.log(narrow ? shot.narrow : shot.wide);
