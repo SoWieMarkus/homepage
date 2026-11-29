@@ -13,17 +13,7 @@ Built with React, TypeScript, Vite, [three.js](https://threejs.org/) and [React 
 
 ## How it works
 
-One fixed WebGL canvas (the stage) sits behind the page. Each chapter of the story is a normal section of the page that scrolls by, and each one has a scene on the stage:
-
-| Section       | Scene                                                                      |
-| ------------- | -------------------------------------------------------------------------- |
-| Hero          | A phone that types code and opens the apps I built                         |
-| Thesis        | A road bike with the phone on the handlebar, riding a green wave of lights |
-| Digital twins | A wind turbine and a solar field with live readings                        |
-| Cloud         | A data center where Cortex places VMs on hosts                             |
-| CV            | A slowly turning starfield behind the CV and the project cards             |
-
-Scrolling only decides which scene the page wants. The **director** (`src/stage/director.ts`) plays the transitions at their own speed, so a fast scroll never skips or scrubs an animation. Between two scenes the objects dissolve into a point cloud that flies over and forms the next scene (`src/stage/morph/`). The phone is the exception: it flies straight onto the bike's handlebar while the bike builds up around it.
+One fixed WebGL canvas (the stage) sits behind the page. Scrolling only decides which scene the page wants. The **director** (`src/stage/director.ts`) plays the transitions at their own speed, so a fast scroll never skips or scrubs an animation. Between two scenes the objects dissolve into a point cloud that flies over and forms the next scene (`src/stage/morph/`). The phone is the exception: it flies straight onto the bike's handlebar while the bike builds up around it.
 
 Each scene lives in `src/stage/scenes/<name>/` and keeps its animation as pure functions of time (`loop.ts`), which keeps them testable.
 
