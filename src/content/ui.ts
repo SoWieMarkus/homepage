@@ -21,11 +21,6 @@ export const ui = {
   today: { de: "heute", en: "today" },
   code: { de: "Code", en: "Code" },
   visit: { de: "Ansehen", en: "Visit" },
-  contact: { de: "Kontakt", en: "Contact" },
-  contactText: {
-    de: "Lust auf ein Gespräch über Cloud, 3D im Browser oder ein Projekt? Schreib mir.",
-    en: "Want to talk about cloud, 3D in the browser or a project? Get in touch.",
-  },
   category: {
     language: { de: "Sprachen", en: "Languages" },
     frontend: { de: "Frontend & 3D", en: "Frontend & 3D" },

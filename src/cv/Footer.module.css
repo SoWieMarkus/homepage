@@ -1,0 +1,9 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 96px;
+  padding-block: 16px 32px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+}

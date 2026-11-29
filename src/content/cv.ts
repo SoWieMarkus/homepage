@@ -8,14 +8,7 @@ const berlin: Localized = { de: "Berlin", en: "Berlin, Germany" };
 export const profile = {
   name: "Markus Wieland",
   picture: "/images/profile-picture.jpeg",
-  role: {
-    de: "Software Engineer bei SAP Cloud Infrastructure",
-    en: "Software Engineer at SAP Cloud Infrastructure",
-  } satisfies Localized,
-  tagline: {
-    de: "Ich baue Software, die man sehen kann, von Android-Apps über digitale Zwillinge bis zum Scheduling im Rechenzentrum.",
-    en: "I build software you can see, from Android apps to digital twins to scheduling inside a data center.",
-  } satisfies Localized,
+  role: "Cloud Native Developer @ SAP Cloud Infrastructure",
   socials: {
     email: "markus.u.wieland@gmail.com",
     github: "https://github.com/SoWieMarkus",

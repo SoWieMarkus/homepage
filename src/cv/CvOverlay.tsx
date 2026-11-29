@@ -50,7 +50,7 @@ export function CvOverlay() {
             <h2 id="cv-overlay-title" className={styles.name}>
               {profile.name}
             </h2>
-            <p className={styles.role}>{t(profile.role)}</p>
+            <p className={styles.role}>{profile.role}</p>
           </div>
           <button type="button" className={`mono ${styles.close}`} onClick={close} aria-label={t(ui.close)}>
             ✕
