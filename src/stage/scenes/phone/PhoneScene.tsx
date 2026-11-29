@@ -15,8 +15,6 @@ import { flightEase, flightPose, flightProgress, groundForPhone, phonePresence, 
 import { openCvOverlay } from "../../../cv/CvOverlay";
 import { PhoneScreen } from "./screen";
 import { heroSlot, narrowPhoneFrame } from "./slot";
-import { ui } from "../../../content/ui";
-import { showHud } from "../../Hud";
 
 /** Phone body in model units (× PHONE_SCALE ≈ 71 × 146 × 8 mm). */
 export const PHONE = { width: 0.5, height: 1.03, depth: 0.055 } as const;
@@ -24,8 +22,6 @@ const SCREEN_W = 0.46;
 const SCREEN_H = 0.935;
 const INDEX = sceneIndex("phone");
 const FOV = 32;
-/** Below this width the welcome text carries the tap hint. */
-const NARROW_HINT = 767;
 
 const KEYS: Record<string, "up" | "down" | "left" | "right"> = {
   ArrowUp: "up",
@@ -67,7 +63,6 @@ const cloud = (n: number, partner: number) => (groundForPhone(partner) ? disc(n,
 const hero = { position: new Vector3(), rotation: new Quaternion() };
 const mount = { position: new Vector3(), rotation: new Quaternion() };
 const euler = new Euler();
-const hintAt = new Vector3();
 
 const setCursor = (e: ThreeEvent<PointerEvent>, pointer: boolean) => {
   const canvas = e.nativeEvent.target;
@@ -79,7 +74,6 @@ export function PhoneScene() {
   const root = useScene(INDEX, { camera, cloud, presence: phonePresence });
   const pose = useRef<Group>(null);
   const wiped = useRef(0);
-  const tapped = useRef(false);
 
   const screen = useMemo(() => {
     const apps = projects
@@ -105,12 +99,9 @@ export function PhoneScene() {
     return () => window.removeEventListener("keydown", onKey);
   }, [screen]);
 
-  useFrame(({ clock, camera: eye, size }) => {
+  useFrame(({ clock }) => {
     const g = pose.current;
-    if (!g || !root.current?.visible) {
-      showHud(hintAt, eye, size, "", 0, { id: "phone-tap" });
-      return;
-    }
+    if (!g || !root.current?.visible) return;
     const time = clock.elapsedTime;
     const { flow, reducedMotion } = directorNow();
     const k = flightProgress(flow);
@@ -131,16 +122,6 @@ export function PhoneScene() {
     flightPose(e, hero, mount, g.position, g.quaternion);
     g.updateMatrixWorld();
     g.getWorldPosition(phoneRig.position);
-
-    // until the first tap, a hint under the phone says it can be used
-    // (on phones the welcome text says so; there is no room below)
-    const lang = document.documentElement.lang === "en" ? "en" : "de";
-    hintAt
-      .set(0, -PHONE.height / 2 - 0.08, 0)
-      .multiplyScalar(PHONE_SCALE)
-      .applyMatrix4(g.matrixWorld);
-    const hint = here() && screen.interactive && !tapped.current && size.width > NARROW_HINT ? 1 : 0;
-    showHud(hintAt, eye, size, `${ui.tapPhone[lang]} ↑`, hint, { id: "phone-tap", anchor: "below" });
   });
 
   const active = () => here() && screen.interactive;
@@ -157,7 +138,6 @@ export function PhoneScene() {
   const onClick = (e: ThreeEvent<MouseEvent>) => {
     if (!e.uv || !active()) return;
     e.stopPropagation();
-    tapped.current = true;
     const result = screen.click(e.uv.x, e.uv.y);
     if (!result) return;
     if ("scene" in result) {

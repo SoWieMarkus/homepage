@@ -120,11 +120,23 @@ export const education: EducationEntry[] = [
     end: "2023-12",
     details: [
       {
+        label: { de: "Vertiefungen", en: "Specializations" },
+        value: {
+          de: "Computergrafik, Systemarchitektur, Softwareentwicklung",
+          en: "Computer Graphics, Systems Architecture, Software Engineering",
+        },
+      },
+      {
+        label: { de: "Nebenfach", en: "Minor" },
+        value: { de: "Geoinformatik", en: "Geoinformatics" },
+      },
+      {
         label: { de: "Diplomarbeit", en: "Thesis" },
         value: {
           de: "Erkennung der Blickrichtung von Radfahrenden auf ein Smartphone am Lenker mit Face-Landmark- und Gaze-Estimation-Modellen",
           en: "Detecting whether cyclists look at a handlebar-mounted smartphone using face landmark and gaze estimation models",
         },
+        href: "https://github.com/SoWieMarkus/diploma-thesis",
       },
     ],
   },
@@ -135,7 +147,16 @@ export const education: EducationEntry[] = [
     location: dresden,
     start: "2010-08",
     end: "2018-06",
-    details: [],
+    details: [
+      {
+        label: { de: "Facharbeit", en: "Research paper" },
+        value: {
+          de: "Annäherungsversuche an die Kreiszahl Pi",
+          en: "Approximating the number Pi",
+        },
+        href: "https://github.com/SoWieMarkus/facharbeit-gymnasium",
+      },
+    ],
   },
 ];
 

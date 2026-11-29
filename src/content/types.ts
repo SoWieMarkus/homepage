@@ -51,5 +51,6 @@ export interface EducationEntry {
   location: Localized;
   start: string;
   end: string;
-  details: { label: Localized; value: Localized }[];
+  /** `href` links the detail to its code (a thesis, a paper). */
+  details: { label: Localized; value: Localized; href?: string }[];
 }

@@ -53,7 +53,22 @@ export function Timeline() {
                   {entry.details.map((d) => (
                     <div key={d.label.en}>
                       <dt className="mono">{t(d.label)}</dt>
-                      <dd>{t(d.value)}</dd>
+                      <dd>
+                        {t(d.value)}
+                        {d.href && (
+                          <>
+                            {" "}
+                            <a
+                              className={`mono ${styles.link}`}
+                              href={d.href}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {t(ui.code)} ↗
+                            </a>
+                          </>
+                        )}
+                      </dd>
                     </div>
                   ))}
                 </dl>
