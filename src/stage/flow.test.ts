@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { advance, cameraBlend, pointsPresence, rest, resting, sectionAt, solidPresence } from "./flow";
+import {
+  advance,
+  cameraBlend,
+  pointsPresence,
+  rest,
+  resting,
+  sectionAt,
+  sectionWhileScrolling,
+  solidPresence,
+} from "./flow";
 
 const D = 2;
 
@@ -49,8 +58,20 @@ describe("flow", () => {
     expect(sectionAt(tops, 400)).toBe(2);
     expect(sectionAt(tops, 200)).toBe(1);
     expect(sectionAt([0, 900, 1800], 400)).toBe(0);
-    // a small nudge leaves the first scene, and scrolling back to the top returns
-    expect(sectionAt([-120, 780, 1680], 400, 120, 100)).toBe(1);
-    expect(sectionAt([-60, 840, 1740], 400, 60, 100)).toBe(0);
+    // the first scene stays until the next section really arrives
+    expect(sectionAt([-300, 600, 1500], 400)).toBe(0);
+  });
+
+  it("lets go of a section earlier on the way back up", () => {
+    const lines = { down: 720, up: 360 };
+    // going down: the bike section takes over low on the screen
+    expect(sectionWhileScrolling([-200, 700, 1600], 0, 1, lines)).toBe(1);
+    expect(sectionWhileScrolling([-100, 800, 1700], 0, 1, lines)).toBe(0);
+    // going up: back to the phone once the bike section's top drops below the upper line
+    expect(sectionWhileScrolling([-500, 400, 1300], 1, -1, lines)).toBe(0);
+    expect(sectionWhileScrolling([-600, 300, 1200], 1, -1, lines)).toBe(1);
+    // between the lines, going down keeps or takes the section
+    expect(sectionWhileScrolling([-300, 500, 1400], 1, 1, lines)).toBe(1);
+    expect(sectionWhileScrolling([-300, 500, 1400], 0, 1, lines)).toBe(1);
   });
 });

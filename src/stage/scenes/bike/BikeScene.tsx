@@ -7,6 +7,7 @@ import { showHud } from "../../Hud";
 import { palette } from "../../palette";
 import { type CameraPose, presenceOf, useScene, type View } from "../../registry";
 import { sceneIndex } from "../../scenes";
+import { bikePresence } from "../phone/flight";
 import { BIKE, bikeRig, SIGNAL_HEAD, type V3 } from "./bike";
 import { Head, type HeadState } from "./Head";
 import { type LoopState, loopAt } from "./loop";
@@ -154,7 +155,7 @@ function Street({ dashes }: { dashes: Dashes }) {
 
 /** Scene 2: the green wave. Riding on, glancing at PrioBike, every light turning green in time. */
 export function BikeScene() {
-  const root = useScene(INDEX, { camera });
+  const root = useScene(INDEX, { camera, presence: bikePresence });
   const rear = useRef<Group>(null);
   const front = useRef<Group>(null);
   const [dashes] = useState(() => new Dashes());

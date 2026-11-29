@@ -22,7 +22,7 @@ const FIRST = 70;
 /** A light turns red+amber, then green, this far ahead of the rider (m). */
 const RED_AMBER_AT = 26;
 const GREEN_AT = 24;
-/** Seconds to reach cruising speed after the phone lands. */
+/** Seconds to reach cruising speed; the ride starts as the phone takes off. */
 const RAMP = 2;
 /**
  * Per light, the camera rides first person, swings out over the shoulder,
@@ -86,7 +86,8 @@ export const atLight = (d: number) =>
  * Riding along: first person, then over the shoulder for the glance at the
  * phone; back to first person while the camera is away at the light.
  */
-export const shoulderView = (d: number) => smoothstep(SHOULDER_AT[0], SHOULDER_AT[1], d) * smoothstep(22, 28, d);
+export const shoulderView = (d: number) =>
+  smoothstep(SHOULDER_AT[0], SHOULDER_AT[1], d) * smoothstep(22, 28, d);
 
 /** Everything the scene shows at `t` seconds since it started. */
 export function loopAt(t: number, reducedMotion = false): LoopState {
@@ -102,10 +103,12 @@ export function loopAt(t: number, reducedMotion = false): LoopState {
     crank: crankAngle(x) + 0.6,
     lights: [
       { distance: ahead, signal: signalAt(ahead) },
-      { distance: ahead - SPACING, signal: "green" },
+      // before the first light there is none behind (not one standing right in front of the bike)
+      { distance: index === 0 ? -1000 : ahead - SPACING, signal: "green" },
     ],
     atLight: reducedMotion ? 0 : atLight(ahead),
-    shoulder: reducedMotion ? 1 : shoulderView(ahead),
+    // the ride opens over the shoulder, where the phone just landed
+    shoulder: reducedMotion ? 1 : index === 0 ? smoothstep(22, 28, ahead) : shoulderView(ahead),
     onPhone: glance !== undefined,
     glanceFor: glance ? (glance[0] - ahead) / SPEED : 0,
     detect: reducedMotion ? 1 : smoothstep(0.6, 1.6, t),

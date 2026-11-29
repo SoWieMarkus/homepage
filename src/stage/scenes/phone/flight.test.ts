@@ -2,7 +2,7 @@ import { Quaternion, Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 import { rest } from "../../flow";
 import { sceneIndex } from "../../scenes";
-import { flightPose, flightProgress, phonePresence } from "./flight";
+import { bikePresence, flightEase, flightPose, flightProgress, morphT, phonePresence } from "./flight";
 
 const PHONE = sceneIndex("phone");
 const BIKE = sceneIndex("bike");
@@ -42,7 +42,20 @@ describe("phone flight", () => {
     flightPose(1, from, to, p, q);
     expect(p.distanceTo(to.position)).toBeLessThan(1e-6);
     expect(Math.abs(q.dot(to.rotation))).toBeCloseTo(1);
-    flightPose(0.5, from, to, p, q);
-    expect(p.y).toBeGreaterThan(1.05);
+    // a flat glide: never far above the line, so it stays in the shot
+    for (let e = 0; e <= 1; e += 0.05) {
+      flightPose(e, from, to, p, q);
+      expect(p.y).toBeLessThan(1.05);
+    }
+  });
+
+  it("builds the bike before the phone lands on it", () => {
+    const handoff = (t: number) => ({ from: PHONE, to: BIKE, t });
+    const solidAt = [...Array(101).keys()].find((i) => bikePresence(handoff(i / 100)) > 0.99) ?? 100;
+    const landedAt = [...Array(101).keys()].find((i) => flightEase(i / 100) > 0.99) ?? 100;
+    expect(solidAt).toBeLessThan(landedAt);
+    expect(morphT(handoff(0.3))).toBeGreaterThan(0.3);
+    // the same picture in both directions
+    expect(bikePresence({ from: BIKE, to: PHONE, t: 0.4 })).toBeCloseTo(bikePresence(handoff(0.6)));
   });
 });

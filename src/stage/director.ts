@@ -2,19 +2,20 @@ import { useEffect } from "react";
 import { create } from "zustand";
 import { applyAmbient, mixAmbient } from "./ambient";
 import { detectQuality, type Quality, reducedMotionQuery } from "./environment";
-import { advance, type Flow, rest, resting, sectionAt } from "./flow";
+import { advance, type Flow, rest, resting, sectionAt, sectionWhileScrolling } from "./flow";
 import { type SceneId, sceneIndex, SCENES } from "./scenes";
+import { HANDOFF_DURATION, isHandoff } from "./scenes/phone/flight";
 
 /** Seconds a scene-to-scene transition takes (reduced motion: a quick cut). */
 const DURATION = 2.4;
 const DURATION_REDUCED = 0.35;
 /**
  * A section takes over once its top passes this share of the viewport height:
- * low on the screen, so its text still comes up from the bottom edge.
+ * low on the screen, so its text comes up from the bottom edge with its scene.
  */
-const THRESHOLD = 0.85;
-/** Leaving the hero takes only this share of a screen's scroll. */
-const FIRST_EXIT = 0.12;
+const THRESHOLD = 0.8;
+/** Scrolling back up, a section lets go once its top sinks below this share of the viewport. */
+const THRESHOLD_BACK = 0.4;
 
 interface DirectorState {
   flow: Flow;
@@ -48,11 +49,12 @@ export function sceneTime(i: number): number {
 
 function tick(dt: number, clock: number) {
   const s = directorNow();
-  const duration = s.reducedMotion ? DURATION_REDUCED : DURATION;
+  const duration = s.reducedMotion ? DURATION_REDUCED : isHandoff(s.flow) ? HANDOFF_DURATION : DURATION;
   const flow = advance(s.flow, s.target, dt, duration);
 
   let startedAt = s.startedAt;
-  // a fresh transition (not a reversal) restarts the arriving scene's animation
+  // a fresh transition (not a reversal) restarts the arriving scene's animation:
+  // the rider is already pedalling while the phone flies onto the bar
   if (resting(s.flow) && !resting(flow)) startedAt = s.startedAt.with(flow.to, clock);
   useDirector.setState({ flow, clock, startedAt });
   const from = SCENES[flow.from] ?? "phone";
@@ -72,13 +74,24 @@ function sections(): HTMLElement[] {
   );
 }
 
+let lastY = 0;
+
 function readScroll() {
   const now = performance.now();
+  const y = window.scrollY;
+  const direction = y < lastY ? -1 : 1;
+  lastY = y;
   if (now < lockedUntil) return;
   const tops = sections().map((el) => el.getBoundingClientRect().top);
   const h = window.innerHeight;
-  const target = sectionAt(tops, h * THRESHOLD, window.scrollY, h * FIRST_EXIT);
-  if (now < snapUntil) {
+  const settling = now < snapUntil;
+  const target = settling
+    ? sectionAt(tops, h * THRESHOLD)
+    : sectionWhileScrolling(tops, directorNow().target, direction, {
+        down: h * THRESHOLD,
+        up: h * THRESHOLD_BACK,
+      });
+  if (settling) {
     // the scene starts right here, so its own animation starts from the top
     const s = directorNow();
     useDirector.setState({ target, flow: rest(target), startedAt: s.startedAt.with(target, s.clock) });

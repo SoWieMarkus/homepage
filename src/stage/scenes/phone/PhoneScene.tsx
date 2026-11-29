@@ -11,7 +11,7 @@ import { palette } from "../../palette";
 import { type CameraPose, useScene, type View } from "../../registry";
 import { sceneIndex } from "../../scenes";
 import { mountPose, PHONE_HERO, PHONE_SCALE } from "../bike/bike";
-import { flightEase, flightPose, flightProgress, groundForPhone, phonePresence } from "./flight";
+import { flightEase, flightPose, flightProgress, groundForPhone, phonePresence, phoneRig } from "./flight";
 import { openCvOverlay } from "../../../cv/CvOverlay";
 import { PhoneScreen } from "./screen";
 import { ui } from "../../../content/ui";
@@ -37,7 +37,7 @@ const KEYS: Record<string, "up" | "down" | "left" | "right"> = {
  */
 function camera({ aspect, narrow }: View): CameraPose {
   const span = 2 * Math.tan(((FOV / 2) * Math.PI) / 180);
-  const heightShare = narrow ? 0.37 : 0.62;
+  const heightShare = narrow ? 0.3 : 0.62;
   const widthShare = narrow ? 0.46 : 0.3;
   const h = PHONE.height * PHONE_SCALE;
   const w = PHONE.width * PHONE_SCALE;
@@ -47,7 +47,7 @@ function camera({ aspect, narrow }: View): CameraPose {
     position: [x, y + 0.003, z + d],
     target: [x, y, z],
     fov: FOV,
-    frame: narrow ? [0.5, 0.66] : [0.72, 0.52],
+    frame: narrow ? [0.5, 0.73] : [0.72, 0.52],
   };
 }
 
@@ -122,9 +122,11 @@ export function PhoneScene() {
     hero.position.y += Math.sin(time * 0.8) * 0.002 * still;
     euler.set(0.05 + Math.sin(time * 0.6) * 0.02 * still, -0.32 + Math.sin(time * 0.4) * 0.05 * still, 0.02);
     hero.rotation.setFromEuler(euler);
-    // …spinning off and down onto the handlebar
+    // …turning and gliding down onto the handlebar
     mountPose(mount.position, mount.rotation);
     flightPose(e, hero, mount, g.position, g.quaternion);
+    g.updateMatrixWorld();
+    g.getWorldPosition(phoneRig.position);
 
     // until the first tap, a hint under the phone says it can be used
     const lang = document.documentElement.lang === "en" ? "en" : "de";

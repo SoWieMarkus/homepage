@@ -28,8 +28,8 @@ describe("green wave", () => {
     expect(atLight(SPACING - 1)).toBe(0);
   });
 
-  it("rides first person, shows the glance over the shoulder, and swaps back only while at the light", () => {
-    expect(loopAt(0).shoulder).toBe(0);
+  it("opens over the shoulder, shows the glance there, and swaps to first person only while at the light", () => {
+    expect(loopAt(0).shoulder).toBe(1);
     for (const s of times.map((t) => loopAt(t))) {
       if (s.onPhone) expect(s.shoulder).toBe(1);
       const d = s.lights[0].distance;

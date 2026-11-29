@@ -12,6 +12,7 @@ import {
 import { AMBIENT } from "../ambient";
 import { directorNow } from "../director";
 import { type Flow, pointsPresence, rest, resting } from "../flow";
+import { morphT } from "../scenes/phone/flight";
 import { mulberry32 } from "../lib/random";
 import { handles, rig } from "../registry";
 import { SCENES } from "../scenes";
@@ -153,9 +154,11 @@ class MorphCloud {
 
     const u = this.material.uniforms;
     this.points.visible = true;
-    u.uT!.value = flow.t;
+    // the phone's handoff runs the cloud on its own, faster clock
+    const t = morphT(flow);
+    u.uT!.value = t;
     u.uTime!.value = time;
-    u.uOpacity!.value = pointsPresence(flow);
+    u.uOpacity!.value = pointsPresence({ ...flow, t });
     u.uPixelRatio!.value = pixelRatio;
     // about 2.5 px at the distance the camera looks at, whatever the scene's scale
     u.uSize!.value = 2.5 * rig.distance;

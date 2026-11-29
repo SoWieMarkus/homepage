@@ -49,13 +49,28 @@ export const cameraBlend = (flow: Flow) => (resting(flow) ? 1 : smoothstep(0.12,
 
 /**
  * Index of the scene whose section the reader has scrolled into: the last
- * section whose top has passed `line` (px from the viewport top). The first
- * scene is left as soon as the page has scrolled `firstExit` px: a small
- * nudge is enough to start the story.
+ * section whose top has passed `line` (px from the viewport top).
  */
-export function sectionAt(tops: readonly number[], line: number, scrolled = 0, firstExit = Infinity): number {
+export function sectionAt(tops: readonly number[], line: number): number {
   let index = 0;
   for (let i = 1; i < tops.length; i++) if ((tops[i] ?? Infinity) <= line) index = i;
-  if (index === 0 && tops.length > 1 && scrolled > firstExit) index = 1;
   return index;
+}
+
+/**
+ * The scene to show while scrolling: going down, a section takes over once
+ * its top rises past `down` (low on the screen); going back up, it lets go
+ * as soon as its top sinks past `up` (higher on the screen), so the way back
+ * starts about as early as the way forward did. Lines are px from the
+ * viewport top.
+ */
+export function sectionWhileScrolling(
+  tops: readonly number[],
+  current: number,
+  direction: 1 | -1,
+  lines: { down: number; up: number },
+): number {
+  return direction > 0
+    ? Math.max(current, sectionAt(tops, lines.down))
+    : Math.min(current, sectionAt(tops, lines.up));
 }
