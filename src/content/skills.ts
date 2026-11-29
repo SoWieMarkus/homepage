@@ -32,7 +32,6 @@ export const skills = {
 
   nodejs: s("Node.js", "nodejs", "backend"),
   express: s("Express", "express", "backend"),
-  prisma: s("Prisma", "prisma", "backend"),
   spring: s("Spring", "spring", "backend"),
   firebase: s("Firebase", "firebase", "backend"),
   pytorch: s("PyTorch", "pytorch", "data"),
@@ -43,6 +42,7 @@ export const skills = {
   mongodb: s("MongoDB", "mongodb", "data"),
 
   kubernetes: s("Kubernetes", "kubernetes", "infra"),
+  helm: s("Helm", "helm", "infra"),
   openstack: s("OpenStack", "openstack", "infra"),
   docker: s("Docker", "docker", "infra"),
   nginx: s("Nginx", "nginx", "infra"),
