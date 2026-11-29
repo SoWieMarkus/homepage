@@ -1,0 +1,42 @@
+/* Labels pinned into the 3D scene: gaze, live twin values, nacelle parts. */
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  color: var(--ink-dim);
+  font-size: 0.6875rem;
+  white-space: pre;
+  line-height: 1.5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hud[data-hit="true"] {
+  border-color: #7bd389;
+  color: #7bd389;
+}
+
+/* a little bar chart after the last line, as tall as a capital letter */
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 0.75em;
+  margin-left: 0.5em;
+  vertical-align: baseline;
+}
+
+.bars i {
+  width: 3px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.bars[hidden] {
+  display: none;
+}

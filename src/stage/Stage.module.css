@@ -1,0 +1,11 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* the canvas takes the phone's taps; page text sits above it */
+.stage canvas {
+  pointer-events: auto;
+}

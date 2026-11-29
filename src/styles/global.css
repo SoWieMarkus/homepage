@@ -26,11 +26,28 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
+  /* the stage sets --bg and --glow per chapter */
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* glow behind the scene, in the chapter's colour */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 70% at 70% 50%, var(--glow), transparent 72%);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  body::before {
+    background: radial-gradient(ellipse 90% 50% at 50% 68%, var(--glow), transparent 72%);
+  }
 }
 
 h1,

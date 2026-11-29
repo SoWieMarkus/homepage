@@ -3,12 +3,10 @@ import type { Localized } from "./types";
 export const ui = {
   skipToCv: { de: "Direkt zum Lebenslauf", en: "Skip to CV" },
   scrollHint: { de: "Scrollen", en: "Scroll" },
-  scrollSteps: { de: "Kapitelweise", en: "Step by step" },
-  scrollFree: { de: "Frei", en: "Free" },
-  scrollModeHint: {
-    de: "Kapitelweise: ein Scroll führt zur nächsten Station. Shift halten wechselt kurz den Modus.",
-    en: "Step by step: one scroll takes you to the next stop. Hold Shift to switch modes briefly.",
-  },
+  tapPhone: { de: "Tipp aufs Handy", en: "Tap the phone" },
+  cvOverlayTitle: { de: "Lebenslauf in Kürze", en: "CV at a glance" },
+  fullCv: { de: "Ganzer Lebenslauf", en: "Full CV" },
+  close: { de: "Schließen", en: "Close" },
   switchLang: { de: "Switch to English", en: "Auf Deutsch wechseln" },
   experience: { de: "Werdegang", en: "Experience" },
   work: { de: "Beruf", en: "Work" },

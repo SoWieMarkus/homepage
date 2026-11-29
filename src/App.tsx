@@ -1,5 +1,6 @@
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { CvOverlay } from "./cv/CvOverlay";
 import { CvPage } from "./cv/CvPage";
 import { Story } from "./story/Story";
 
@@ -10,6 +11,7 @@ export function App() {
       <Hero />
       <Story />
       <CvPage />
+      <CvOverlay />
     </>
   );
 }

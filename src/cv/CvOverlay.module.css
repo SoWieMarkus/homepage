@@ -1,0 +1,140 @@
+.dialog {
+  width: min(40rem, calc(100vw - 32px));
+  max-height: min(80svh, 44rem);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(4 8 16 / 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 18px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.kicker {
+  color: var(--accent);
+}
+
+.name {
+  font-size: 1.375rem;
+}
+
+.role {
+  color: var(--ink-dim);
+  font-size: 0.9375rem;
+}
+
+.close {
+  align-self: start;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.group {
+  margin-top: 6px;
+  color: var(--ink-faint);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 12px;
+  font-size: 0.9375rem;
+}
+
+.date {
+  color: var(--ink-faint);
+}
+
+.at {
+  color: var(--ink-dim);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.full {
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.full:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 767px) {
+  .list li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

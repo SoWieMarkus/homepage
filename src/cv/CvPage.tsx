@@ -5,7 +5,7 @@ import { Timeline } from "./Timeline";
 
 export function CvPage() {
   return (
-    <main className={styles.page} id="cv">
+    <main className={styles.page} id="cv" data-scene="cv">
       <Timeline />
       <Projects />
       <Contact />

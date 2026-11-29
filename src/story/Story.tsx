@@ -1,87 +1,70 @@
-import { type CSSProperties, lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { chapters } from "../content/story";
+import type { ChapterId } from "../content/types";
 import { useLang } from "../i18n/LangContext";
-import { hasWebGL } from "./environment";
-import { hallPresence } from "../world/chapters/cloud/timing";
-import { panelOpacity } from "./progress";
-import { ProgressRail } from "./ProgressRail";
-import { useStory } from "./store";
+import { useDirector, useDirectorClock } from "../stage/director";
+import { hasWebGL } from "../stage/environment";
+import { type SceneId, sceneIndex } from "../stage/scenes";
 import styles from "./Story.module.css";
-import { useStoryScroll } from "./useStoryScroll";
 
-const World = lazy(() => import("../world/World"));
+const Stage = lazy(() => import("../stage/Stage"));
 
-/** The scroll-driven story: chapter texts on the left, the 3D world behind. */
+/** Which stage scene tells each chapter (the first one is the hero's phone). */
+const SCENE_OF: Partial<Record<ChapterId, SceneId>> = { thesis: "bike", twins: "twin", cloud: "cloud" };
+
+/**
+ * One page section per scene. Scrolling past a section's edge only *starts*
+ * the next scene; the stage plays it at its own pace.
+ */
 export function Story() {
   const { t } = useLang();
-  const story = useRef<HTMLDivElement>(null);
-  const panels = useRef<(HTMLDivElement | null)[]>([]);
   const [webgl] = useState(hasWebGL);
-  useStoryScroll(story, "cv");
-
-  // fade panels from the store without re-rendering on every scroll event
-  useEffect(() => {
-    const narrow = window.matchMedia("(max-width: 767px)");
-    const apply = (p: number) =>
-      panels.current.forEach((el, i) => {
-        if (!el) return;
-        // phones have no room for both: the Cortex console takes over in the hall
-        const hall = narrow.matches ? hallPresence(p) : 0;
-        const o = panelOpacity(p, i, chapters.length) * (1 - hall);
-        el.style.opacity = String(o);
-        el.style.visibility = o > 0.01 ? "visible" : "hidden";
-      });
-    apply(useStory.getState().progress);
-    return useStory.subscribe((s) => apply(s.progress));
-  }, []);
+  useDirectorClock();
+  const target = useDirector((s) => s.target);
 
   return (
     <>
       {webgl && (
         <Suspense fallback={null}>
-          <World />
+          <Stage />
         </Suspense>
       )}
-      <ProgressRail />
-      <div ref={story} className={styles.story} id="story">
-        {chapters.map((chapter, i) => (
-          <section
-            key={chapter.id}
-            className={styles.chapter}
-            style={{ "--scroll": chapter.scroll } as CSSProperties}
-            aria-labelledby={`chapter-${chapter.id}`}
-          >
-            <div
-              className={styles.panel}
-              ref={(el) => {
-                panels.current[i] = el;
-              }}
+      <div className={styles.story} id="story" data-static={!webgl || undefined}>
+        {chapters.map((chapter, i) => {
+          const scene = SCENE_OF[chapter.id];
+          if (!scene) return null;
+          return (
+            <section
+              key={chapter.id}
+              data-scene={scene}
+              className={styles.chapter}
+              aria-labelledby={`chapter-${chapter.id}`}
             >
-              <p className={`mono ${styles.kicker}`}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <span>{chapter.year}</span>
-              </p>
-              <h2 id={`chapter-${chapter.id}`} className={styles.title}>
-                {t(chapter.title)}
-              </h2>
-              <p className={styles.text}>{t(chapter.text)}</p>
-              {chapter.links.length > 0 && (
-                <ul className={`mono ${styles.links}`}>
-                  {chapter.links.map((link) => (
-                    <li key={link.href}>
-                      <a href={link.href} target="_blank" rel="noreferrer">
-                        {link.label} ↗
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </section>
-        ))}
+              <div className={styles.panel} data-active={target === sceneIndex(scene) || !webgl}>
+                <p className={`mono ${styles.kicker}`}>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <span>{chapter.year}</span>
+                </p>
+                <h2 id={`chapter-${chapter.id}`} className={styles.title}>
+                  {t(chapter.title)}
+                </h2>
+                <p className={styles.text}>{t(chapter.text)}</p>
+                {chapter.links.length > 0 && (
+                  <ul className={`mono ${styles.links}`}>
+                    {chapter.links.map((link) => (
+                      <li key={link.href}>
+                        <a href={link.href} target="_blank" rel="noreferrer">
+                          {link.label} ↗
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+          );
+        })}
       </div>
-      {/* room to play with the last scene (the Cortex demo) before the CV arrives */}
-      <div className={styles.coda} aria-hidden="true" />
     </>
   );
 }

@@ -1,6 +1,7 @@
-/* One base hue (blueprint), one accent (the scan light). Nothing else. */
+/* One base hue, one accent. The stage swaps --bg, --glow and --accent per chapter (stage/ambient.ts). */
 :root {
   --bg: #0b1821;
+  --glow: #2a2c3a;
   --bg-raised: #0f212d;
   --bg-sunken: #08131a;
   --ink: #dce7ed;

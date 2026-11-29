@@ -1,23 +1,21 @@
 .story {
   position: relative;
   z-index: 1;
-  /* text column only; the rest of the screen belongs to the world */
+  /* text column only; the rest of the screen belongs to the stage */
   pointer-events: none;
 }
 
-.coda {
-  height: 110svh;
-}
-
+/* One screen per scene. The text comes up with the scroll, holds for about
+   half a screen, then moves on; crossing into the next section starts the
+   next scene (stage/director.ts). */
 .chapter {
-  /* --scroll: the chapter's relative length, set per section */
-  height: calc(240svh * var(--scroll, 1));
-  padding: 0 var(--gutter);
+  height: 100svh;
+  padding: 10svh var(--gutter) 0;
 }
 
 .panel {
   position: sticky;
-  top: 28svh;
+  top: 30svh;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -25,8 +23,33 @@
   padding: 20px 22px;
   border: 1px solid var(--line-strong);
   border-left: 2px solid var(--accent);
-  background: rgb(11 24 33 / 0.9);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+/* the text arrives with its scene */
+.panel[data-active="true"] {
+  opacity: 1;
+  transform: none;
   pointer-events: auto;
+  transition-delay: 0.25s;
+}
+
+/* without WebGL there is no stage: the chapters are plain cards in a column */
+.story[data-static] .chapter {
+  height: auto;
+  padding-block: 24px;
+}
+
+.story[data-static] .panel {
+  position: static;
+  margin: 0 auto;
+  max-width: 40rem;
+  transition: none;
 }
 
 .kicker {
@@ -61,28 +84,32 @@
   text-decoration: underline;
 }
 
-/* phones: compact panel at the bottom, scene above */
+/* phones: the scene fills the upper part; the text comes up from the bottom
+   edge and stays docked there, so it never covers the scene */
 @media (max-width: 767px) {
   .chapter {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    height: calc(200svh * var(--scroll, 1));
-    padding: 0 16px 16px;
+    padding: 0 12px;
   }
 
-  /* sits at the end of the section and sticks to the viewport bottom */
   .panel {
     top: auto;
-    bottom: 16px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    gap: 6px;
     max-width: none;
-    padding: 14px 16px;
-    font-size: 0.9375rem;
+    padding: 12px 14px;
+    font-size: 0.875rem;
+  }
+
+  .title {
+    font-size: 1.25rem;
   }
 
   .text {
     display: -webkit-box;
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
