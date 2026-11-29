@@ -5,17 +5,15 @@
   pointer-events: none;
 }
 
-/* One screen per scene. The text comes up with the scroll, holds for about
-   half a screen, then moves on; crossing into the next section starts the
-   next scene (stage/director.ts). */
+/* One section per chapter. The text scrolls up and out like any page; after
+   it, a stretch of the scene on its own. Crossing into a section starts its
+   scene (stage/director.ts). */
 .chapter {
-  height: 100svh;
-  padding: 10svh var(--gutter) 0;
+  min-height: 160svh;
+  padding: 20svh var(--gutter) 0;
 }
 
 .panel {
-  position: sticky;
-  top: 30svh;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -24,37 +22,24 @@
   border: 1px solid var(--line-strong);
   border-left: 2px solid var(--accent);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.5s var(--ease),
-    transform 0.6s var(--ease);
-}
-
-/* the text arrives with its scene */
-.panel[data-active="true"] {
-  opacity: 1;
-  transform: none;
   pointer-events: auto;
-  transition-delay: 0.25s;
 }
 
 /* without WebGL there is no stage: the chapters are plain cards in a column */
 .story[data-static] .chapter {
-  height: auto;
+  min-height: 0;
   padding-block: 24px;
 }
 
 .story[data-static] .panel {
-  position: static;
   margin: 0 auto;
   max-width: 40rem;
-  transition: none;
 }
 
 .kicker {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   color: var(--accent);
 }
 
@@ -84,19 +69,14 @@
   text-decoration: underline;
 }
 
-/* phones: the scene fills the upper part; the text comes up from the bottom
-   edge and stays docked there, so it never covers the scene */
+/* phones: full-width cards that scroll over the scene */
 @media (max-width: 767px) {
   .chapter {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 0 12px;
+    min-height: 140svh;
+    padding: 30svh 12px 0;
   }
 
   .panel {
-    top: auto;
-    bottom: calc(12px + env(safe-area-inset-bottom));
     gap: 6px;
     max-width: none;
     padding: 12px 14px;

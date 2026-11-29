@@ -19,27 +19,13 @@ export interface Chapter {
 // Drafted texts: Markus reviews and corrects them before launch.
 export const chapters: Chapter[] = [
   {
-    id: "android",
-    year: "2021", // TODO(markus): year you started with Android
-    title: { de: "Alles fing mit einem Handy an", en: "It started with a phone" },
-    text: {
-      de: "Meine ersten Zeilen Code waren Java für Android. Plötzlich konnte ich Dinge bauen, die auf meinem Handy liefen, und ich wollte alles nachprogrammieren: Fahrpläne, Ranglisten und am liebsten Spiellogik.",
-      en: "My first lines of code were Java for Android. Suddenly I could build things that ran on my own phone, and I wanted to rebuild everything: timetables, leaderboards and, most of all, game logic.",
-    },
-    links: [
-      { label: "Pushy Island", href: "https://github.com/SoWieMarkus/pushy-island-android" },
-      { label: "DVB Fahrplan", href: "https://github.com/SoWieMarkus/dvb-fahrplan" },
-      { label: "COTD Leaderboard", href: "https://github.com/SoWieMarkus/trackmania-cotd-app" },
-    ],
-  },
-  {
     id: "thesis",
     year: "2023",
     kicker: { de: "Studium · Diplomarbeit", en: "University · Diploma thesis" },
     title: { de: "Grüne Welle am Lenker", en: "A green wave on the handlebar" },
     text: {
-      de: "Jede Fahrt mit dem Rad statt mit dem Auto spart CO₂, aber nur, wenn Radfahren sicher ist und Spaß macht. Während meines Studiums war ich an der TU Dresden Teil des PrioBike-Teams. Die App sagt Radfahrenden in Hamburg, wie schnell sie fahren sollten, um die nächste Ampel bei Grün zu erreichen. Damit die App dabei nicht selbst ablenkt, misst meine Diplomarbeit in Testfahrten per Face Landmarks und Gaze Estimation, wann und wie lange Fahrende aufs Handy schauen.",
-      en: "Every trip by bike instead of by car saves CO₂, but only if cycling feels safe and fun. During my studies I was part of the PrioBike team at TU Dresden. The app tells cyclists in Hamburg how fast to ride to reach the next light on green. So the app itself doesn't become a distraction, my diploma thesis uses face landmarks and gaze estimation during test rides to measure when and for how long riders look at the phone.",
+      de: "An der TU Dresden habe ich an PrioBike mitentwickelt, einer App, die Radfahrenden in Hamburg sagt, wie schnell sie fahren müssen, um die nächste Ampel bei Grün zu erwischen. Nur: Wer aufs Handy schaut, schaut nicht auf die Straße. In meiner Diplomarbeit habe ich deshalb ein System entwickelt, das über die Frontkamera erkennt, wann jemand aufs Display blickt, um bei Testfahrten ablenkende Ansichten der App zu finden.",
+      en: "At TU Dresden I helped develop PrioBike, an app that tells cyclists in Hamburg how fast to ride to catch the next light on green. The catch: if you are looking at your phone, you are not looking at the road. So for my diploma thesis I built a system that uses the front camera to detect when someone looks at the display, to find the app's distracting screens during test rides.",
     },
     links: [
       { label: "GitHub", href: "https://github.com/SoWieMarkus/diploma-thesis" },
@@ -53,8 +39,8 @@ export const chapters: Chapter[] = [
     kicker: { de: "Fraunhofer · else42", en: "Fraunhofer · else42" },
     title: { de: "Digitale Zwillinge", en: "Digital twins" },
     text: {
-      de: "Neben dem Studium habe ich am Fraunhofer IPMS Messdaten verarbeitet und visualisiert. Aus diesem Umfeld ist die Firma else42 entstanden, bei der ich nach dem Studium als Fullstack-Entwickler geholfen habe, digitale Zwillinge für erneuerbare Energien zu bauen, wie z. B. Windräder, Solarparks und Batteriespeicher als 3D-Modelle im Browser.",
-      en: "Alongside my studies I processed and visualized measurement data at Fraunhofer IPMS. That environment gave rise to the company else42, where after graduating I helped build digital twins for renewable energy as a full-stack developer, such as wind turbines, solar parks and battery storage as 3D models in the browser.",
+      de: "Neben dem Studium war ich am Fraunhofer IPMS und habe dort an internen Tools für Messdaten gearbeitet. Aus diesem Umfeld ist else42 entstanden, wo ich erst als Werkstudent und nach dem Studium als Software Engineer weitergemacht habe. Wir haben digitale Zwillinge für erneuerbare Energien gebaut: Wind- und Solarparks oder Batteriespeicher als 3D-Modell im Browser, an dem Betreiber ihre Daten besser verstehen und Probleme schneller finden. An Planung und Umsetzung war ich als Lead maßgeblich beteiligt.",
+      en: "Alongside my studies I worked at Fraunhofer IPMS on internal tools for measurement data. That is where else42 came from, and I carried on there, first as a working student and after graduating as a software engineer. We built digital twins for renewable energy: wind and solar parks or battery storage as 3D models in the browser, helping operators understand their data and find problems faster. As lead, I played a key part in planning and building them.",
     },
     links: [],
   },
@@ -67,8 +53,8 @@ export const chapters: Chapter[] = [
     },
     title: { de: "Eine souveräne Cloud für Europa", en: "A sovereign cloud for Europe" },
     text: {
-      de: "Bei SAP baue ich an einer souveränen Open-Source-Cloud, für die SAP-Rechenzentren genauso wie für Kunden mit eigenen Rechenzentren. Ich arbeite am Scheduling-Service Cortex, der VMs auf Hosts verteilt und auch Failover und Reservierungen für Kunden übernimmt. Gebaut wird cloud native: Ich schreibe Kubernetes-Operatoren und trage zu Open-Source-Projekten wie Perses bei. Mein Schwerpunkt ist Usage Reporting und Prognose mit Prometheus und Perses. Dafür wurde ich mit dem SAP GCO Stride Award ausgezeichnet.",
-      en: "At SAP I build a sovereign open-source cloud, for SAP's data centres as well as for customers with their own. I work on Cortex, the scheduling service that places VMs on hosts and also handles failover and reservations for customers. Everything is cloud native: I write Kubernetes operators and contribute to open-source projects like Perses. My focus is usage reporting and forecasting with Prometheus and Perses, which earned me the SAP GCO Stride Award.",
+      de: "Heute bin ich Cloud Native Developer bei SAP und arbeite vor allem an Cortex. Das ist ein Scheduling-Service, den wir als Teil eines EU-Projekts für eine souveräne europäische Open-Source-Cloud bauen. Er entscheidet, wo im Rechenzentrum eine VM landet. Dafür entwickeln wir Kubernetes-Operatoren, die das Workload-Management in unserer Infrastruktur übernehmen. Daneben arbeite ich an einer Lösung, die sichtbar macht, wie ausgelastet unsere Rechenzentren gerade sind. Visualisiert wird das mit Perses, einem Open-Source-Tool für Monitoring-Dashboards. Dafür fehlende Features im damals noch recht jungen Perses habe ich selbst beigetragen. Für diese Lösung wurde ich mit dem SAP-internen Stride Award ausgezeichnet.",
+      en: "Today I am a cloud native developer at SAP, working mainly on Cortex, a scheduling service we are building as part of an EU project for a sovereign European open-source cloud. It decides where in the data center a VM lands. To do that, we build Kubernetes operators that handle workload management across our infrastructure. I am also working on a solution that shows how busy our data centers are right now. It is visualized with Perses, an open-source tool for monitoring dashboards. Features the still fairly young Perses was missing back then, I contributed myself. This solution earned me SAP's internal Stride Award.",
     },
     links: [
       { label: "Cortex", href: "https://github.com/cobaltcore-dev/cortex" },
