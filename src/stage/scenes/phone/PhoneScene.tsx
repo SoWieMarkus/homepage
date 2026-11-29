@@ -14,6 +14,7 @@ import { mountPose, PHONE_HERO, PHONE_SCALE } from "../bike/bike";
 import { flightEase, flightPose, flightProgress, groundForPhone, phonePresence, phoneRig } from "./flight";
 import { openCvOverlay } from "../../../cv/CvOverlay";
 import { PhoneScreen } from "./screen";
+import { heroSlot, narrowPhoneFrame } from "./slot";
 import { ui } from "../../../content/ui";
 import { showHud } from "../../Hud";
 
@@ -23,6 +24,8 @@ const SCREEN_W = 0.46;
 const SCREEN_H = 0.935;
 const INDEX = sceneIndex("phone");
 const FOV = 32;
+/** Below this width the welcome text carries the tap hint. */
+const NARROW_HINT = 767;
 
 const KEYS: Record<string, "up" | "down" | "left" | "right"> = {
   ArrowUp: "up",
@@ -32,12 +35,13 @@ const KEYS: Record<string, "up" | "down" | "left" | "right"> = {
 };
 
 /**
- * Beside the welcome text: about 60 % of the screen height on desktop,
- * smaller and below the text on phones, never wider than its column.
+ * Beside the welcome text: about 60 % of the screen height on desktop; on
+ * phones in the space left below the text, never wider than its column.
  */
 function camera({ aspect, narrow }: View): CameraPose {
   const span = 2 * Math.tan(((FOV / 2) * Math.PI) / 180);
-  const heightShare = narrow ? 0.3 : 0.62;
+  const below = narrowPhoneFrame(heroSlot.textBottom);
+  const heightShare = narrow ? below.heightShare : 0.62;
   const widthShare = narrow ? 0.46 : 0.3;
   const h = PHONE.height * PHONE_SCALE;
   const w = PHONE.width * PHONE_SCALE;
@@ -47,7 +51,7 @@ function camera({ aspect, narrow }: View): CameraPose {
     position: [x, y + 0.003, z + d],
     target: [x, y, z],
     fov: FOV,
-    frame: narrow ? [0.5, 0.73] : [0.72, 0.52],
+    frame: narrow ? [0.5, below.y] : [0.72, 0.52],
   };
 }
 
@@ -129,12 +133,13 @@ export function PhoneScene() {
     g.getWorldPosition(phoneRig.position);
 
     // until the first tap, a hint under the phone says it can be used
+    // (on phones the welcome text says so; there is no room below)
     const lang = document.documentElement.lang === "en" ? "en" : "de";
     hintAt
       .set(0, -PHONE.height / 2 - 0.08, 0)
       .multiplyScalar(PHONE_SCALE)
       .applyMatrix4(g.matrixWorld);
-    const hint = here() && screen.interactive && !tapped.current ? 1 : 0;
+    const hint = here() && screen.interactive && !tapped.current && size.width > NARROW_HINT ? 1 : 0;
     showHud(hintAt, eye, size, `${ui.tapPhone[lang]} ↑`, hint, { id: "phone-tap", anchor: "below" });
   });
 

@@ -11,8 +11,8 @@ export const profile = {
   picture: "/images/profile-picture.jpeg",
   role: "Cloud Native Developer @ SAP Cloud Infrastructure",
   tagline: {
-    de: "Ich baue am liebsten Dinge, die Leute wirklich benutzen. Angefangen hat das mit Android-Apps, die ich mir selbst beigebracht habe, heute ist es Cloud-Infrastruktur bei SAP.",
-    en: "I like building things people actually use. It started with Android apps I taught myself to write, and today it is cloud infrastructure at SAP.",
+    de: "Ich habe mir das Programmieren zunächst selbst beigebracht und mit Java eigene Android-Apps entwickelt. Seitdem habe ich nahezu alle Bereiche der Softwareentwicklung erkundet – von digitalen Zwillingen bis hin zu Services für Cloud-Infrastrukturen.",
+    en: "I taught myself programming through Java and Android development. Since then, I've worked across a wide range of technologies and domains, from digital twins to cloud infrastructure.",
   } satisfies Localized,
   /** The handful of skills shown on the opening screen. */
   skills: [

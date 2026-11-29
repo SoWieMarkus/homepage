@@ -4,6 +4,7 @@ export const ui = {
   skipToCv: { de: "Direkt zum Lebenslauf", en: "Skip to CV" },
   scrollHint: { de: "Scrollen", en: "Scroll" },
   tapPhone: { de: "Tipp aufs Handy", en: "Tap the phone" },
+  tryPhone: { de: "Tipp aufs Handy und probier meine Apps aus", en: "Tap the phone and try my apps" },
   cvOverlayTitle: { de: "Lebenslauf in Kürze", en: "CV at a glance" },
   fullCv: { de: "Ganzer Lebenslauf", en: "Full CV" },
   close: { de: "Schließen", en: "Close" },

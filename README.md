@@ -1,8 +1,33 @@
 # Homepage
 
-My personal homepage at [sowiemark.us](https://sowiemark.us): a scroll-driven story through my career, rendered with Three.js, followed by a classic CV with projects and the tech behind them.
+My personal homepage at [sowiemark.us](https://sowiemark.us). It tells how I got from Android apps to cloud infrastructure in a few 3D scenes, then switches to a classic CV with my projects.
 
-Built with React, TypeScript, Vite and [React Three Fiber](https://r3f.docs.pmnd.rs/).
+Built with React, TypeScript, Vite, [three.js](https://threejs.org/) and [React Three Fiber](https://r3f.docs.pmnd.rs/).
+
+![Opening screen with the phone](docs/screenshots/hero.webp)
+
+|                                                                                                                   |                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| ![The green wave chapter: a rider on a road bike with the phone on the handlebar](docs/screenshots/thesis.webp)   | ![The digital twins chapter: a wind turbine and a solar field on a hill](docs/screenshots/twins.webp) |
+| ![The cloud chapter: a data center hall as a point cloud, with a VM being scheduled](docs/screenshots/cloud.webp) | ![The project cards of the CV](docs/screenshots/projects.webp)                                        |
+
+## How it works
+
+One fixed WebGL canvas (the stage) sits behind the page. Each chapter of the story is a normal section of the page that scrolls by, and each one has a scene on the stage:
+
+| Section       | Scene                                                                      |
+| ------------- | -------------------------------------------------------------------------- |
+| Hero          | A phone that types code and opens the apps I built                         |
+| Thesis        | A road bike with the phone on the handlebar, riding a green wave of lights |
+| Digital twins | A wind turbine and a solar field with live readings                        |
+| Cloud         | A data center where Cortex places VMs on hosts                             |
+| CV            | A slowly turning starfield behind the CV and the project cards             |
+
+Scrolling only decides which scene the page wants. The **director** (`src/stage/director.ts`) plays the transitions at their own speed, so a fast scroll never skips or scrubs an animation. Between two scenes the objects dissolve into a point cloud that flies over and forms the next scene (`src/stage/morph/`). The phone is the exception: it flies straight onto the bike's handlebar while the bike builds up around it.
+
+Each scene lives in `src/stage/scenes/<name>/` and keeps its animation as pure functions of time (`loop.ts`), which keeps them testable.
+
+Without WebGL the chapters fall back to plain text. With `prefers-reduced-motion` the transitions become quick cuts.
 
 ## Development
 
@@ -11,26 +36,27 @@ npm install
 npm run dev
 ```
 
-| Script              | What it does                                   |
-| ------------------- | ---------------------------------------------- |
-| `npm run dev`       | Dev server with hot reload                     |
-| `npm run build`     | Typecheck and production build into `dist/`    |
-| `npm run preview`   | Serve the production build locally             |
-| `npm run fmt`       | Format everything with oxfmt                   |
-| `npm run fmt:check` | Check formatting (CI)                          |
-| `npm run lint`      | Lint with oxlint                               |
-| `npm run typecheck` | `tsc` without emitting                         |
-| `npm test`          | Unit tests with Vitest (data integrity, utils) |
+| Script              | What it does                                  |
+| ------------------- | --------------------------------------------- |
+| `npm run dev`       | Dev server with hot reload                    |
+| `npm run build`     | Typecheck and production build into `dist/`   |
+| `npm run preview`   | Serve the production build locally            |
+| `npm run fmt`       | Format everything with oxfmt                  |
+| `npm run fmt:check` | Check formatting (CI)                         |
+| `npm run lint`      | Lint with oxlint                              |
+| `npm run typecheck` | `tsc` without emitting                        |
+| `npm test`          | Unit tests with Vitest (content, scene logic) |
 
 ## Content
 
 All texts live in typed modules under `src/content/`, in German and English:
 
-- `cv.ts`: profile, work, education, projects
+- `cv.ts`: profile, the skills on the opening screen, work, education, projects
+- `story.ts`: the story chapters
 - `skills.ts`: technologies with icon and category
 - `ui.ts`: interface strings
 
-Images and icons are served from `public/`. The content tests check that every referenced skill and asset exists.
+Images, icons and project screenshots are served from `public/`. The content tests check that every referenced skill and asset exists.
 
 ## Deployment
 

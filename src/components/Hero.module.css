@@ -87,9 +87,14 @@
   display: none;
 }
 
+.tryPhone {
+  margin-top: 16px;
+  color: var(--accent);
+}
+
 .hint {
   align-self: flex-start;
-  margin-top: 32px;
+  margin-top: 16px;
   color: var(--ink-dim);
   text-decoration: none;
 }
@@ -157,9 +162,14 @@
     display: inline;
   }
 
-  .hint {
-    align-self: center;
-    margin-top: 6px;
+  .tryPhone {
+    margin-top: 4px;
     font-size: 0.85rem;
+    text-wrap: balance;
+  }
+
+  /* on phones the phone below takes the room; scrolling needs no hint there */
+  .hint {
+    display: none;
   }
 }
