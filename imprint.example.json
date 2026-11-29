@@ -1,0 +1,5 @@
+{
+  "name": "Max Mustermann",
+  "address": ["Musterstraße 1", "01234 Musterstadt", "Deutschland"],
+  "email": "mail@example.com"
+}

@@ -17,4 +17,12 @@ export const ui = {
   code: { de: "Code", en: "Code" },
   visit: { de: "Ansehen", en: "Visit" },
   screenshot: { de: "Screenshot", en: "Screenshot" },
+  imprint: { de: "Impressum", en: "Imprint" },
+  imprintLegal: { de: "Angaben gemäß § 5 DDG", en: "Information according to § 5 DDG" },
+  imprintMissing: {
+    de: "Das Impressum ist gerade nicht verfügbar.",
+    en: "The imprint is not available right now.",
+  },
+  contact: { de: "Kontakt", en: "Contact" },
+  loading: { de: "Lädt …", en: "Loading …" },
 } satisfies Record<string, Localized | Record<string, Localized>>;

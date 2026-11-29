@@ -57,4 +57,12 @@ docker pull ghcr.io/sowiemarkus/homepage:latest
 docker run -p 2025:2025 ghcr.io/sowiemarkus/homepage:latest
 ```
 
+The imprint is not part of the image. The footer link loads `/imprint.json` at runtime, so mount the file into the web root (format: [`imprint.example.json`](imprint.example.json)):
+
+```bash
+docker run -p 2025:2025 -v ./imprint.json:/usr/share/nginx/html/imprint.json:ro ghcr.io/sowiemarkus/homepage:latest
+```
+
+For local development, put it at `public/imprint.json` (ignored by git and Docker).
+
 Link previews (Open Graph) need absolute URLs, so the build adds `og:url`, a canonical link and an absolute `og:image` for `https://sowiemark.us`. The repository variable `SITE_URL` overrides that domain. The preview image is `public/og.png` (1200×630).
