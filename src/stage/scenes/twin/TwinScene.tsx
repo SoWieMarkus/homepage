@@ -407,14 +407,11 @@ export function TwinScene() {
     );
     const pvX = PV.rowX + ((PV.rows - 1) * PV.rowGap) / 2;
     at.set(pvX, hill(pvX, 0) + 8, 0);
-    showHud(
-      at,
-      eye,
-      size,
-      `PV FIELD  ${Math.round(st.pvKW)} kW\n${Math.round(st.irradiance)} W/m²`,
-      labels,
-      { id: "twin-pv", anchor: "right", bars: sparkline(st.s) },
-    );
+    showHud(at, eye, size, `PV FIELD  ${Math.round(st.pvKW)} kW\n${Math.round(st.irradiance)} W/m²`, labels, {
+      id: "twin-pv",
+      anchor: "right",
+      bars: sparkline(st.s),
+    });
   });
 
   const n = M.nacelle;
