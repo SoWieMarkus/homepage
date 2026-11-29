@@ -57,4 +57,4 @@ docker pull ghcr.io/sowiemarkus/homepage:latest
 docker run -p 2025:2025 ghcr.io/sowiemarkus/homepage:latest
 ```
 
-Link previews (Open Graph) need absolute URLs. Set the repository variable `SITE_URL` (e.g. `https://example.com`) and the build adds `og:url`, a canonical link and an absolute `og:image`. Without it the tags stay relative. The preview image is `public/og.png` (1200×630).
+Link previews (Open Graph) need absolute URLs, so the build adds `og:url`, a canonical link and an absolute `og:image` for `https://sowiemark.us`. The repository variable `SITE_URL` overrides that domain. The preview image is `public/og.png` (1200×630).

@@ -14,11 +14,11 @@ function buildRev(): string {
 }
 
 /**
- * Link previews need absolute URLs. With SITE_URL set (e.g. https://example.com),
- * og:image becomes absolute and og:url is added.
+ * Link previews need absolute URLs, so og:image is made absolute and og:url plus a
+ * canonical link are added. SITE_URL overrides the default domain.
  */
 function siteUrl(): Plugin {
-  const base = process.env.SITE_URL?.replace(/\/$/, "");
+  const base = (process.env.SITE_URL || "https://sowiemark.us").replace(/\/$/, "");
   return {
     name: "site-url",
     transformIndexHtml(html) {

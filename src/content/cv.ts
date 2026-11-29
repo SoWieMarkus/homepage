@@ -77,8 +77,8 @@ export const work: WorkEntry[] = [
     end: "2023-09",
     skills: ["flutter", "dart", "python", "docker"],
     description: {
-      de: "Mitentwicklung der PrioBike-App für Radfahrende in Hamburg, unter anderem die Vorberechnung von Kartendaten.",
-      en: "Helped develop the PrioBike app for cyclists in Hamburg, including precomputing its map data.",
+      de: "Mitentwicklung der PrioBike-App für Radfahrende in Hamburg. Dabei habe ich Kartendaten vorberechnet, etwa Unfallschwerpunkte, wofür mir der Geoinformatik-Teil meines Studiums zugutekam.",
+      en: "Helped develop the PrioBike app for cyclists in Hamburg. Among other things I precomputed its map data, such as accident hotspots, drawing on the geoinformatics part of my degree.",
     },
   },
   {
@@ -270,8 +270,8 @@ export const projects: Project[] = [
     skills: ["flutter", "dart", "python", "docker"],
     chapter: "thesis",
     description: {
-      de: "App für Radfahrende in Hamburg. Sie sagt voraus, wann die nächste Ampel grün wird, und empfiehlt das passende Tempo. Ich habe an der App mitentwickelt und unter anderem Kartendaten vorberechnet.",
-      en: "An app for cyclists in Hamburg. It predicts when the next light turns green and suggests the speed to catch it. I helped develop the app and, among other things, precomputed its map data.",
+      de: "App für Radfahrende in Hamburg. Sie sagt voraus, wann die nächste Ampel grün wird, und empfiehlt das passende Tempo. Ich habe an der App mitentwickelt und Kartendaten vorberechnet, etwa Unfallschwerpunkte, wofür mir der Geoinformatik-Teil meines Studiums zugutekam.",
+      en: "An app for cyclists in Hamburg. It predicts when the next light turns green and suggests the speed to catch it. I helped develop the app and precomputed its map data, such as accident hotspots, drawing on the geoinformatics part of my degree.",
     },
   },
   {
