@@ -14,17 +14,22 @@ export function Hero() {
   // the phone only exists on the stage
   const [webgl] = useState(hasWebGL);
   const text = useRef<HTMLDivElement>(null);
+  const slot = useRef<HTMLDivElement>(null);
 
-  // tell the phone camera where the text ends, so on phones it stands below it
+  // tell the phone camera where the text ends and, on phones, where its slot below it is
   useLayoutEffect(() => {
     const el = text.current;
     if (!el) return;
     const measure = () => {
       heroSlot.textBottom = (el.offsetTop + el.offsetHeight) / window.innerHeight;
+      const box = slot.current?.getBoundingClientRect();
+      heroSlot.slotTop = box ? box.top + window.scrollY : 0;
+      heroSlot.slotHeight = box?.height ?? 0;
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
+    if (slot.current) observer.observe(slot.current);
     window.addEventListener("resize", measure);
     return () => {
       observer.disconnect();
@@ -75,6 +80,8 @@ export function Hero() {
           {t(ui.scrollHint)} ↓
         </a>
       </div>
+      {/* phones: room for the phone below the text, so it scrolls in before the story starts */}
+      {webgl && <div className={styles.phoneSlot} ref={slot} aria-hidden="true" />}
     </section>
   );
 }

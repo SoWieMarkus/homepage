@@ -32,13 +32,13 @@ const KEYS: Record<string, "up" | "down" | "left" | "right"> = {
 
 /**
  * Beside the welcome text: about 60 % of the screen height on desktop; on
- * phones in the space left below the text, never wider than its column.
+ * phones in its slot below the text, scrolling up with the page.
  */
 function camera({ aspect, narrow }: View): CameraPose {
   const span = 2 * Math.tan(((FOV / 2) * Math.PI) / 180);
-  const below = narrowPhoneFrame(heroSlot.textBottom);
+  const below = narrowPhoneFrame(heroSlot, window.scrollY, window.innerHeight);
   const heightShare = narrow ? below.heightShare : 0.62;
-  const widthShare = narrow ? 0.46 : 0.3;
+  const widthShare = narrow ? 0.62 : 0.3;
   const h = PHONE.height * PHONE_SCALE;
   const w = PHONE.width * PHONE_SCALE;
   const d = Math.max(h / (heightShare * span), w / (widthShare * span * aspect));

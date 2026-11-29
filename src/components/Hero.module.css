@@ -103,8 +103,24 @@
   color: var(--accent);
 }
 
+/* room for the phone below the text, phones only */
+.phoneSlot {
+  display: none;
+  pointer-events: none;
+}
+
 /* phones: text on top, the phone below it */
 @media (max-width: 767px) {
+  /* the phone scrolls in below the text; the story only starts once it has passed the middle */
+  .hero {
+    padding-bottom: 10svh;
+  }
+
+  .phoneSlot {
+    display: block;
+    height: 72svh;
+  }
+
   .text {
     justify-content: flex-start;
     gap: 10px;
