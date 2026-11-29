@@ -42,7 +42,7 @@ export function Story() {
             >
               <div className={styles.panel} data-active={target === sceneIndex(scene) || !webgl}>
                 <p className={`mono ${styles.kicker}`}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <span>{chapter.kicker ? t(chapter.kicker) : String(i + 1).padStart(2, "0")}</span>
                   <span>{chapter.year}</span>
                 </p>
                 <h2 id={`chapter-${chapter.id}`} className={styles.title}>
