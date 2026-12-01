@@ -79,6 +79,7 @@ export function PhoneScene() {
     const apps = projects
       .filter((p) => p.chapter === "android" && p.repository)
       .map((p) => ({
+        id: p.id,
         title: p.title,
         thumbnail: p.thumbnail,
         href: p.repository ?? "",
