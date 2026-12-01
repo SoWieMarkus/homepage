@@ -3,6 +3,7 @@ import { AMBIENT } from "../../ambient";
 import { smoothstep } from "../../lib/ease";
 import type { SceneId } from "../../scenes";
 import { departures } from "./departures";
+import { leaderboard } from "./leaderboard";
 import { RideClip } from "./rideClip";
 import { createGame, directionTowards, move, type GameState } from "./game";
 import {
@@ -25,6 +26,8 @@ import {
 } from "./layout";
 
 export interface ScreenApp {
+  /** Project id, picks what the store view shows. */
+  id: string;
   title: string;
   thumbnail: string;
   href: string;
@@ -480,7 +483,7 @@ export class PhoneScreen {
     ctx.lineCap = "butt";
   }
 
-  /** DVB Fahrplan: a live-ish departure board and the way to the store. */
+  /** Store detail: a glimpse of the app and the way to the store. */
   private drawStore(time: number) {
     const { ctx } = this;
     const app = this.apps[this.detail];
@@ -491,6 +494,59 @@ export class PhoneScreen {
     ctx.fillStyle = C.ink;
     ctx.font = `600 38px ${SANS}`;
     ctx.fillText(app?.title ?? "", 40, 196);
+
+    if (app?.id === "dvb") this.drawDepartures(time);
+    else if (app?.id === "cotd") this.drawLeaderboard();
+
+    const s = STORE_BUTTON;
+    ctx.fillStyle = C.accent;
+    ctx.fillRect(s.x, s.y, s.w, s.h);
+    ctx.fillStyle = "#1a0f02";
+    ctx.font = `600 22px ${SANS}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Get it on Google Play ↗", s.x + s.w / 2, s.y + s.h / 2);
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    this.button(CODE_BUTTON, "code on GitHub ↗");
+  }
+
+  /** COTD Leaderboard: the players with the most cup wins. */
+  private drawLeaderboard() {
+    const { ctx } = this;
+    ctx.fillStyle = C.dim;
+    ctx.font = `400 18px ${MONO}`;
+    ctx.fillText("Cup of the Day · wins", 40, 232);
+
+    const top = 262;
+    const rowH = 92;
+    const medals = ["#f2c14e", "#c9d2d8", "#c98a4b"];
+    leaderboard().forEach((p, i) => {
+      const y = top + i * rowH;
+      ctx.fillStyle = C.line;
+      ctx.fillRect(40, y + rowH - 1, SCREEN.width - 80, 1);
+      // rank badge, podium in medal colours
+      ctx.fillStyle = medals[i] ?? C.panel;
+      ctx.fillRect(40, y + 24, 64, 44);
+      ctx.fillStyle = i < medals.length ? "#101418" : C.ink;
+      ctx.font = `600 24px ${SANS}`;
+      ctx.textAlign = "center";
+      ctx.fillText(String(p.rank), 72, y + 55);
+      ctx.textAlign = "left";
+      ctx.fillStyle = C.ink;
+      ctx.font = `500 23px ${SANS}`;
+      ctx.fillText(p.player, 124, y + 55);
+      ctx.textAlign = "right";
+      ctx.fillStyle = i === 0 ? C.accent : C.ink;
+      ctx.font = `500 22px ${MONO}`;
+      ctx.fillText(`${p.wins}×`, SCREEN.width - 40, y + 55);
+      ctx.textAlign = "left";
+    });
+  }
+
+  /** DVB Fahrplan: a live-ish departure board. */
+  private drawDepartures(time: number) {
+    const { ctx } = this;
     ctx.fillStyle = C.dim;
     ctx.font = `400 18px ${MONO}`;
     ctx.fillText("Dresden · Hauptbahnhof", 40, 232);
@@ -518,18 +574,6 @@ export class PhoneScreen {
       ctx.fillText(d.minutes === 0 ? "now" : `${d.minutes} min`, SCREEN.width - 40, y + 55);
       ctx.textAlign = "left";
     });
-
-    const s = STORE_BUTTON;
-    ctx.fillStyle = C.accent;
-    ctx.fillRect(s.x, s.y, s.w, s.h);
-    ctx.fillStyle = "#1a0f02";
-    ctx.font = `600 22px ${SANS}`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("Get it on Google Play ↗", s.x + s.w / 2, s.y + s.h / 2);
-    ctx.textBaseline = "alphabetic";
-    ctx.textAlign = "left";
-    this.button(CODE_BUTTON, "code on GitHub ↗");
   }
 
   private drawCover(img: HTMLImageElement, r: Rect) {

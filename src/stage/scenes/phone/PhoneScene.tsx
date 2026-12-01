@@ -1,4 +1,3 @@
-import { RoundedBox } from "@react-three/drei";
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { Euler, type Group, Quaternion, Vector3 } from "three";
@@ -6,6 +5,7 @@ import { projects } from "../../../content/cv";
 import { directorNow, goTo, sceneTime } from "../../director";
 import { resting } from "../../flow";
 import { mulberry32 } from "../../lib/random";
+import { slabGeometry } from "../../lib/slab";
 import { disc } from "../../morph/sample";
 import { palette } from "../../palette";
 import { type CameraPose, useScene, type View } from "../../registry";
@@ -22,6 +22,10 @@ const SCREEN_W = 0.46;
 const SCREEN_H = 0.935;
 const INDEX = sceneIndex("phone");
 const FOV = 32;
+
+// big screen corners, edges rounded within the thin body
+const body = slabGeometry(PHONE.width, PHONE.height, PHONE.depth, 0.045, 0.022);
+const bump = slabGeometry(0.16, 0.2, 0.012, 0.02, 0.005);
 
 const KEYS: Record<string, "up" | "down" | "left" | "right"> = {
   ArrowUp: "up",
@@ -79,6 +83,7 @@ export function PhoneScene() {
     const apps = projects
       .filter((p) => p.chapter === "android" && p.repository)
       .map((p) => ({
+        id: p.id,
         title: p.title,
         thumbnail: p.thumbnail,
         href: p.repository ?? "",
@@ -147,14 +152,14 @@ export function PhoneScene() {
     } else window.open(result.open, "_blank", "noopener,noreferrer");
   };
 
-  const { width, height, depth } = PHONE;
+  const { width, depth } = PHONE;
   return (
     <group ref={root}>
       <group ref={pose}>
         <group scale={PHONE_SCALE}>
-          <RoundedBox args={[width, height, depth]} radius={0.045} smoothness={4}>
+          <mesh geometry={body}>
             <meshStandardMaterial color={palette.surface} roughness={0.55} metalness={0.1} />
-          </RoundedBox>
+          </mesh>
           {/* display */}
           <mesh
             position={[0, 0, depth / 2 + 0.0008]}
@@ -175,9 +180,9 @@ export function PhoneScene() {
             <meshStandardMaterial color={palette.surfaceDark} />
           </mesh>
           {/* camera bump */}
-          <RoundedBox args={[0.16, 0.2, 0.012]} radius={0.02} position={[-0.12, 0.36, -depth / 2 - 0.006]}>
+          <mesh geometry={bump} position={[-0.12, 0.36, -depth / 2 - 0.006]}>
             <meshStandardMaterial color={palette.surfaceDark} roughness={0.4} />
-          </RoundedBox>
+          </mesh>
         </group>
       </group>
     </group>

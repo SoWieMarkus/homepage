@@ -42,8 +42,8 @@ export const work: WorkEntry[] = [
     start: "2025-05",
     skills: ["go", "kubernetes", "helm", "openstack", "docker", "postgresql"],
     description: {
-      de: "Entwicklung an Cortex, einem Scheduling-Service für eine souveräne europäische Open-Source-Cloud (EU-Projekt), der entscheidet, wo VMs im Rechenzentrum landen, umgesetzt mit Kubernetes-Operatoren. Dazu eine Lösung, die die Auslastung der Rechenzentren sichtbar macht, mit Dashboards im Open-Source-Tool Perses, zu dem ich auch beitrage.",
-      en: "Working on Cortex, a scheduling service for a sovereign European open-source cloud (an EU project) that decides where VMs land in the data center, built with Kubernetes operators. Plus a solution that shows how busy the data centers are, with dashboards in the open-source tool Perses, which I also contribute to.",
+      de: "Entwicklung an Cortex, einem Scheduling-Service für eine souveräne europäische Open-Source-Cloud (EU-Projekt), der entscheidet, wo VMs im Rechenzentrum landen, umgesetzt mit Kubernetes-Operatoren. Dazu eine Lösung, die die aktuelle Auslastung der Rechenzentren sichtbar macht und prognostiziert, wie sie sich entwickeln wird, als Grundlage für die Kapazitätsplanung. Die Dashboards dafür laufen im Open-Source-Tool Perses, zu dem ich auch beitrage.",
+      en: "Working on Cortex, a scheduling service for a sovereign European open-source cloud (an EU project) that decides where VMs land in the data center, built with Kubernetes operators. Plus a solution that shows how busy the data centers are and forecasts how their utilization will develop, as a basis for capacity planning. Its dashboards run in the open-source tool Perses, which I also contribute to.",
     },
   },
   {
