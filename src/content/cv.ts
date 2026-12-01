@@ -53,16 +53,7 @@ export const work: WorkEntry[] = [
     location: dresden,
     start: "2024-01",
     end: "2025-04",
-    skills: [
-      "threejs",
-      "angular",
-      "react",
-      "typescript",
-      "nodejs",
-      "postgresql",
-      "electron",
-      "playwright",
-    ],
+    skills: ["threejs", "angular", "react", "typescript", "nodejs", "postgresql", "electron", "playwright"],
     description: {
       de: "Als Lead maßgeblich an Planung und Umsetzung digitaler Zwillinge für Wind- und Solarparks und Batteriespeicher beteiligt, vom Backend bis zur 3D-Ansicht mit Three.js. Daneben ein Electron-Tool für automatisierte Tests.",
       en: "As lead, played a key part in planning and building digital twins of wind and solar parks and battery storage, from the backend to the 3D view in Three.js. On the side, an Electron tool for automated testing.",
