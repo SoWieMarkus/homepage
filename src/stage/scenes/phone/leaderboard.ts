@@ -10,12 +10,12 @@ export interface LeaderboardEntry {
 }
 
 const PLAYERS: [player: string, wins: number][] = [
-  ["Kurvenkratzer", 214],
-  ["noBrakeNils", 187],
-  ["Pixelpilot", 159],
-  ["ElbeDrifter", 132],
-  ["SpeedyKarla", 118],
-  ["TurboTobi", 97],
+  ["GranaDyy", 214],
+  ["Scrapie", 187],
+  ["h3llomarc", 159],
+  ["rioluTM", 132],
+  ["Torsten", 118],
+  ["PhilippGuy", 97],
 ];
 
 /** The top `count` players, most cup wins first. */
