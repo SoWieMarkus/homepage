@@ -167,6 +167,20 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "narfy-market",
+    title: "narfy.market",
+    kind: { de: "Side Project", en: "Side project" },
+    start: "2026-11",
+    thumbnail: "/images/narfy-market.png",
+    screenshots: ["/images/screenshots/narfy-market-markets.webp"],
+    repository: "https://github.com/narfsquad/narfy-market",
+    skills: ["go", "react", "typescript", "threejs", "sqlite", "docker"],
+    description: {
+      de: "Ein Prognosemarkt für die Narfsquad, einen Gaming-Verein. Nach dem Login über Discord wettet man mit der Spielwährung Copium auf alles Mögliche: Ja/Nein-Fragen, Multiple Choice oder Schätzfragen, bei denen mehr bekommt, wer näher dran liegt.",
+      en: "A prediction market for the Narfsquad, a gaming club. Log in with Discord and bet Copium, a play-money currency, on just about anything: yes/no questions, multiple choice, or guess-the-number markets where closer guesses pay out more.",
+    },
+  },
+  {
     id: "batteryvision3d",
     title: "BatteryVision3D",
     kind: { de: "Kundenprojekt", en: "Client project" },
