@@ -167,7 +167,7 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "narfy-market",
+    id: "narfy.market",
     title: "narfy.market",
     kind: { de: "Side Project", en: "Side project" },
     start: "2026-11",
@@ -176,8 +176,8 @@ export const projects: Project[] = [
     repository: "https://github.com/narfsquad/narfy-market",
     skills: ["go", "react", "typescript", "threejs", "sqlite", "docker"],
     description: {
-      de: "Ein Prognosemarkt für die Narfsquad, einen Gaming-Verein. Nach dem Login über Discord wettet man mit der Spielwährung Copium auf alles Mögliche: Ja/Nein-Fragen, Multiple Choice oder Schätzfragen, bei denen mehr bekommt, wer näher dran liegt.",
-      en: "A prediction market for the Narfsquad, a gaming club. Log in with Discord and bet Copium, a play-money currency, on just about anything: yes/no questions, multiple choice, or guess-the-number markets where closer guesses pay out more.",
+      de: "Ein Prognosemarkt für meinen Freundeskreis. Nach dem Login über Discord wettet man mit einer imaginären Spielwährung auf alles Mögliche was nächsten Jahr passieren kann/wird.",
+      en: "A prediction market for my friends and myself. Log in with Discord and bet a imaginary currency on anything that can happen in the next year.",
     },
   },
   {
