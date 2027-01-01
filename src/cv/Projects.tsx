@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { SectionTitle } from "../components/SectionTitle";
 import { visibleProjects } from "../content/cv";
-import { byStart, formatRange } from "../content/dates";
+import { formatRange } from "../content/dates";
 import type { Localized } from "../content/types";
 import { ui } from "../content/ui";
 import { useLang } from "../i18n/LangContext";
 import styles from "./Projects.module.css";
 import { TechChip } from "./TechChip";
 
-const projects = visibleProjects.toSorted(byStart);
-/** Projects shown before "Show all": two rows on a wide screen. */
-const FIRST = 6;
+/** Projects shown before "Show all": three rows on a wide screen. */
+const FIRST = 9;
 
 /** Names the place a project's link leads to. */
 function linkLabel(url: string): Localized {
@@ -23,7 +22,7 @@ function linkLabel(url: string): Localized {
 export function Projects() {
   const { t, lang } = useLang();
   const [all, setAll] = useState(false);
-  const shown = all ? projects : projects.slice(0, FIRST);
+  const shown = all ? visibleProjects : visibleProjects.slice(0, FIRST);
 
   return (
     <section className={styles.section} aria-labelledby="projects">
@@ -94,7 +93,7 @@ export function Projects() {
           );
         })}
       </ul>
-      {projects.length > FIRST && (
+      {visibleProjects.length > FIRST && (
         <button
           type="button"
           className={styles.more}

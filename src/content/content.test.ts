@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { byRecency, formatMonth, formatRange } from "./dates";
-import { education, profile, projects, work } from "./cv";
+import { byRecency, byStart, formatMonth, formatRange } from "./dates";
+import { education, pinnedProjects, profile, projects, visibleProjects, work } from "./cv";
 import { isSkillId, skills } from "./skills";
 
 const publicDir = join(import.meta.dirname, "../../public");
@@ -34,6 +34,19 @@ describe("content", () => {
   it("has unique ids", () => {
     const ids = projects.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("pins only known projects, each once", () => {
+    const ids = new Set(projects.map((p) => p.id));
+    expect(pinnedProjects.filter((id) => !ids.has(id))).toEqual([]);
+    expect(new Set(pinnedProjects).size).toBe(pinnedProjects.length);
+  });
+
+  it("shows pinned projects first, then the newest", () => {
+    const ids = visibleProjects.map((p) => p.id);
+    expect(ids.slice(0, pinnedProjects.length)).toEqual(pinnedProjects);
+    const rest = visibleProjects.slice(pinnedProjects.length);
+    expect(rest).toEqual(rest.toSorted(byStart));
   });
 });
 

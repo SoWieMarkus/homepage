@@ -1,3 +1,4 @@
+import { byStart } from "./dates";
 import type { SkillId } from "./skills";
 import type { EducationEntry, Localized, Project, WorkEntry } from "./types";
 
@@ -334,4 +335,15 @@ export const projects: Project[] = [
   },
 ];
 
-export const visibleProjects = projects.filter((p) => !p.draft || import.meta.env.DEV);
+/** Ids of the projects shown first, in this order; the others follow, newest first. */
+export const pinnedProjects = ["cortex", "windsight3d", "wheelgpt", "dvb", "priobike", "thesis"];
+
+const pinRank = (p: Project) => {
+  const i = pinnedProjects.indexOf(p.id);
+  return i === -1 ? pinnedProjects.length : i;
+};
+
+/** The projects of the page, in display order. */
+export const visibleProjects = projects
+  .filter((p) => !p.draft || import.meta.env.DEV)
+  .toSorted((a, b) => pinRank(a) - pinRank(b) || byStart(a, b));
