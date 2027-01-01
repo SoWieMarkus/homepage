@@ -12,12 +12,6 @@
     "react-perf/jsx-no-new-array-as-prop": "off",
     "react-perf/jsx-no-new-function-as-prop": "off",
     "react/no-unknown-property": "off",
-    "no-underscore-dangle": [
-      "warn",
-      {
-        "allow": ["__BUILD_REV__"]
-      }
-    ],
     "import/no-unassigned-import": [
       "warn",
       {

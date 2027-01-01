@@ -8,6 +8,8 @@ export type SkillCategory = "language" | "frontend" | "backend" | "mobile" | "da
 export interface Skill {
   name: string;
   icon: string;
+  /** The mark is too dark for the page and is drawn white. */
+  darkIcon?: boolean;
   category: SkillCategory;
 }
 
@@ -37,7 +39,8 @@ export interface WorkEntry {
   id: string;
   role: Localized;
   company: string;
-  location: Localized;
+  /** Left out where the name already says it. */
+  location?: Localized;
   start: string;
   end?: string;
   description: Localized;
@@ -48,7 +51,8 @@ export interface EducationEntry {
   id: string;
   degree: Localized;
   institution: Localized;
-  location: Localized;
+  /** Left out where the name already says it. */
+  location?: Localized;
   start: string;
   end: string;
   /** `href` links the detail to its code (a thesis, a paper). */

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CloseButton } from "../components/CloseButton";
 import { ui } from "../content/ui";
 import { useLang } from "../i18n/LangContext";
 import styles from "./Imprint.module.css";
@@ -68,7 +69,7 @@ export function Imprint() {
 
   return (
     <>
-      <button type="button" className={`mono ${styles.link}`} onClick={open}>
+      <button type="button" className={styles.link} onClick={open}>
         {t(ui.imprint)}
       </button>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby="imprint-title">
@@ -77,13 +78,11 @@ export function Imprint() {
             <h2 id="imprint-title" className={styles.title}>
               {t(ui.imprint)}
             </h2>
-            <button type="button" className={`mono ${styles.close}`} onClick={close} aria-label={t(ui.close)}>
-              ✕
-            </button>
+            <CloseButton onClick={close} />
           </header>
           {state.status === "ready" ? (
             <>
-              <p className={`mono ${styles.kicker}`}>{t(ui.imprintLegal)}</p>
+              <p className={styles.label}>{t(ui.imprintLegal)}</p>
               <address className={styles.address}>
                 {state.data.name}
                 {state.data.address.map((line) => (
@@ -95,7 +94,7 @@ export function Imprint() {
               </address>
               {(state.data.email || state.data.phone) && (
                 <>
-                  <p className={`mono ${styles.kicker}`}>{t(ui.contact)}</p>
+                  <p className={styles.label}>{t(ui.contact)}</p>
                   <p className={styles.address}>
                     {state.data.email && <a href={`mailto:${state.data.email}`}>{state.data.email}</a>}
                     {state.data.email && state.data.phone && <br />}

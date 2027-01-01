@@ -29,8 +29,8 @@ export function Story() {
           <Stage />
         </Suspense>
       )}
-      <div className={styles.story} id="story" data-static={!webgl || undefined}>
-        {chapters.map((chapter, i) => {
+      <div className={styles.story} data-static={!webgl || undefined}>
+        {chapters.map((chapter) => {
           const scene = SCENE_OF[chapter.id];
           if (!scene) return null;
           return (
@@ -41,20 +41,19 @@ export function Story() {
               aria-labelledby={`chapter-${chapter.id}`}
             >
               <div className={styles.panel}>
-                <p className={`mono ${styles.kicker}`}>
-                  <span>{chapter.kicker ? t(chapter.kicker) : String(i + 1).padStart(2, "0")}</span>
-                  <span>{chapter.year}</span>
-                </p>
-                <h2 id={`chapter-${chapter.id}`} className={styles.title}>
-                  {t(chapter.title)}
-                </h2>
+                <div className={styles.head}>
+                  <h2 id={`chapter-${chapter.id}`} className={styles.title}>
+                    {t(chapter.title)}
+                  </h2>
+                  <span className={styles.year}>{chapter.year}</span>
+                </div>
                 <p className={styles.text}>{t(chapter.text)}</p>
                 {chapter.links.length > 0 && (
-                  <ul className={`mono ${styles.links}`}>
+                  <ul className={styles.links}>
                     {chapter.links.map((link) => (
                       <li key={link.href}>
                         <a href={link.href} target="_blank" rel="noreferrer">
-                          {link.label} ↗
+                          {link.label}
                         </a>
                       </li>
                     ))}

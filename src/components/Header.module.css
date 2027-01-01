@@ -5,61 +5,35 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
   height: 56px;
   padding: 0 var(--gutter);
-  border-bottom: 1px solid var(--line);
-  background: rgb(11 24 33 / 0.86);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
 }
 
 .brand {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.brand svg {
   color: var(--accent);
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 
-.skip {
-  color: var(--ink-dim);
-  text-decoration: none;
-}
-
-.skip:hover {
-  color: var(--accent);
-}
-
-.lang {
-  display: flex;
-  gap: 6px;
-  padding: 4px 8px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+.nav a,
+.nav button {
+  padding: 8px 0;
+  border: none;
   background: none;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.lang:hover {
-  border-color: var(--accent);
-}
-
-.active {
+.nav a:hover,
+.nav button:hover {
   color: var(--ink);
-}
-
-@media (max-width: 540px) {
-  .brand span {
-    display: none;
-  }
 }

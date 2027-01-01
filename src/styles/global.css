@@ -7,8 +7,6 @@
 @import "@fontsource/ibm-plex-sans/latin-ext-600.css";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-ext-400.css";
-@import "@fontsource/ibm-plex-mono/latin-500.css";
-@import "@fontsource/ibm-plex-mono/latin-ext-500.css";
 @import "./tokens.css";
 
 *,
@@ -26,28 +24,12 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  /* the stage sets --bg and --glow per chapter */
+  /* the stage sets --bg per chapter */
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-}
-
-/* glow behind the scene, in the chapter's colour */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse 60% 70% at 70% 50%, var(--glow), transparent 72%);
-  pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  body::before {
-    background: radial-gradient(ellipse 90% 50% at 50% 68%, var(--glow), transparent 72%);
-  }
 }
 
 h1,
@@ -82,21 +64,6 @@ img {
 ::selection {
   background: var(--accent);
   color: var(--accent-ink);
-}
-
-.mono {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

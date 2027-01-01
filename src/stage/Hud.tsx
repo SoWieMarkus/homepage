@@ -39,7 +39,7 @@ function label(id: string): Label | null {
   if (known) return known;
   if (!layer) return null;
   const el = document.createElement("div");
-  el.className = `mono ${styles.hud}`;
+  el.className = styles.hud ?? "";
   const text = document.createElement("span");
   const bars = document.createElement("span");
   bars.className = styles.bars ?? "";

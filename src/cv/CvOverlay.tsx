@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { create } from "zustand";
+import { CloseButton } from "../components/CloseButton";
 import { education, profile, work } from "../content/cv";
 import { byRecency, formatRange } from "../content/dates";
 import { ui } from "../content/ui";
@@ -45,67 +46,63 @@ export function CvOverlay() {
       <div className={styles.panel}>
         <header className={styles.head}>
           <img src={profile.picture} alt="" width={56} height={56} className={styles.photo} />
-          <div>
-            <p className={`mono ${styles.kicker}`}>{t(ui.cvOverlayTitle)}</p>
-            <h2 id="cv-overlay-title" className={styles.name}>
-              {profile.name}
-            </h2>
-            <p className={styles.role}>{profile.role}</p>
-          </div>
-          <button type="button" className={`mono ${styles.close}`} onClick={close} aria-label={t(ui.close)}>
-            ✕
-          </button>
+          <h2 id="cv-overlay-title" className={styles.name}>
+            {profile.name}
+          </h2>
+          <CloseButton onClick={close} />
         </header>
 
-        <h3 className={`mono ${styles.group}`}>{t(ui.work)}</h3>
+        <h3 className={styles.group}>{t(ui.work)}</h3>
         <ol className={styles.list}>
           {jobs.map((job) => (
             <li key={job.id}>
-              <span className={`mono ${styles.date}`}>{formatRange(job.start, job.end, lang)}</span>
+              <span className={styles.date}>{formatRange(job.start, job.end, lang)}</span>
               <span>
-                {t(job.role)} <span className={styles.at}>@ {job.company}</span>
+                {t(job.role)}
+                <span className={styles.at}>{job.company}</span>
               </span>
             </li>
           ))}
         </ol>
 
-        <h3 className={`mono ${styles.group}`}>{t(ui.education)}</h3>
+        <h3 className={styles.group}>{t(ui.education)}</h3>
         <ol className={styles.list}>
           {schools.map((entry) => (
             <li key={entry.id}>
-              <span className={`mono ${styles.date}`}>{formatRange(entry.start, entry.end, lang)}</span>
+              <span className={styles.date}>{formatRange(entry.start, entry.end, lang)}</span>
               <span>
-                {t(entry.degree)} <span className={styles.at}>@ {t(entry.institution)}</span>
+                {t(entry.degree)}
+                <span className={styles.at}>{t(entry.institution)}</span>
               </span>
             </li>
           ))}
         </ol>
 
         <footer className={styles.foot}>
-          <ul className={`mono ${styles.links}`}>
+          <ul className={styles.links}>
             <li>
               <a href={`mailto:${email}`}>{email}</a>
             </li>
             <li>
               <a href={github} target="_blank" rel="noreferrer">
-                GitHub ↗
+                GitHub
               </a>
             </li>
             <li>
               <a href={linkedin} target="_blank" rel="noreferrer">
-                LinkedIn ↗
+                LinkedIn
               </a>
             </li>
           </ul>
           <button
             type="button"
-            className={`mono ${styles.full}`}
+            className={styles.full}
             onClick={() => {
               close();
               goTo("cv");
             }}
           >
-            {t(ui.fullCv)} ↓
+            {t(ui.fullCv)}
           </button>
         </footer>
       </div>

@@ -147,7 +147,7 @@ export function CloudScene() {
       at,
       eye,
       size,
-      `VM REQUEST\n${vm.name} · ${vm.cpu} vCPU · ${vm.ram} GB`,
+      `New VM ${vm.name}\n${vm.cpu} vCPU, ${vm.ram} GB RAM`,
       hallOpacity * request(s) * (1 - flight(s)),
       {
         id: "cloud-vm",
@@ -166,8 +166,8 @@ export function CloudScene() {
       at,
       eye,
       size,
-      `WEIGHING · ${round.decision.scores.size} hosts left
-best score wins`,
+      `${round.decision.scores.size} hosts left
+Best score wins`,
       hallOpacity * weighing,
       {
         id: "cloud-weigh",
@@ -179,7 +179,7 @@ best score wins`,
       const [wx, wz] = hostPosition(winner);
       at.set(wx, RACK.height + 0.4 + 3.6 * column(round, winner, s), wz).multiplyScalar(scale);
       const placed = smoothstep(11.2, 11.6, s) * (1 - smoothstep(12.8, 13.2, s));
-      showHud(at, eye, size, `PLACED ON ${winner.id}`, hallOpacity * placed, {
+      showHud(at, eye, size, `Placed on ${winner.id}`, hallOpacity * placed, {
         id: "cloud-placed",
         hit: true,
       });
@@ -188,7 +188,7 @@ best score wins`,
     // label on the globe, at Walldorf
     at.copy(WALLDORF_LOCAL).applyQuaternion(globe.group.quaternion).add(GLOBE_CENTRE);
     const world = smoothstep(0.8, 0.95, zoom);
-    showHud(at, eye, size, `${REGIONS.length} REGIONS WORLDWIDE`, presence * world, {
+    showHud(at, eye, size, `${REGIONS.length} regions worldwide`, presence * world, {
       id: "cloud-world",
       anchor: "right",
     });

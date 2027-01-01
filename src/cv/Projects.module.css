@@ -1,5 +1,5 @@
 .section {
-  padding-block: 96px;
+  padding-bottom: 80px;
 }
 
 .grid {
@@ -12,41 +12,15 @@
 }
 
 .card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--line-strong);
   background: var(--bg-raised);
-}
-
-/* drafting corner marks */
-.card::before,
-.card::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-color: var(--ink-faint);
-  border-style: solid;
-  pointer-events: none;
-}
-
-.card::before {
-  top: -5px;
-  left: -5px;
-  border-width: 1px 0 0 1px;
-}
-
-.card::after {
-  right: -5px;
-  bottom: -5px;
-  border-width: 0 1px 1px 0;
 }
 
 /* a small icon beside the title, not a picture of the project */
 .head {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: 12px;
 }
 
@@ -62,7 +36,6 @@
   flex: none;
   width: 48px;
   height: 48px;
-  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg-sunken);
   object-fit: cover;
@@ -80,6 +53,7 @@
   margin: 0;
   padding: 0;
   overflow-x: auto;
+  scrollbar-width: none;
   list-style: none;
 }
 
@@ -92,30 +66,28 @@
   height: 72px;
   width: auto;
   max-width: 160px;
-  border: 1px solid var(--line);
   border-radius: 6px;
   object-fit: cover;
-  transition: border-color 0.2s var(--ease);
+  transition: opacity 0.2s var(--ease);
 }
 
 .shots a:hover img {
-  border-color: var(--accent);
+  opacity: 0.8;
 }
 
 .cardBody {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  gap: 12px;
+  padding: 20px;
 }
 
 .meta {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-  color: var(--ink-faint);
+  flex-direction: column;
+  color: var(--ink-dim);
+  font-size: 0.875rem;
 }
 
 .title {
@@ -130,8 +102,8 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 4px 0 0;
+  gap: 6px 16px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -140,7 +112,7 @@
   display: flex;
   gap: 16px;
   margin-top: auto;
-  padding-top: 8px;
+  font-size: 0.9375rem;
 }
 
 .links a {
@@ -149,5 +121,19 @@
 }
 
 .links a:hover {
+  text-decoration: underline;
+}
+
+.more {
+  margin-top: 24px;
+  padding: 8px 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.more:hover {
   text-decoration: underline;
 }

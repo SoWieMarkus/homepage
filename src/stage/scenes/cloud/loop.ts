@@ -49,9 +49,9 @@ export const VMS: Vm[] = [
 
 /** The filters, in the order their planes sweep. */
 export const FILTERS: { reason: Rejection; label: string }[] = [
-  { reason: "maintenance", label: "FILTER · MAINTENANCE" },
-  { reason: "cpu", label: "FILTER · FREE vCPU" },
-  { reason: "ram", label: "FILTER · FREE RAM" },
+  { reason: "maintenance", label: "Filter by maintenance" },
+  { reason: "cpu", label: "Filter by free vCPU" },
+  { reason: "ram", label: "Filter by free RAM" },
 ];
 const FILTER_START = 2.5;
 const FILTER_LENGTH = 1.35;

@@ -401,17 +401,24 @@ export function TwinScene() {
       at,
       eye,
       size,
-      `WIND TURBINE  ${st.turbineMW.toFixed(2)} MW\n${st.wind.toFixed(1)} m/s · ${st.rpm.toFixed(1)} rpm`,
+      `Wind turbine  ${st.turbineMW.toFixed(2)} MW\n${st.wind.toFixed(1)} m/s, ${st.rpm.toFixed(1)} rpm`,
       labels,
       { id: "twin-wtg", anchor: "right" },
     );
     const pvX = PV.rowX + ((PV.rows - 1) * PV.rowGap) / 2;
     at.set(pvX, hill(pvX, 0) + 8, 0);
-    showHud(at, eye, size, `PV FIELD  ${Math.round(st.pvKW)} kW\n${Math.round(st.irradiance)} W/m²`, labels, {
-      id: "twin-pv",
-      anchor: "right",
-      bars: sparkline(st.s),
-    });
+    showHud(
+      at,
+      eye,
+      size,
+      `Solar field  ${Math.round(st.pvKW)} kW\n${Math.round(st.irradiance)} W/m²`,
+      labels,
+      {
+        id: "twin-pv",
+        anchor: "right",
+        bars: sparkline(st.s),
+      },
+    );
   });
 
   const n = M.nacelle;

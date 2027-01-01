@@ -169,7 +169,9 @@ export function BikeScene() {
     if (front.current) front.current.rotation.z = spin;
 
     // HUD over the head: the thesis' one question, looking at the phone or not
-    const text = loop.onPhone ? `LOOKING AT PHONE · ${loop.glanceFor.toFixed(1)} s` : "NOT LOOKING AT PHONE";
+    const text = loop.onPhone
+      ? `Looking at phone for ${loop.glanceFor.toFixed(1)} s`
+      : "Not looking at phone";
     hudAt.set(...RIDER_HUD);
     showHud(hudAt, eye, size, text, presence() * loop.detect * loop.shoulder * (1 - loop.atLight), {
       id: "gaze",

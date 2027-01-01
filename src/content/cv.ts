@@ -9,7 +9,10 @@ const berlin: Localized = { de: "Berlin", en: "Berlin, Germany" };
 export const profile = {
   name: "Markus Wieland",
   picture: "/images/profile-picture.jpeg",
-  role: "Cloud Native Developer @ SAP Cloud Infrastructure",
+  role: {
+    de: "Cloud Native Developer bei SAP Cloud Infrastructure",
+    en: "Cloud Native Developer at SAP Cloud Infrastructure",
+  } satisfies Localized,
   tagline: {
     de: "Ich habe mir das Programmieren zunächst selbst beigebracht und mit Java eigene Android-Apps entwickelt. Seitdem habe ich nahezu alle Bereiche der Softwareentwicklung erkundet – von digitalen Zwillingen bis hin zu Services für Cloud-Infrastrukturen.",
     en: "I taught myself programming through Java and Android development. Since then, I've worked across a wide range of technologies and domains, from digital twins to cloud infrastructure.",
@@ -62,8 +65,7 @@ export const work: WorkEntry[] = [
   {
     id: "tud",
     role: { de: "Studentische Hilfskraft", en: "Student Assistant" },
-    company: "TU Dresden · PrioBike",
-    location: dresden,
+    company: "TU Dresden",
     start: "2022-11",
     end: "2023-09",
     skills: ["flutter", "dart", "python", "docker"],
@@ -105,7 +107,6 @@ export const education: EducationEntry[] = [
     id: "tud",
     degree: { de: "Diplom Informatik", en: "Diploma in Computer Science" },
     institution: { de: "Technische Universität Dresden", en: "TU Dresden" },
-    location: dresden,
     start: "2018-10",
     end: "2023-12",
     details: [
@@ -154,7 +155,7 @@ export const projects: Project[] = [
   {
     id: "cortex",
     title: "Cortex",
-    kind: { de: "Open Source · SAP", en: "Open source · SAP" },
+    kind: { de: "Open Source bei SAP", en: "Open source at SAP" },
     start: "2025-05",
     thumbnail: "/images/cortex.png",
     repository: "https://github.com/cobaltcore-dev/cortex",
@@ -162,8 +163,8 @@ export const projects: Project[] = [
     skills: ["go", "kubernetes", "helm", "openstack", "postgresql", "docker"],
     chapter: "cloud",
     description: {
-      de: "Scheduler für Cloud-Infrastruktur. Er entscheidet anhand des aktuellen Zustands im Rechenzentrum, wo VMs und Reservierungen landen. Open Source, Teil von CobaltCore und der Apeiro Reference Architecture.",
-      en: "A scheduler for cloud infrastructure. It decides where VMs and reservations land, based on the current state of the data center. Open source, part of CobaltCore and the Apeiro Reference Architecture.",
+      de: "Scheduler für Cloud-Infrastruktur. Er entscheidet anhand des aktuellen Zustands im Rechenzentrum, wo VMs und Reservierungen landen. Teil von CobaltCore und der Apeiro Reference Architecture.",
+      en: "A scheduler for cloud infrastructure. It decides where VMs and reservations land, based on the current state of the data center. Part of CobaltCore and the Apeiro Reference Architecture.",
     },
   },
   {
@@ -176,8 +177,8 @@ export const projects: Project[] = [
     repository: "https://github.com/narfsquad/narfy-market",
     skills: ["go", "react", "typescript", "threejs", "sqlite", "docker"],
     description: {
-      de: "Ein Prognosemarkt für meinen Freundeskreis. Nach dem Login über Discord wettet man mit einer imaginären Spielwährung auf alles Mögliche was nächsten Jahr passieren kann/wird.",
-      en: "A prediction market for my friends and myself. Log in with Discord and bet a imaginary currency on anything that can happen in the next year.",
+      de: "Ein Prognosemarkt für meinen Freundeskreis. Nach dem Login über Discord wettet man mit einer imaginären Spielwährung auf alles Mögliche, was im nächsten Jahr passieren kann.",
+      en: "A prediction market for my friends and me. Log in with Discord and bet an imaginary currency on anything that can happen in the next year.",
     },
   },
   {
@@ -208,8 +209,8 @@ export const projects: Project[] = [
     skills: ["threejs", "angular", "typescript", "postgresql", "nodejs", "express"],
     chapter: "twins",
     description: {
-      de: "Windparks als digitaler Zwilling: Turbinen, Gelände und Betriebsdaten in einer 3D-Ansicht im Browser. Ich war als Lead an Planung und Umsetzung beteiligt.",
-      en: "Wind farms as a digital twin: turbines, terrain and operating data in one 3D view in the browser. I was involved in planning and building it as lead.",
+      de: "Windparks als digitaler Zwilling: Turbinen, Gelände und Betriebsdaten in einer 3D-Ansicht im Browser.",
+      en: "Wind farms as a digital twin: turbines, terrain and operating data in one 3D view in the browser.",
     },
   },
   {
@@ -249,7 +250,7 @@ export const projects: Project[] = [
   {
     id: "thesis",
     title: "Diploma Thesis",
-    kind: { de: "Diplomarbeit · TU Dresden", en: "Diploma thesis · TU Dresden" },
+    kind: { de: "TU Dresden", en: "TU Dresden" },
     start: "2023-06",
     end: "2023-12",
     thumbnail: "/icons/tud.svg",
@@ -265,7 +266,7 @@ export const projects: Project[] = [
   {
     id: "priobike",
     title: "PrioBike",
-    kind: { de: "Forschungsprojekt · TU Dresden", en: "Research project · TU Dresden" },
+    kind: { de: "Forschungsprojekt der TU Dresden", en: "TU Dresden research project" },
     start: "2022-04",
     end: "2023-11",
     thumbnail: "/images/priobike.png",
@@ -275,8 +276,8 @@ export const projects: Project[] = [
     skills: ["flutter", "dart", "python", "docker"],
     chapter: "thesis",
     description: {
-      de: "App für Radfahrende in Hamburg. Sie sagt voraus, wann die nächste Ampel grün wird, und empfiehlt das passende Tempo. Ich habe an der App mitentwickelt und unter anderem die Unfallschwerpunkte für die Karte berechnet, wobei mir der Geoinformatik-Teil meines Studiums zugutekam.",
-      en: "An app for cyclists in Hamburg. It predicts when the next light turns green and suggests the speed to catch it. I helped develop the app and, among other things, computed the accident hotspots shown on its map, drawing on the geoinformatics part of my degree.",
+      de: "App für Radfahrende in Hamburg. Sie sagt voraus, wann die nächste Ampel grün wird, und empfiehlt das passende Tempo.",
+      en: "An app for cyclists in Hamburg. It predicts when the next light turns green and suggests the speed to catch it.",
     },
   },
   {
@@ -314,7 +315,7 @@ export const projects: Project[] = [
   {
     id: "dvb",
     title: "DVB Fahrplan",
-    kind: { de: "Android-App · Play Store", en: "Android app · Play Store" },
+    kind: { de: "Android-App", en: "Android app" },
     start: "2021-02",
     thumbnail: "/images/dvb.png",
     repository: "https://github.com/SoWieMarkus/dvb-fahrplan",

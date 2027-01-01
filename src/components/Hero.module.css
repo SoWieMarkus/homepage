@@ -18,7 +18,7 @@
   gap: 16px;
   min-height: 100svh;
   max-width: min(34rem, 50%);
-  padding: 96px 0 64px;
+  padding: 72px 0 32px;
   pointer-events: auto;
 }
 
@@ -30,26 +30,22 @@
 
 .photo {
   flex: none;
-  width: clamp(96px, 11vw, 152px);
-  height: clamp(96px, 11vw, 152px);
-  border: 1px solid var(--line-strong);
+  width: clamp(96px, 10vw, 136px);
+  height: clamp(96px, 10vw, 136px);
   border-radius: 50%;
   object-fit: cover;
-  filter: grayscale(0.3);
 }
 
 .name {
-  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
 }
 
 .role {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  font-weight: 500;
 }
 
 .tagline {
-  max-width: 30rem;
   color: var(--ink-dim);
   font-size: clamp(1rem, 1.6vw, 1.125rem);
 }
@@ -57,8 +53,7 @@
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  max-width: 30rem;
+  gap: 8px 18px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -68,39 +63,23 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
-  margin: 8px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .links a {
-  color: var(--ink-dim);
+  color: var(--accent);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 .links a:hover {
-  color: var(--accent);
-}
-
-.short {
-  display: none;
+  text-decoration: underline;
 }
 
 .tryPhone {
-  margin-top: 16px;
-  color: var(--accent);
-}
-
-.hint {
-  align-self: flex-start;
-  margin-top: 16px;
   color: var(--ink-dim);
-  text-decoration: none;
-}
-
-.hint:hover {
-  color: var(--accent);
 }
 
 /* room for the phone below the text, phones only */
@@ -150,7 +129,7 @@
   }
 
   .role {
-    font-size: 0.85rem;
+    font-size: 1rem;
     text-wrap: balance;
   }
 
@@ -160,6 +139,7 @@
   }
 
   .skills {
+    gap: 4px 14px;
     justify-content: center;
   }
 
@@ -167,25 +147,11 @@
     justify-content: center;
     gap: 4px 20px;
     margin-top: 2px;
-    font-size: 0.85rem;
-  }
-
-  .full {
-    display: none;
-  }
-
-  .short {
-    display: inline;
+    font-size: 0.875rem;
   }
 
   .tryPhone {
-    margin-top: 4px;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     text-wrap: balance;
-  }
-
-  /* on phones the phone below takes the room; scrolling needs no hint there */
-  .hint {
-    display: none;
   }
 }

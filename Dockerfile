@@ -3,10 +3,8 @@ WORKDIR /homepage
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --ignore-scripts
 COPY . .
-ARG BUILD_REV=local
 ARG SITE_URL=
 ENV SITE_URL=${SITE_URL}
-ENV BUILD_REV=${BUILD_REV}
 RUN npm run build
 
 FROM nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8

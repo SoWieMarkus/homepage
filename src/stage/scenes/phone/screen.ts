@@ -163,12 +163,9 @@ export class PhoneScreen {
     ctx.fillRect(0, 0, SCREEN.width, SCREEN.height);
 
     if (ride) {
-      // the recording brings its own status bar; the drawn view is the fallback
+      // the drawn view is the fallback until the recording plays
       if (this.ride.ready) this.ride.draw(ctx, SCREEN.width, SCREEN.height);
-      else {
-        this.drawRide(time);
-        this.drawStatusBar();
-      }
+      else this.drawRide(time);
       this.texture.needsUpdate = true;
       return;
     }
@@ -192,7 +189,6 @@ export class PhoneScreen {
         ctx.fillRect(0, edge - 2, SCREEN.width, 3);
       }
     }
-    this.drawStatusBar();
     this.texture.needsUpdate = true;
   }
 
@@ -292,14 +288,14 @@ export class PhoneScreen {
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = C.faint;
-    ctx.font = `400 18px ${MONO}`;
-    ctx.fillText("priobike · green wave", 40, 110);
+    ctx.font = `400 18px ${SANS}`;
+    ctx.fillText("PrioBike", 40, 110);
 
     ctx.fillStyle = green ? SUCCESS : C.ink;
     ctx.font = `600 46px ${SANS}`;
     ctx.fillText(green ? "Green" : "Red", 40, 200);
     ctx.fillStyle = C.dim;
-    ctx.font = `400 22px ${MONO}`;
+    ctx.font = `400 22px ${SANS}`;
     ctx.fillText(green ? `for ${secondsLeft} s` : `green in ${secondsLeft} s`, 40, 240);
 
     // phase bar: red | green, with "now" marker
@@ -318,28 +314,12 @@ export class PhoneScreen {
     ctx.font = `600 120px ${SANS}`;
     ctx.fillText("21", 40, 520);
     ctx.fillStyle = C.dim;
-    ctx.font = `400 26px ${MONO}`;
+    ctx.font = `400 26px ${SANS}`;
     ctx.fillText("km/h", 200, 520);
     ctx.fillStyle = C.faint;
-    ctx.font = `400 20px ${MONO}`;
+    ctx.font = `400 20px ${SANS}`;
     ctx.fillText("keep this speed to", 40, 580);
     ctx.fillText("catch the green wave", 40, 610);
-  }
-
-  private drawStatusBar() {
-    const { ctx } = this;
-    ctx.fillStyle = C.bg;
-    ctx.fillRect(0, 0, SCREEN.width, 52);
-    ctx.font = `400 18px ${MONO}`;
-    ctx.fillStyle = C.faint;
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "left";
-    ctx.fillText("markus@android", 24, 28);
-    ctx.textAlign = "right";
-    ctx.fillText("API 21 · 100%", SCREEN.width - 24, 28);
-    ctx.textAlign = "left";
-    ctx.fillStyle = C.line;
-    ctx.fillRect(0, 52, SCREEN.width, 1);
   }
 
   private drawCode(typed: number, caret: boolean) {
@@ -382,12 +362,9 @@ export class PhoneScreen {
     const { ctx } = this;
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
-    ctx.fillStyle = C.faint;
-    ctx.font = `400 18px ${MONO}`;
-    ctx.fillText("~/apps", 40, 110);
     ctx.fillStyle = C.ink;
     ctx.font = `600 40px ${SANS}`;
-    ctx.fillText("My first apps", 40, 158);
+    ctx.fillText("My first apps", 40, 146);
 
     for (let i = 0; i < TILE_COUNT; i++) {
       const r = tileRect(i);
@@ -409,8 +386,8 @@ export class PhoneScreen {
       ctx.font = `600 21px ${SANS}`;
       ctx.fillText(app?.title ?? "Puzzle", r.x + 14, r.y + r.h - 38);
       ctx.fillStyle = hovered ? C.accent : C.dim;
-      ctx.font = `400 16px ${MONO}`;
-      ctx.fillText(app ? (app.store ? "▸ open" : "GitHub ↗") : "▶ play", r.x + 14, r.y + r.h - 14);
+      ctx.font = `400 16px ${SANS}`;
+      ctx.fillText(app ? (app.store ? "Open" : "GitHub") : "Play", r.x + 14, r.y + r.h - 14);
     }
 
     this.drawDock();
@@ -422,8 +399,8 @@ export class PhoneScreen {
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = C.faint;
-    ctx.font = `400 16px ${MONO}`;
-    ctx.fillText("~/next · jump to", 40, 782);
+    ctx.font = `400 16px ${SANS}`;
+    ctx.fillText("Jump to", 40, 782);
     for (let i = 0; i < DOCK_COUNT; i++) {
       const r = dockRect(i);
       const item = DOCK[i];
@@ -437,14 +414,11 @@ export class PhoneScreen {
       ctx.strokeRect(r.x, r.y, r.w, r.h);
       this.dockIcon(item.scene, r.x + r.w / 2, r.y + 44, color);
       ctx.fillStyle = hovered ? color : C.dim;
-      ctx.font = `500 15px ${MONO}`;
+      ctx.font = `500 15px ${SANS}`;
       ctx.textAlign = "center";
       ctx.fillText(item.label, r.x + r.w / 2, r.y + r.h - 14);
       ctx.textAlign = "left";
     }
-    ctx.fillStyle = C.faint;
-    ctx.font = `400 16px ${MONO}`;
-    ctx.fillText("tap an app", 40, SCREEN.height - 40);
   }
 
   private dockIcon(scene: SceneId, cx: number, cy: number, color: string) {
@@ -487,7 +461,7 @@ export class PhoneScreen {
   private drawStore(time: number) {
     const { ctx } = this;
     const app = this.apps[this.detail];
-    this.button(BACK, "← apps");
+    this.button(BACK, "Back");
 
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
@@ -505,18 +479,18 @@ export class PhoneScreen {
     ctx.font = `600 22px ${SANS}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("Get it on Google Play ↗", s.x + s.w / 2, s.y + s.h / 2);
+    ctx.fillText("Get it on Google Play", s.x + s.w / 2, s.y + s.h / 2);
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
-    this.button(CODE_BUTTON, "code on GitHub ↗");
+    this.button(CODE_BUTTON, "View code on GitHub");
   }
 
   /** COTD Leaderboard: the players with the most cup wins. */
   private drawLeaderboard() {
     const { ctx } = this;
     ctx.fillStyle = C.dim;
-    ctx.font = `400 18px ${MONO}`;
-    ctx.fillText("Cup of the Day · wins", 40, 232);
+    ctx.font = `400 18px ${SANS}`;
+    ctx.fillText("Cup of the Day wins", 40, 232);
 
     const top = 262;
     const rowH = 92;
@@ -538,7 +512,7 @@ export class PhoneScreen {
       ctx.fillText(p.player, 124, y + 55);
       ctx.textAlign = "right";
       ctx.fillStyle = i === 0 ? C.accent : C.ink;
-      ctx.font = `500 22px ${MONO}`;
+      ctx.font = `500 22px ${SANS}`;
       ctx.fillText(`${p.wins}×`, SCREEN.width - 40, y + 55);
       ctx.textAlign = "left";
     });
@@ -548,8 +522,8 @@ export class PhoneScreen {
   private drawDepartures(time: number) {
     const { ctx } = this;
     ctx.fillStyle = C.dim;
-    ctx.font = `400 18px ${MONO}`;
-    ctx.fillText("Dresden · Hauptbahnhof", 40, 232);
+    ctx.font = `400 18px ${SANS}`;
+    ctx.fillText("Dresden Hauptbahnhof", 40, 232);
 
     const top = 262;
     const rowH = 92;
@@ -570,7 +544,7 @@ export class PhoneScreen {
       ctx.fillText(d.destination, 124, y + 55);
       ctx.textAlign = "right";
       ctx.fillStyle = d.minutes === 0 ? C.accent : C.ink;
-      ctx.font = `500 22px ${MONO}`;
+      ctx.font = `500 22px ${SANS}`;
       ctx.fillText(d.minutes === 0 ? "now" : `${d.minutes} min`, SCREEN.width - 40, y + 55);
       ctx.textAlign = "left";
     });
@@ -609,8 +583,8 @@ export class PhoneScreen {
   private drawGame() {
     const { ctx } = this;
     const g = this.game;
-    this.button(BACK, "← apps");
-    this.button(RESET, "↺ reset");
+    this.button(BACK, "Back");
+    this.button(RESET, "Reset");
 
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
@@ -618,8 +592,8 @@ export class PhoneScreen {
     ctx.font = `600 34px ${SANS}`;
     ctx.fillText("Push the block", 46, 200);
     ctx.fillStyle = C.dim;
-    ctx.font = `400 17px ${MONO}`;
-    ctx.fillText("onto ◇ · tap or arrow keys", 46, 236);
+    ctx.font = `400 17px ${SANS}`;
+    ctx.fillText("onto the diamond. Tap or use the arrow keys.", 46, 236);
 
     const { x: gx, y: gy, cell } = GRID;
     g.grid.forEach((row, y) =>
@@ -648,9 +622,9 @@ export class PhoneScreen {
     ctx.arc(gx + (g.player.x + 0.5) * cell, gy + (g.player.y + 0.5) * cell, cell * 0.26, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.font = `400 18px ${MONO}`;
+    ctx.font = `400 18px ${SANS}`;
     ctx.fillStyle = g.solved ? C.accent : C.faint;
-    const status = g.solved ? `solved in ${g.moves} moves ✓` : `moves: ${g.moves}`;
+    const status = g.solved ? `Solved in ${g.moves} moves` : `Moves: ${g.moves}`;
     ctx.fillText(status, 46, gy + GRID.size * cell + 50);
   }
 
@@ -660,7 +634,7 @@ export class PhoneScreen {
     ctx.lineWidth = 2;
     ctx.strokeRect(r.x, r.y, r.w, r.h);
     ctx.fillStyle = C.ink;
-    ctx.font = `400 18px ${MONO}`;
+    ctx.font = `400 18px ${SANS}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(label, r.x + r.w / 2, r.y + r.h / 2);

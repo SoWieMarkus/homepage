@@ -24,7 +24,7 @@ describe("ambient", () => {
 
   it("keeps text and accents readable on every chapter background", () => {
     for (const amb of Object.values(AMBIENT)) {
-      expect(contrast("#6f8a9a", amb.bg)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast("#8ea6b4", amb.bg)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(amb.accent, amb.bg)).toBeGreaterThanOrEqual(4.5);
     }
   });

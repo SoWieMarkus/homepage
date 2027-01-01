@@ -16,21 +16,19 @@
   width: min(28rem, calc(100vw - 32px));
   padding: 0;
   border: 1px solid var(--line-strong);
-  border-top: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: var(--bg);
   color: var(--ink);
 }
 
 .dialog::backdrop {
   background: rgb(4 8 16 / 0.55);
-  backdrop-filter: blur(2px);
 }
 
 .panel {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 20px 22px 22px;
+  padding: 24px;
 }
 
 .head {
@@ -44,22 +42,9 @@
   font-size: 1.375rem;
 }
 
-.close {
-  padding: 4px 8px;
-  border: 1px solid var(--line-strong);
-  background: none;
-  color: var(--ink-dim);
-  cursor: pointer;
-}
-
-.close:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.kicker {
+.label {
   margin-top: 6px;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
 }
 
 .address {

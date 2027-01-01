@@ -6,10 +6,10 @@
   z-index: 0;
   opacity: 0;
   padding: 3px 8px;
-  border: 1px solid var(--line-strong);
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   color: var(--ink-dim);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   white-space: pre;
   line-height: 1.5;
   pointer-events: none;
@@ -17,7 +17,6 @@
 }
 
 .hud[data-hit="true"] {
-  border-color: #7bd389;
   color: #7bd389;
 }
 

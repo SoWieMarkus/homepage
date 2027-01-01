@@ -1,0 +1,19 @@
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: start;
+  width: 36px;
+  height: 36px;
+  /* the icon, not its hit area, lines up with the panel's padding */
+  margin: -8px -8px 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--ink);
+}

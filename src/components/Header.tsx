@@ -10,23 +10,13 @@ export function Header() {
 
   return (
     <header className={styles.header}>
-      <a className={styles.brand} href="#top">
-        <Logo size={22} />
-        <span className="mono">{profile.name}</span>
+      <a className={styles.brand} href="#top" aria-label={profile.name}>
+        <Logo size={26} />
       </a>
       <nav className={styles.nav}>
-        <a className={`mono ${styles.skip}`} href="#cv">
-          {t(ui.skipToCv)} ↓
-        </a>
-        <button
-          type="button"
-          className={`mono ${styles.lang}`}
-          onClick={() => setLang(other)}
-          aria-label={t(ui.switchLang)}
-        >
-          <span className={lang === "de" ? styles.active : undefined}>DE</span>
-          <span aria-hidden="true">/</span>
-          <span className={lang === "en" ? styles.active : undefined}>EN</span>
+        <a href="#cv">{t(ui.cv)}</a>
+        <button type="button" lang={other} onClick={() => setLang(other)} aria-label={t(ui.switchLang)}>
+          {other === "de" ? "Deutsch" : "English"}
         </button>
       </nav>
     </header>

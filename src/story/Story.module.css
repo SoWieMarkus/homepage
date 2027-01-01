@@ -19,8 +19,6 @@
   gap: 12px;
   max-width: 26rem;
   padding: 20px 22px;
-  border: 1px solid var(--line-strong);
-  border-left: 2px solid var(--accent);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   pointer-events: auto;
 }
@@ -36,11 +34,15 @@
   max-width: 40rem;
 }
 
-.kicker {
+.head {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  color: var(--accent);
+  gap: 16px;
+}
+
+.year {
+  color: var(--ink-dim);
 }
 
 .title {

@@ -6,6 +6,9 @@ const s = (name: string, icon: string, category: SkillCategory): Skill => ({
   category,
 });
 
+/** A mark that is black or nearly black, drawn white on the dark page. */
+const dark = (skill: Skill): Skill => ({ ...skill, darkIcon: true });
+
 export const skills = {
   java: s("Java", "java", "language"),
   typescript: s("TypeScript", "typescript", "language"),
@@ -18,9 +21,9 @@ export const skills = {
   c: s("C", "c", "language"),
   cpp: s("C++", "cpp", "language"),
 
-  threejs: s("Three.js", "threejs", "frontend"),
+  threejs: dark(s("Three.js", "threejs", "frontend")),
   react: s("React", "react", "frontend"),
-  angular: s("Angular", "angular", "frontend"),
+  angular: dark(s("Angular", "angular", "frontend")),
   d3: s("D3.js", "d3js", "frontend"),
   electron: s("Electron", "electron", "frontend"),
   html: s("HTML", "html", "frontend"),
@@ -31,7 +34,7 @@ export const skills = {
   flutter: s("Flutter", "flutter", "mobile"),
 
   nodejs: s("Node.js", "nodejs", "backend"),
-  express: s("Express", "express", "backend"),
+  express: dark(s("Express", "express", "backend")),
   spring: s("Spring", "spring", "backend"),
   firebase: s("Firebase", "firebase", "backend"),
   pytorch: s("PyTorch", "pytorch", "data"),
@@ -42,7 +45,7 @@ export const skills = {
   mongodb: s("MongoDB", "mongodb", "data"),
 
   kubernetes: s("Kubernetes", "kubernetes", "infra"),
-  helm: s("Helm", "helm", "infra"),
+  helm: dark(s("Helm", "helm", "infra")),
   openstack: s("OpenStack", "openstack", "infra"),
   docker: s("Docker", "docker", "infra"),
   nginx: s("Nginx", "nginx", "infra"),
